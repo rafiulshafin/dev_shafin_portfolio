@@ -1,0 +1,10 @@
+# Local media / inspection recordings
+Design.mp4
+
+# Dependencies
+node_modules/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.log

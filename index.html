@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script id="shafin-motion-mode-init">(function(){try{var m=localStorage.getItem('shafin-motion-mode')||localStorage.getItem('promit-motion-mode');if(m==='full'&&window.matchMedia('(min-width: 701px) and (hover: hover) and (pointer: fine)').matches)document.documentElement.dataset.motionMode='full';}catch(e){}})();</script>
+  <script id="promit-motion-mode-init">(function(){try{var m=localStorage.getItem('shafin-motion-mode')||localStorage.getItem('promit-motion-mode');if(m==='full'&&window.matchMedia('(min-width: 701px) and (hover: hover) and (pointer: fine)').matches)document.documentElement.dataset.motionMode='full';}catch(e){}})();</script>
   <script src="/assets/js/motion-preference.js" defer></script>
   
   <meta name="theme-color" content="#0b0c0d">
-  <script id="shafin-light-theme-init">(function(){try{var t=localStorage.getItem('shafin-theme')||localStorage.getItem('promit-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m&&document.documentElement.dataset.theme==='light')m.setAttribute('content','#f5f4ed');}catch(e){}})();</script>
+  <script id="promit-light-theme-init">(function(){try{var t=localStorage.getItem('shafin-theme')||localStorage.getItem('promit-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m&&document.documentElement.dataset.theme==='light')m.setAttribute('content','#f5f4ed');}catch(e){}})();</script>
   <title>Rafiul Hasan Shafin | Software Engineer &amp; Full-Stack Architect</title>
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,11 +16,13 @@
   
   <link rel="stylesheet" href="assets/css/site-bundle.css">
   <link rel="stylesheet" href="assets/css/hero-background.css">
-  <link rel="stylesheet" href="assets/css/work-line-waves.css">
   <link rel="stylesheet" href="assets/css/hero-silk.css">
   <link rel="stylesheet" href="assets/css/target-cursor.css">
   <link rel="stylesheet" href="assets/css/lenis.css">
   <link rel="stylesheet" href="assets/css/motion-preference.css">
+  <link rel="stylesheet" href="assets/css/work-line-waves.css">
+  <link rel="stylesheet" href="assets/css/blog-gradient-ascii.css">
+  <link rel="stylesheet" href="assets/css/refined.css">
 
   <script src="assets/js/ascii-dissolve.js" defer></script>
   <script src="assets/js/main.js" defer></script>
@@ -29,12 +31,13 @@
   <script src="assets/js/blog-carousel.js" defer></script>
   <script src="assets/js/contact-card-motion.js" defer></script>
   <script src="assets/js/smooth-parallax.js" defer></script>
-  <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/js/smooth-scroll.js" defer></script>
-  <script src="assets/js/work-line-waves.js" defer></script>
+  <script src="/assets/vendor/lenis.min.js" defer></script>
+  <script src="/assets/js/smooth-scroll.js" defer></script>
+  <script src="assets/js/hero-silk.js" defer></script>
   <script src="assets/js/target-cursor.js" defer></script>
+  <script src="assets/js/work-line-waves.js" defer></script>
+  <script src="assets/js/blog-gradient-ascii.js" defer></script>
 
-  <!-- SEO BLOCK -->
   <meta name="author" content="Rafiul Hasan Shafin">
   <meta name="description" content="Portfolio of Rafiul Hasan Shafin: Software engineer specializing in ASP.NET Core, C#, React, Node.js, relational database concurrency, and cloud containerization.">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -43,12 +46,12 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Rafiul Hasan Shafin | Software Engineer &amp; Full-Stack Architect">
-  <meta property="og:description" content="Software engineer specializing in ASP.NET Core, C#, React, Node.js, PostgreSQL, and Docker containerization.">
+  <meta property="og:description" content="Software engineer who builds full-stack web applications with ASP.NET Core, C#, React, Node.js, and PostgreSQL.">
   <meta property="og:url" content="https://shafin.dev/">
-  <meta property="og:image" content="https://shafin.dev/assets/images/social-preview.png">
+  <meta property="og:image" content="assets/images/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Rafiul Hasan Shafin | Software Engineer &amp; Full-Stack Architect">
-  <meta name="twitter:description" content="Software engineer specializing in ASP.NET Core, C#, React, Node.js, and PostgreSQL concurrency.">
+  <meta name="twitter:description" content="Software engineer specializing in ASP.NET Core, React, and PostgreSQL concurrency.">
   
   <script type="application/ld+json">
   {
@@ -61,18 +64,6 @@
     "sameAs": [
       "https://github.com/rafiulshafin",
       "https://www.linkedin.com/in/rafiulshafin"
-    ],
-    "knowsAbout": [
-      "ASP.NET Core",
-      "C#",
-      "React",
-      "Node.js",
-      "PostgreSQL",
-      "Microsoft SQL Server",
-      "Docker",
-      "RESTful APIs",
-      "Unit Testing",
-      "Testcontainers"
     ]
   }
   </script>
@@ -84,6 +75,7 @@
   <header class="site-header" id="site-nav">
     <a class="wordmark" href="#home" aria-label="Rafiul Hasan Shafin home"><span class="mark">S</span><span>shafin<span class="dot">.</span></span></a>
     <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#home" class="nav-link active" aria-current="location">Home</a>
       <a href="#about" class="nav-link">01 / Profile</a>
       <a href="#work" class="nav-link">02 / Selected work</a>
       <a href="#approach" class="nav-link">03 / Approach</a>
@@ -91,12 +83,12 @@
       <a href="cv.html" class="nav-link" data-open-cv>CV</a>
     </nav>
     <div class="nav-tools">
-      <button class="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme"><span class="theme-icon">◐</span></button>
+      <button class="theme-toggle" aria-label="Switch colour theme" title="Switch colour theme"><span class="theme-icon">◐</span></button>
       <a class="nav-contact" href="#contact">05 / Contact <span>↗</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation"><span></span><span></span></button>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation"><span></span><span></span></button>
     </div>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-      <a href="#home">Home <span>HOME</span></a>
+      <a href="#home" aria-current="location">Home <span>HOME</span></a>
       <a href="#about">Profile <span>01</span></a>
       <a href="#work">Selected work <span>02</span></a>
       <a href="#approach">Approach <span>03</span></a>
@@ -144,8 +136,8 @@
           <div class="hero-tile tile-06" data-parallax="-.16"><div class="tile-motion"><div class="mini-color-field"><i></i><i></i><i></i><b>RESTFUL API</b></div></div></div>
           <div class="hero-tile tile-07" data-parallax=".14"><div class="tile-motion"><div class="mini-signal"><b>↗</b><span>HIGH CONCURRENCY</span><small>ACID CONSISTENCY</small></div></div></div>
           <div class="hero-tile tile-08" data-parallax="-.24"><div class="tile-motion"><div class="mini-dashboard"><i></i><i></i><i></i><span></span><b>DOCKER COMPOSE</b></div></div></div>
-          <div class="hero-tile tile-09" data-parallax=".10"><div class="tile-motion"><div class="mini-wave"><i></i><i></i><i></i><i></i><i></i><b>SCHEMA → ARCHITECTURE</b></div></div></div>
-          <div class="hero-tile tile-10" data-parallax="-.13"><div class="tile-motion"><div class="mini-nodes"><i></i><i></i><i></i><span></span><span></span><b>GRAPH TOPOLOGY</b></div></div></div>
+          <div class="hero-tile tile-09" data-parallax=".10"><div class="tile-motion"><div class="mini-wave"><i></i><i></i><i></i><i></i><i></i><b>SCHEMA → CODE</b></div></div></div>
+          <div class="hero-tile tile-10" data-parallax="-.13"><div class="tile-motion"><div class="mini-nodes"><i></i><i></i><i></i><span></span><span></span><b>TOPOLOGY MAP</b></div></div></div>
           <div class="hero-tile tile-11" data-parallax=".19"><div class="tile-motion"><div class="mini-deck"><i></i><i></i><i></i><b>TESTCONTAINERS / 03</b></div></div></div>
           <div class="hero-tile tile-12" data-parallax="-.10"><div class="tile-motion"><div class="mini-orbit-art"><i></i><i></i><b>FULL-STACK</b></div></div></div>
         </div>
@@ -158,22 +150,17 @@
               <pre class="ascii-dissolve-output" aria-hidden="true"></pre>
             </h1>
             <p class="hero-subtitle">From concurrent systems to <em>production reliability.</em></p>
-            <p class="hero-lede">
-              Software engineer who builds full-stack web applications with ASP.NET Core, C#, React, and Node.js. 
-              Specializing in RESTful API design, unit testing, transactional concurrency, and cloud containerization with Docker.
-            </p>
+            <p class="hero-lede">Software engineer who builds full-stack web applications with ASP.NET Core, C#, React, and Node.js.</p>
             <div class="hero-buttons">
-              <a class="button button-accent" href="#work">Explore selected work <span>↘</span></a>
-              <a class="button button-outline" href="cv.html" data-open-cv aria-haspopup="dialog" aria-controls="case-overlay">View CV <span>↗</span></a>
-              <a class="button button-outline" href="mailto:rafiulshafin007@gmail.com">Contact Directly <span>↗</span></a>
+              <a class="button button-invert" href="#work">Explore selected work <span>↘</span></a>
+              <a class="button button-outline" href="#about">Get to know me <span>↓</span></a>
             </div>
             <div class="hero-meta">
-              <span>DHAKA, BANGLADESH</span><i></i><span>ASP.NET CORE × REACT × POSTGRESQL</span><i></i><span>CONCURRENCY / APIS / DOCKER</span>
+              <span>DHAKA, BANGLADESH</span><i></i><span>ASP.NET CORE × REACT × POSTGRESQL</span><i></i><span>WORK / SYSTEMS / APIS</span>
             </div>
           </div>
-          <div class="hero-ascii-wrap" aria-hidden="true" title="Rafiul Hasan Shafin — Hover to reveal photograph">
-            <div class="hero-ascii-label"><span>PORTRAIT / FIG. 01</span><span>RAFIUL HASAN SHAFIN</span></div>
-            <img class="hero-photo-real" src="assets/images/shafin.jpg" alt="Rafiul Hasan Shafin">
+          <div class="hero-ascii-wrap" aria-hidden="true">
+            <div class="hero-ascii-label"><span>ASCII STUDY / 01</span><span>PORTRAIT / SHAFIN</span></div>
             <pre class="hero-ascii-art">
                                                                                                                 
                                                                                                                 
@@ -183,127 +170,126 @@
                                                                                                                 
                                                                                                                 
                                                                                                                 
-                                               .  ..       .  .      .                                          
-                                      . . . ........  . ........ ..    .                                        
-                                    ................................ ..     . .                                 
-                         .  ..... ............................................. .. .                            
-                      . .. ......................................................... . .                        
-              ..     ......................................................................                     
-             .  ....................................................................... .. .  .                 
-             ....................................         .....................................                 
-         ..................................                .   ....................................             
-    . . . ................................            . .    ..   :.::::.............................           
-   ..............................:::::..                            :.:...::::.......................  .        
-   .......................:::.::::::::.:          :+******+=         ::::::::::::.:..................... .      
- ........................:::::::::::::::.    :=+***######**++=       :::::::::::::::.::...................      
-. ...................:.::::::::::::::::::   :-=+*#####%%##***+.      :::::::::::::::::::................... ..  
-...................::::::::::::::::::::::  .:. ..-+*+=. :=+=*++     :::::::::::::::::::::.................... . 
-.................::::::::::::::::::::::::.     : .:%*-.=   =+++=  -+:::::::::::::::::::::::::.................. 
-...............::::::::::::::::::::::::::  :=--=+:############*+ :+++:::::::::::::::::::::::::.:............... 
-.............:...::::::::::::::::::::::::: .=**#+:*#*##%%%%#**++ #*+::::::::::::::::::::::::::::................
-.............::.::::::::::::::::::::--:-:-  :=++-  .-*######*+-  *+:-::::::::::::::::::::::::::::...............
-............:::::::::::::::::::-::--:----:.  :-    .. ..-**--=.  :--::----::::-:::::::::::::::::.:..............
-............:::::::::::::::::::-----------:.   .:.   :=*:-:...  :-::---:-----:-::::::::::::::::::::.............
-............::::::::::::::::-::-------------:   ...=--=-: .    :#=:---------:---:::::::::::::::::::.:...........
-.........::::::::::::::::::-::::-------------:              .:%%%   --------------::::::::::::::::::.:..........
-...........:::::::::::::::-::--:--------------:.          .#%%@.     :---------------:::::::::::::::.:..........
-..........:::::::::::::::::---------------------       -*#%%%%     .     .----------::-:::::::::::::::::........
-.......:..:::::::::::::::::-------:----------.  .   .+*#%%%%..                 -------::-:::::::::::::::........
-.......::::::::::::::::::::----:------:::.           *%%%%-.                        :::::::::::::::::::.:.......
-.........:::::::::::::::::-:-----:-:::        -=-  . =- @                       ..      :::::::::::::::::.......
-........::::::::::::::::-:::-:---:::         ++*   +%#@%       .          . . .          ::::::::::::::::.......
-........:.:::::::::::::::-::----:::         +*#= ..##@%                .                  :::::::::::::::.:.....
-.........:::::::::::::::::::::::-::        :##     #%                                      ::::::::::::::.......
-........::.:::::::::::::::-:::::-::        ##*   .#%                                       ::::::::::::::.......
-.........::::::::::::::::::::::::::       ###    :%                                         ::::::::::::::......
-...........::::::::::::::::::::::::      +*%     #                                          :::::::::::::.......
-...........::::::::::::::::::::::::      **#    +                                            ::::::::::::.......
-...........:.:.::::::::::::::::::::      *#                                                  :::::::::::........
-............::::::::::::::::::::::.       #                                                  ::::::::::::.......
-..............::::::::::::::::::::        #                                                  ::::::::::.........
-.............:.:.:::::::::::::::::        +                                                  :::::.:::::........
-..................::::::::::::::::                                                            :::::::.:.........
-...................:::::::::::::::                                                            :::::::::.........
- . .................:..:.::.:::::.                                                            .::::::...........
-.......................:::...:.:..                                                            .:::..:...........
- ............................:....                                                            ..................
-   ...............................                                                            ..................
-     ............................                                                             ..................
-    .  ..........................                                                             ..................
-         ........................                                                             ..................
-          ......................                                                             ................ ..
-          . .. .................                                                             .............. ....
+                                                                                                                
+                                                                                                                
+                                                                                                                
+                                                                                                                
+                                            .. . ........... ...                                                
+                                        .. ........................... .                                        
+                                   .. ......................................                                    
+                                 .............................................                                  
+                               .................           ...................... .                             
+                             ..............                    ....................                             
+                          ................           ..      .. . ....................                          
+                         ...............                            ....................                        
+                       ................:         .:+******=-         ::::.:..............                       
+                     ............:::::::.    .-+***######**++:       ::::::.::............                      
+                    ...........::::::::::   :-=+*#######*****=       ::::::::::............                     
+                   ...........:::::::::::  .::-=++***+-::=+**+=.     ::::::::::::...........                    
+                   ..........::::::::::::     -=. :#+::. .-:=++=    :::::::::::::::..........                   
+                  .........::::::::::::::  :-.::=-*%##**==*##**+.-+++:::::::::::::::..........                  
+                  .........::::::::::::::: :+***+:#%#*%%%%%##*+= +**::::::::::::::::...........                 
+                ..........:::::::::::::::: .-+**= . ::######**+-.**::-::::::::::::::::.........                 
+                ........::::::::::::::-:::  .-==. :.:::+#***+=:  :::-:-:-:-::::::::::::.........                
+                .........:::::::::::::--:-:  .  .:+*#++- *+=:-.  ::----:--::::::::::::::........                
+                ........:::::::::::--::----:    :---**#+-.:.    :---------::::::::::::::.........               
+                 ......:.::::::::::-:-:------     . .:::.     ::%# ---------:::::::::::::.......                
+                ........::::::::::::----------              -%%%%   --------:::::::::::::........               
+                ........:::::::::::-::---------:         .#%%%@.      .-------:-::::::::::......                
+                 .......:::::::::::::-----------       +*#%%% ......      .::::::::::::::.......                
+                 ........:::::::::::::-::---:   ..: -*#%%%%@........            :::::::::.......                
+                 .......:::::::::::::::::             %%%% ....                      :::........                
+                  .......:::::::::::::        ==-  . +=.@. .                            .......                 
+                  .........:::::::::         ++*   =%#%%       .              .          ......                 
+                   .........:::::::         =+** ..#*%%                                   ....                  
+                    .........::::::         **.    +%.                                     ..                   
+                     ..........:.::        ***   .#%              .                        .                    
+                      .............       *=*     #                                                             
+                       ............      .+*     *                                                              
+                         ..........      =+*    =                                                               
+                           ........      ==-                                                                    
+                             .....       :+                                                                     
+                               ..         +                                                                     
+                                          -
             </pre>
+            <div class="hero-ascii-footer"><span>BACKEND SYSTEMS</span><i></i><span>DATABASE CONCURRENCY</span><i></i><span>ACID ARCHITECTURE</span></div>
           </div>
         </div>
+        <div class="ticker-band" role="group" aria-label="Areas of experience">
+          <div class="ticker-track" aria-hidden="true">
+            <div class="ticker-group">
+              <span>ASP.NET CORE WEB API</span><b>✳</b>
+              <span>POSTGRESQL ROW LOCKING</span><b>✳</b>
+              <span>C# &amp; RESTFUL APIS</span><b>✳</b>
+              <span>REACT &amp; VITE</span><b>✳</b>
+              <span>DOCKER &amp; NGINX</span><b>✳</b>
+              <span>SQL SERVER STORED PROCEDURES</span><b>✳</b>
+              <span>TESTCONTAINERS &amp; xUNIT</span><b>✳</b>
+              <span>GRAPH TOPOLOGICAL SORT</span><b>✳</b>
+              <span>GEMINI API INTEGRATION</span><b>✳</b>
+            </div>
+            <div class="ticker-group">
+              <span>ASP.NET CORE WEB API</span><b>✳</b>
+              <span>POSTGRESQL ROW LOCKING</span><b>✳</b>
+              <span>C# &amp; RESTFUL APIS</span><b>✳</b>
+              <span>REACT &amp; VITE</span><b>✳</b>
+              <span>DOCKER &amp; NGINX</span><b>✳</b>
+              <span>SQL SERVER STORED PROCEDURES</span><b>✳</b>
+              <span>TESTCONTAINERS &amp; xUNIT</span><b>✳</b>
+              <span>GRAPH TOPOLOGICAL SORT</span><b>✳</b>
+              <span>GEMINI API INTEGRATION</span><b>✳</b>
+            </div>
+            <div class="ticker-group">
+              <span>ASP.NET CORE WEB API</span><b>✳</b>
+              <span>POSTGRESQL ROW LOCKING</span><b>✳</b>
+              <span>C# &amp; RESTFUL APIS</span><b>✳</b>
+              <span>REACT &amp; VITE</span><b>✳</b>
+              <span>DOCKER &amp; NGINX</span><b>✳</b>
+              <span>SQL SERVER STORED PROCEDURES</span><b>✳</b>
+              <span>TESTCONTAINERS &amp; xUNIT</span><b>✳</b>
+              <span>GRAPH TOPOLOGICAL SORT</span><b>✳</b>
+              <span>GEMINI API INTEGRATION</span><b>✳</b>
+            </div>
+          </div>
+        </div>
+        <div class="hero-bottom">
+          <span>INDEPENDENT PORTFOLIO <b>—</b> RAFIUL HASAN SHAFIN</span>
+          <a href="#about">SCROLL TO EXPLORE <span class="scroll-arrow">↓</span></a>
+        </div>
+        <div class="hero-coordinate coordinate-left">23°49′ N / 90°25′ E</div>
+        <div class="hero-coordinate coordinate-right">FIG. 001 — BACKEND / CONCURRENCY</div>
       </div>
     </section>
 
-    <!-- SECTION 01: PROFILE / ABOUT -->
+    <!-- SECTION 01: PROFILE -->
     <section class="about section-block" id="about" data-section="01">
+      <div class="section-grid-base" aria-hidden="true"></div>
+      <canvas class="section-grid-canvas" aria-hidden="true"></canvas>
+      <div class="section-grid-matte" aria-hidden="true"></div>
       <div class="section-bar">
         <span>01 / PROFILE</span>
-        <span>THE PERSON BEHIND THE SYSTEMS</span>
+        <span>THE PERSON BEHIND THE WORK</span>
         <span>ABOUT — RS</span>
       </div>
-      <div class="about-inner section-inner">
-        <div class="about-grid">
-          <div class="about-copy" data-reveal>
-            <p class="kicker"><span class="live-dot"></span> RELIABLE ARCHITECTURES · ZERO RACE CONDITIONS</p>
-            <h2>I build reliable systems from data layer to interface.</h2>
-            <p>
-              I specialize in designing and engineering backend services that maintain strict transactional consistency under pressure. 
-              Whether managing concurrent seat reservations with database locks or orchestrating complex relational schemas in enterprise retail systems, 
-              my focus is on clean architecture, verifiable test suites, and reproducible deployments.
-            </p>
-            <p>
-              I also interned in AI Strategy &amp; Governance at Grameenphone Ltd., transforming enterprise risk data into normalized query-ready databases with baseline forecasting.
-            </p>
-            <div class="about-actions">
-              <a class="button button-outline" href="about.html" data-open-profile aria-haspopup="dialog" aria-controls="case-overlay">Full Profile &amp; Practice ↗</a>
-              <a class="button button-outline" href="cv.html" data-open-cv aria-haspopup="dialog" aria-controls="case-overlay">View CV ↗</a>
-            </div>
-          </div>
-          <div class="about-metrics" data-reveal>
-            <article class="metric-card">
-              <strong>4<span>+</span></strong>
-              <small>FULL-STACK PLATFORMS</small>
-              <p>Production-ready web systems built with ASP.NET Core, React, TypeScript, and Node.js.</p>
-            </article>
-            <article class="metric-card">
-              <strong>0<span>%</span></strong>
-              <small>DOUBLE BOOKING</small>
-              <p>Achieved in high-concurrency seat reservation stress tests using PostgreSQL row-level locks.</p>
-            </article>
-            <article class="metric-card">
-              <strong>6</strong>
-              <small>ENTERPRISE MODULES</small>
-              <p>Unified under a reusable stored-procedure REST API in the flagship retail POS architecture.</p>
-            </article>
-          </div>
+      <div class="about-layout section-inner">
+        <div class="about-title" data-reveal>
+          <p class="kicker">A LITTLE CONTEXT</p>
+          <h2>Curiosity is a<br>useful <em>starting point.</em></h2>
+          <div class="scribble-note">LOOK CLOSER<br>THINK CLEARER <span>↗</span></div>
         </div>
-
-        <div class="discipline-grid" data-reveal>
-          <article class="discipline-card">
-            <span>01 / DISCIPLINE</span>
-            <h3>Backend Architecture &amp; APIs</h3>
-            <p>RESTful API design, domain-driven boundaries, Entity Framework Core, and Prisma ORM.</p>
-          </article>
-          <article class="discipline-card">
-            <span>02 / DISCIPLINE</span>
-            <h3>Database &amp; Concurrency</h3>
-            <p>Pessimistic row-locking (SELECT FOR UPDATE), stored procedures, schema normalization, and ACID guarantees.</p>
-          </article>
-          <article class="discipline-card">
-            <span>03 / DISCIPLINE</span>
-            <h3>Automated Integration Testing</h3>
-            <p>xUnit, Testcontainers spinning up real ephemeral Docker databases, Vitest, and Supertest suites.</p>
-          </article>
-          <article class="discipline-card">
-            <span>04 / DISCIPLINE</span>
-            <h3>Cloud &amp; Containerization</h3>
-            <p>Multi-stage Dockerfiles, Docker Compose service orchestration, Nginx reverse proxies, and Render cloud deploy.</p>
-          </article>
+        <div class="about-copy" data-reveal>
+          <p class="about-lede">I turn complex business requirements into resilient backend architectures and clean, responsive interfaces that teams can trust.</p>
+          <p>My work spans full-stack engineering with ASP.NET Core, C#, React, and Node.js. I specialize in RESTful API design, unit testing, transactional concurrency, and relational modeling in PostgreSQL and SQL Server.</p>
+          <p>Whether preventing overbooking in concurrent seat reservation engines with row-level locks or orchestrating multi-module retail platforms with pre-compiled stored procedures, I build software that performs under load.</p>
+          <p class="quiet-copy">I also interned in AI Strategy &amp; Governance at Grameenphone Ltd., normalizing historical risk records into query-ready schemas with baseline forecasting.</p>
+          <a class="underlined-link" href="#contact">Let’s connect <span>↗</span></a>
+          <a class="profile-overlay-cta button button-outline" href="about.html" data-open-profile aria-haspopup="dialog" aria-controls="case-overlay">Read the full profile <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="about-facts" data-reveal>
+          <div><span>01 / BACKEND</span><b>ASP.NET Core &amp; APIs</b></div>
+          <div><span>02 / CONCURRENCY</span><b>PostgreSQL Row Locks</b></div>
+          <div><span>03 / TESTING</span><b>xUnit &amp; Testcontainers</b></div>
+          <div><span>04 / DEVOPS</span><b>Docker &amp; Nginx Gateway</b></div>
         </div>
       </div>
     </section>
@@ -318,273 +304,264 @@
       </div>
       <div class="work-heading section-inner" data-reveal>
         <div>
-          <p class="kicker">REAL CODE · PROVEN CONCURRENCY &amp; ARCHITECTURE</p>
-          <h2>Here’s what I’ve engineered.</h2>
+          <p class="kicker">REAL WORK · PROVEN CONCURRENCY &amp; ARCHITECTURE</p>
+          <h2>Here’s what I’ve worked on.</h2>
         </div>
-        <p class="heading-note">Technical platforms with verifiable code and interactive documentation.</p>
+        <p class="heading-note">Production systems with verifiable code and interactive documentation.</p>
       </div>
-
       <div class="project-grid section-inner">
         <!-- PROJECT 01: FLAGSHIP -->
         <article class="project-card project-featured" data-reveal>
           <div class="project-card-head">
             <span>01 — FLAGSHIP SYSTEM</span>
-            <span>HIGH CONCURRENCY / FIG. 01</span>
+            <span>CONCURRENCY PLATFORM / FIG. 01</span>
           </div>
           <div class="featured-layout">
             <div class="featured-copy">
               <p class="mono-label">PESSIMISTIC LOCKING → AUTOMATED TIMEOUT → REPLICA CONSISTENCY</p>
               <h3>School Admission System</h3>
-              <p>
-                A Dockerized admission platform with an ASP.NET Core Web API, React frontend, and PostgreSQL. 
-                Students reserve seats, confirm through a simulated payment, and lose holds automatically when checkout timers expire.
-                Eliminated double bookings across two backend instances via PostgreSQL row-level locks.
-              </p>
+              <p>I built a Dockerized admission platform with an ASP.NET Core Web API, React frontend, and PostgreSQL where students reserve seats under heavy concurrent load without double-booking.</p>
               <div class="featured-metrics">
-                <div><strong>0%</strong><small>Double-booking under concurrent load</small></div>
-                <div><strong>2</strong><small>Backend instances on single DB</small></div>
-                <div><strong>100%</strong><small>Testcontainers &amp; Vitest coverage</small></div>
+                <div><strong>0<span>%</span></strong><small>double-booking under concurrent load</small></div>
+                <div><strong>02</strong><small>load-balanced backend replicas</small></div>
+                <div><strong>100<span>%</span></strong><small>Testcontainers &amp; Vitest pass</small></div>
               </div>
-              <div class="project-tags">
-                <span>ASP.NET Core Web API</span><span>React</span><span>PostgreSQL</span><span>Docker Compose</span><span>Nginx</span><span>xUnit</span><span>Testcontainers</span>
-              </div>
-              <div class="project-actions">
-                <a class="project-link" href="case-studies/school-admission-system.html" data-open-case aria-haspopup="dialog" aria-controls="case-overlay">
-                  Read Case Study <span aria-hidden="true">↗</span>
-                </a>
-                <a class="project-link project-link-subtle" href="https://github.com/rafiulshafin" target="_blank" rel="noopener">
-                  GitHub Repository <span aria-hidden="true">↗</span>
-                </a>
-              </div>
+              <a class="featured-cta" href="case-studies/school-admission-system.html" data-open-case aria-haspopup="dialog" aria-controls="case-overlay">Explore the full workflow <span>↗</span></a>
             </div>
+            <div class="home-system-map" aria-label="Overview of the School Admission workflow">
+              <div class="home-map-top"><span>CONCURRENCY ARCHITECTURE MODEL</span><span class="map-live"><i></i> RECONSTRUCTED</span></div>
+              <div class="home-map-row home-map-first">
+                <div class="home-map-node signal"><b>01 <small>REQUEST</small></b><strong>Seat Selection</strong><span>React interface · Axios payload · Idempotent key</span></div>
+                <i class="map-arrow">→</i>
+                <div class="home-map-node research"><b>02 <small>GATEWAY</small></b><strong>Nginx Reverse Proxy</strong><span>Rate limit · SSL termination · Dual API load balance</span></div>
+                <i class="map-arrow">→</i>
+                <div class="home-map-node decide"><b>03 <small>LOCKING</small></b><strong>Row-Level Lock</strong><span>SELECT FOR UPDATE · Capacity check · Hold TTL</span></div>
+              </div>
+              <div class="home-map-branch"><span></span><small>ACTIVATE MULTI-CONTAINER CLOUD REPLICAS</small><span></span></div>
+              <div class="home-channel-row">
+                <div><i class="channel-icon">⚡</i><b>API 01</b><small>ASP.NET Core</small></div>
+                <div><i class="channel-icon">⚡</i><b>API 02</b><small>ASP.NET Core</small></div>
+                <div><i class="channel-icon">▣</i><b>POSTGRES</b><small>Single DB</small></div>
+                <div><i class="channel-icon">▤</i><b>TESTS</b><small>Testcontainers</small></div>
+              </div>
+              <div class="home-crm-bar"><span class="crm-orbit">◎</span><strong>POSTGRESQL CLUSTER <small>ACID ISOLATION</small></strong><span>pessimistic row locking · transaction rollback · zero double-booking</span><i class="crm-pulse"></i></div>
+              <div class="home-map-row home-map-last">
+                <div class="home-map-node"><b>04 <small>SWEEP</small></b><strong>Timeout Worker</strong><span>Hosted background service frees unconfirmed seats</span></div><i class="map-arrow">→</i>
+                <div class="home-map-node activation"><b>05 <small>PAYMENT</small></b><strong>Simulated Gateway</strong><span>Student verifies payment token within window</span></div><i class="map-arrow">→</i>
+                <div class="home-map-node handoff"><b>06 <small>CONFIRM</small></b><strong>Permanent Seat</strong><span>Final commit · student enrollment record saved</span></div>
+              </div>
+              <div class="home-rfp-route"><span>VERIFICATION ROUTE</span><b>xUnit + Testcontainers (real PostgreSQL) → Vitest (React UI) → Docker Compose staging</b><i>100% concurrency stress test pass rate</i></div>
+            </div>
+          </div>
+          <div class="project-card-foot">
+            <span>PRODUCTION ARCHITECTURE / FULL SOURCE</span>
+            <a class="case-link" href="case-studies/school-admission-system.html" data-open-case aria-haspopup="dialog" aria-controls="case-overlay">VIEW FULL CASE <span class="round-arrow">↗</span></a>
           </div>
         </article>
 
         <!-- PROJECT 02: POS SYSTEM -->
-        <article class="project-card" data-reveal>
-          <div class="project-card-head">
-            <span>02 — ENTERPRISE POS</span>
-            <span>RETAIL SYSTEM / FIG. 02</span>
-          </div>
-          <div class="project-card-body">
-            <p class="mono-label">SIX BUSINESS MODULES · STORED PROCEDURE DATA LAYER</p>
-            <h3>Point of Sale (POS) Management System</h3>
-            <p>
-              Web-based POS in ASP.NET Core MVC, C#, and SQL Server covering authentication, employee, product, warehouse, receiving, and stock management.
-              Engineered a unified REST API layer executing parameterized stored procedures with searchable dropdowns and session security.
-            </p>
-            <div class="project-tags">
-              <span>C#</span><span>ASP.NET Core MVC</span><span>SQL Server</span><span>Stored Procedures</span><span>Bootstrap</span><span>REST API</span>
+        <article class="project-card project-proposal project-whitepaper" data-reveal>
+          <div class="project-card-head"><span>02 — ENTERPRISE POS</span><span>SIX MODULES / FIG. B</span></div>
+          <div class="project-art proposal-art" aria-hidden="true">
+            <div class="paper-stack">
+              <div class="stack-page page-back"><span>SQL SERVER / 06</span><i></i><i></i><i></i></div>
+              <div class="stack-page page-mid"><span>STORED PROCS / 02</span><i></i><i></i><i></i></div>
+              <div class="stack-page page-front"><span class="paper-brand">RS<span>.</span></span><b>POS<br>ENTERPRISE<br>SYSTEM.</b><small>C# → ASP.NET CORE → SQL SERVER</small><i class="page-stamp">RETAIL<br>CRUD</i></div>
             </div>
-            <div class="project-actions">
-              <a class="project-link" href="case-studies/pos-management-system.html" data-open-case aria-haspopup="dialog" aria-controls="case-overlay">
-                Read Case Study <span aria-hidden="true">↗</span>
-              </a>
-              <a class="project-link project-link-subtle" href="https://github.com/rafiulshafin" target="_blank" rel="noopener">
-                GitHub Repository <span aria-hidden="true">↗</span>
-              </a>
-            </div>
+            <div class="paper-side-index">01 — 06<br><span>ENTERPRISE MODULES</span></div>
           </div>
+          <div class="project-card-copy">
+            <p class="mono-label">RETAIL MANAGEMENT / ASP.NET CORE MVC</p>
+            <h3>Point of Sale (POS) Management System.</h3>
+            <p>Built a web-based POS covering six modules: authentication, employee, product, warehouse, receiving, and stock management via stored procedures.</p>
+            <div class="tag-row"><span>C#</span><span>ASP.NET Core MVC</span><span>SQL Server</span><span>Stored Procedures</span></div>
+          </div>
+          <div class="project-card-foot"><span>6 MODULES / STORED PROCEDURE LAYER</span><a class="case-link" href="case-studies/pos-management-system.html" data-open-case aria-haspopup="dialog" aria-controls="case-overlay">VIEW CASE <span class="round-arrow">↗</span></a></div>
         </article>
 
-        <!-- PROJECT 03: DOOMSDAY MCU PLANNER -->
-        <article class="project-card" data-reveal>
-          <div class="project-card-head">
-            <span>03 — GRAPH ALGORITHMS</span>
-            <span>TOPOLOGICAL SORT / FIG. 03</span>
-          </div>
-          <div class="project-card-body">
-            <p class="mono-label">O(V+E) TOPOLOGICAL SORT · DYNAMIC PROGRAMMING TICKET SOLVER</p>
-            <h3>Doomsday Ready: MCU Rewatch &amp; Seat Planner</h3>
-            <p>
-              Full-stack system in React, Express, TypeScript, PostgreSQL, and Prisma. Resolves chronological narrative prerequisites using Kahn's algorithm 
-              with cycle detection, and optimizes group ticket bundle allocation using custom dynamic programming.
-            </p>
-            <div class="project-tags">
-              <span>TypeScript</span><span>Node.js</span><span>Express</span><span>React</span><span>PostgreSQL</span><span>Prisma</span><span>Docker</span>
-            </div>
-            <div class="project-actions">
-              <a class="project-link" href="case-studies/doomsday-mcu-planner.html" data-open-case aria-haspopup="dialog" aria-controls="case-overlay">
-                Read Case Study <span aria-hidden="true">↗</span>
-              </a>
-              <a class="project-link project-link-subtle" href="https://github.com/rafiulshafin" target="_blank" rel="noopener">
-                GitHub Repository <span aria-hidden="true">↗</span>
-              </a>
+        <!-- PROJECT 03: MCU PLANNER -->
+        <article class="project-card project-brief project-rfp" data-reveal>
+          <div class="project-card-head"><span>03 — GRAPH ALGORITHMS</span><span>TOPOLOGICAL SORT / FIG. C</span></div>
+          <div class="project-art brief-art" aria-hidden="true">
+            <div class="rfp-board">
+              <div class="rfp-board-head"><span>PREREQUISITE MATRIX</span><span>ALGORITHM / 03</span></div>
+              <div class="rfp-matrix">
+                <div class="rfp-cell"><i>01</i><b>DIRECTED GRAPH</b><span></span><span></span></div>
+                <div class="rfp-cell"><i>02</i><b>KAHN'S SORT</b><span></span><span></span></div>
+                <div class="rfp-cell is-focus"><i>03</i><b>CYCLE CHECK</b><span></span><span></span></div>
+                <div class="rfp-cell"><i>04</i><b>DP SOLVER</b><span></span><span></span></div>
+              </div>
+              <div class="rfp-board-foot"><b>MINIMUM TICKET BUNDLES</b><span>O(V+E) TOPOLOGICAL RESOLUTION</span></div>
             </div>
           </div>
+          <div class="project-card-copy">
+            <p class="mono-label">GRAPH THEORY / DYNAMIC PROGRAMMING</p>
+            <h3>Doomsday Ready: MCU Rewatch &amp; Ticket Planner.</h3>
+            <p>Full-stack app in React, Express, TypeScript, PostgreSQL, and Prisma with custom Kahn's topological sort and dynamic programming knapsack ticket optimizer.</p>
+            <div class="tag-row"><span>TypeScript</span><span>React</span><span>PostgreSQL</span><span>Prisma</span><span>Docker</span></div>
+          </div>
+          <div class="project-card-foot"><span>ALGORITHMIC ENGINE / LIVE ON RENDER</span><a class="case-link" href="case-studies/doomsday-mcu-planner.html" data-open-case aria-haspopup="dialog" aria-controls="case-overlay">VIEW CASE <span class="round-arrow">↗</span></a></div>
         </article>
 
         <!-- PROJECT 04: TASKFLOW -->
-        <article class="project-card" data-reveal>
-          <div class="project-card-head">
-            <span>04 — FULL-STACK PRODUCT</span>
-            <span>PRODUCTIVITY &amp; AI / FIG. 04</span>
-          </div>
-          <div class="project-card-body">
-            <p class="mono-label">FIVE PERSPECTIVE VIEWS · GEMINI API AUTOMATED BREAKDOWN</p>
-            <h3>TaskFlow: Project Management Platform</h3>
-            <p>
-              Interactive project management platform with Kanban, list, calendar, timeline, and analytics views.
-              Features RESTful endpoints for six entity types, automated JSON/CSV backup, and Gemini AI task decomposition.
-            </p>
-            <div class="project-tags">
-              <span>Node.js</span><span>Express</span><span>Chart.js</span><span>Gemini API</span><span>HTML5</span><span>CSS3</span><span>Render</span>
-            </div>
-            <div class="project-actions">
-              <a class="project-link" href="case-studies/taskflow-project-platform.html" data-open-case aria-haspopup="dialog" aria-controls="case-overlay">
-                Read Case Study <span aria-hidden="true">↗</span>
-              </a>
-              <a class="project-link project-link-subtle" href="https://github.com/rafiulshafin" target="_blank" rel="noopener">
-                GitHub Repository <span aria-hidden="true">↗</span>
-              </a>
+        <article class="project-card project-workflow project-automation" data-reveal>
+          <div class="project-card-head"><span>04 — FULL-STACK PRODUCT</span><span>5 VIEWS &amp; AI / FIG. D</span></div>
+          <div class="project-art workflow-art" aria-hidden="true">
+            <div class="ops-console">
+              <div class="ops-top"><span class="ops-lights"><i></i><i></i><i></i></span><b>VIEW ORCHESTRATION</b><span>KANBAN / TIMELINE / ANALYTICS</span></div>
+              <div class="ops-channels"><div><i>▤</i><b>KANBAN</b><small>Drag-and-drop</small></div><div><i>⏱</i><b>TIMELINE</b><small>Gantt schedule</small></div><div><i>📈</i><b>ANALYTICS</b><small>Chart.js</small></div></div>
+              <div class="ops-link-line"><i></i><i></i><i></i></div>
+              <div class="ops-crm"><span>◎</span><div><b>GEMINI API</b><small>Intelligent task breakdown</small></div><em>PROMPT → DELIVERABLES</em></div>
+              <div class="ops-footer"><span>JSON / CSV BACKUP</span><span>RECURRING TIMERS</span></div>
             </div>
           </div>
+          <div class="project-card-copy">
+            <p class="mono-label">PRODUCTIVITY / NODE.JS &amp; AI</p>
+            <h3>TaskFlow: Project Management Platform.</h3>
+            <p>Task management platform with Kanban, list, calendar, timeline, and analytics views, automated JSON/CSV backups, and Gemini AI task breakdown.</p>
+            <div class="tag-row"><span>Node.js</span><span>Express</span><span>Chart.js</span><span>Gemini API</span></div>
+          </div>
+          <div class="project-card-foot"><span>5 PERSPECTIVE VIEWS / CLOUD DEPLOYED</span><a class="case-link" href="case-studies/taskflow-project-platform.html" data-open-case aria-haspopup="dialog" aria-controls="case-overlay">VIEW CASE <span class="round-arrow">↗</span></a></div>
         </article>
 
-        <!-- PROJECT 05: ENTERPRISE RISK ANALYTICS -->
-        <article class="project-card" data-reveal>
-          <div class="project-card-head">
-            <span>05 — ENTERPRISE RISK</span>
-            <span>GRAMEENPHONE INTERNSHIP / FIG. 05</span>
-          </div>
-          <div class="project-card-body">
-            <p class="mono-label">ENTERPRISE RISK MANAGEMENT · TIME-SERIES BASELINE</p>
-            <h3>Enterprise Risk Analytics &amp; AI Governance</h3>
-            <p>
-              Engineered during AI Strategy &amp; Governance internship at Grameenphone Ltd. Turned historical semi-structured risk logs into 
-              normalized relational databases with validation rules and baseline forecasting indicators.
-            </p>
-            <div class="project-tags">
-              <span>Data Normalization</span><span>Risk Modeling</span><span>Enterprise DB</span><span>Baseline Forecasting</span>
-            </div>
-            <div class="project-actions">
-              <a class="project-link" href="case-studies/enterprise-risk-analytics.html" data-open-case aria-haspopup="dialog" aria-controls="case-overlay">
-                Read Case Study <span aria-hidden="true">↗</span>
-              </a>
+        <!-- PROJECT 05: GRAMEENPHONE RISK ENGINE -->
+        <article class="project-card project-brand" data-reveal>
+          <div class="project-card-head"><span>05 — ENTERPRISE RISK</span><span>GRAMEENPHONE LTD. / FIG. E</span></div>
+          <div class="project-art brand-art" aria-hidden="true">
+            <div class="brand-stage">
+              <div class="brand-poster"><span>RISK / AIUB</span><b>NORMALIZE<br>PREDICT<br>GOVERN.</b><i></i><small>EARLY-WARNING · AUDIT · FORECAST</small></div>
+              <div class="brand-swatches"><i></i><i></i><i></i><i></i></div>
+              <div class="brand-format-cards"><div><span>01 / SCHEMA</span><b>01</b></div><div><span>02 / BASELINE</span><b>02</b></div><div><span>03 / AUDIT</span><b>03</b></div></div>
             </div>
           </div>
+          <div class="project-card-copy">
+            <p class="mono-label">AI STRATEGY &amp; GOVERNANCE INTERNSHIP</p>
+            <h3>Enterprise Risk Analytics &amp; Forecasting.</h3>
+            <p>Built a pilot risk analytics prototype at Grameenphone Ltd. turning historical semi-structured data into query-ready normalized schemas with automated monitoring.</p>
+            <div class="tag-row"><span>Data Normalization</span><span>Risk Modeling</span><span>Baseline Forecasting</span></div>
+          </div>
+          <div class="project-card-foot"><span>ENTERPRISE RISK MANAGEMENT / NOV 2025 – FEB 2026</span><a class="case-link" href="case-studies/enterprise-risk-analytics.html" data-open-case aria-haspopup="dialog" aria-controls="case-overlay">VIEW CASE <span class="round-arrow">↗</span></a></div>
         </article>
 
-        <!-- PROJECT 06: CLOUD INFRASTRUCTURE & TESTING -->
-        <article class="project-card" data-reveal>
-          <div class="project-card-head">
-            <span>06 — DEVOPS ARCHITECTURE</span>
-            <span>CONTAINERS &amp; CI / FIG. 06</span>
-          </div>
-          <div class="project-card-body">
-            <p class="mono-label">MULTI-STAGE BUILDS · REVERSE PROXY · ZERO-DRIFT TESTING</p>
-            <h3>Cloud Infrastructure &amp; Containerized CI</h3>
-            <p>
-              Production Docker Compose environments with Nginx reverse proxy load distribution and SSL termination.
-              Integrated Testcontainers into CI to spin up real ephemeral PostgreSQL instances on every test run.
-            </p>
-            <div class="project-tags">
-              <span>Docker</span><span>Docker Compose</span><span>Nginx</span><span>Testcontainers</span><span>xUnit</span><span>Render</span>
-            </div>
-            <div class="project-actions">
-              <a class="project-link" href="case-studies/cloud-infrastructure-devops.html" data-open-case aria-haspopup="dialog" aria-controls="case-overlay">
-                Read Case Study <span aria-hidden="true">↗</span>
-              </a>
+        <!-- PROJECT 06: DEVOPS INFRASTRUCTURE -->
+        <article class="project-card project-posm" data-reveal>
+          <div class="project-card-head"><span>06 — DEVOPS INFRASTRUCTURE</span><span>DOCKER &amp; CI / FIG. F</span></div>
+          <div class="project-art posm-art" aria-hidden="true">
+            <div class="posm-dashboard">
+              <div class="posm-header"><span>DOCKER COMPOSE</span><b>CONTAINERS / 01</b></div>
+              <div class="posm-dashboard-grid">
+                <div class="posm-store"><span class="store-label">NGINX GATEWAY</span><i></i><i></i><i></i><i></i><b>REVERSE PROXY</b></div>
+                <div class="posm-list"><span class="store-label">TESTCONTAINERS</span><i></i><i></i><i></i><i></i><b>EPHEMERAL DB</b></div>
+                <div class="posm-calendar"><span class="store-label">MULTI-STAGE BUILDS</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
             </div>
           </div>
+          <div class="project-card-copy">
+            <p class="mono-label">CONTAINERIZATION / TESTING ARCHITECTURE</p>
+            <h3>Cloud Infrastructure &amp; Containerized CI.</h3>
+            <p>Multi-container production environments with Nginx reverse proxy load distribution and Testcontainers spinning up real ephemeral PostgreSQL instances.</p>
+            <div class="tag-row"><span>Docker</span><span>Docker Compose</span><span>Nginx</span><span>Testcontainers</span></div>
+          </div>
+          <div class="project-card-foot"><span>ZERO-DRIFT TESTING / PRODUCTION ARCHITECTURE</span><a class="case-link" href="case-studies/cloud-infrastructure-devops.html" data-open-case aria-haspopup="dialog" aria-controls="case-overlay">VIEW CASE <span class="round-arrow">↗</span></a></div>
         </article>
       </div>
+      <p class="work-note section-inner">Metrics are kept separate where attribution is not established. Process diagrams on this site are original architectural reconstructions.</p>
     </section>
 
     <!-- SECTION 03: APPROACH -->
     <section class="approach section-block" id="approach" data-section="03">
-      <div class="section-bar">
-        <span>03 / APPROACH</span>
-        <span>A RELIABLE ENGINEERING METHOD</span>
-        <span>PROCESS NOTES — 01</span>
-      </div>
+      <div class="section-grid-base" aria-hidden="true"></div>
+      <canvas class="section-grid-canvas" aria-hidden="true"></canvas>
+      <div class="section-grid-matte" aria-hidden="true"></div>
+      <div class="section-bar"><span>03 / APPROACH</span><span>A RELIABLE WORKING METHOD</span><span>PROCESS NOTES — 01</span></div>
       <div class="approach-inner section-inner">
-        <div class="approach-intro" data-reveal>
-          <p class="kicker"><span class="live-dot"></span> DISCIPLINED EXECUTION</p>
-          <h2>How I approach building software.</h2>
-          <p>Writing code is only one step. Building production software requires understanding data constraints, concurrency edge cases, and automated validation before shipping.</p>
+        <div class="approach-heading" data-reveal>
+          <div>
+            <p class="kicker">MODEL → VERIFY → SHIP</p>
+            <h2>Model the data.<br><em>Make it resilient.</em></h2>
+          </div>
+          <p>Model the data. Make it resilient.</p>
         </div>
-        <div class="approach-grid" data-reveal>
-          <article class="approach-card">
-            <span class="approach-num">01</span>
-            <h3>Model Data &amp; Concurrency</h3>
-            <p>Define normalized relational schemas, unique constraints, and transaction isolation levels before writing business logic. Eliminate race conditions at the engine level.</p>
+        <div class="process-track">
+          <article class="process-step" data-reveal>
+            <div class="process-top"><span>01</span><span>ISOLATE</span><i>⌕</i></div>
+            <h3>Model data &amp; concurrency.</h3>
+            <p>Define normalized relational schemas, explicit transaction boundaries, and isolation guarantees before touching controller logic.</p>
+            <div class="process-base"><span>START WITH CONSTRAINTS</span><i></i></div>
           </article>
-          <article class="approach-card">
-            <span class="approach-num">02</span>
-            <h3>Test Against Real Engines</h3>
-            <p>Mock objects can hide subtle database bugs. I use Testcontainers and integration suites with real PostgreSQL and SQL Server engines to prove consistency.</p>
+          <article class="process-step" data-reveal>
+            <div class="process-top"><span>02</span><span>VERIFY</span><i>▤</i></div>
+            <h3>Test against real engines.</h3>
+            <p>Use Testcontainers and integration suites with real PostgreSQL and SQL Server instances rather than inaccurate mocks.</p>
+            <div class="process-base"><span>PROVE INTEGRITY</span><i></i></div>
           </article>
-          <article class="approach-card">
-            <span class="approach-num">03</span>
-            <h3>Containerize &amp; Deploy</h3>
-            <p>Package services into lightweight multi-stage Docker images, coordinate dependencies with Docker Compose, and route through Nginx reverse proxies.</p>
+          <article class="process-step" data-reveal>
+            <div class="process-top"><span>03</span><span>DEPLOY</span><i>↗</i></div>
+            <h3>Containerize and ship.</h3>
+            <p>Package services into lightweight multi-stage Docker images, coordinate dependencies with Docker Compose, and route via Nginx.</p>
+            <div class="process-base"><span>ZERO DRIFT</span><i></i></div>
           </article>
         </div>
       </div>
+      <div class="approach-ghost" aria-hidden="true">CLARITY / UTILITY / MOMENTUM</div>
     </section>
 
-    <!-- SECTION 04: BLOG / FIELD NOTES -->
+    <!-- SECTION 04: BLOG -->
     <section class="blog section-block" id="blog" data-section="04" aria-labelledby="blog-title">
-      <div class="section-bar">
-        <span>04 / BLOG</span>
-        <span>ENGINEERING FIELD NOTES</span>
-        <span>POST INDEX — 00</span>
-      </div>
+      <div class="blog-gradient-ascii" aria-hidden="true"><canvas></canvas></div>
+      <div class="section-bar"><span>04 / BLOG</span><span>FIELD NOTES / ORIGINAL WRITING</span><span>POST INDEX — 05</span></div>
       <div class="blog-heading section-inner" data-reveal>
-        <div>
-          <p class="kicker"><span class="live-dot"></span> UPCOMING TECHNICAL ARTICLES</p>
-          <h2 id="blog-title">Engineering field notes.</h2>
+        <div class="blog-heading-copy">
+          <p class="kicker">FIELD NOTES / IDEAS / PRACTICE</p>
+          <h2 id="blog-title"><span>Notes from the work</span><em>and beyond.</em></h2>
+          <p>Thoughts on technology, systems engineering, databases, and scalable web architectures.</p>
         </div>
-        <p class="heading-note">In-depth technical writeups on concurrency, backend architecture, and database design.</p>
+        <a class="blog-heading-index blog-archive-link" href="/blogs/" aria-label="View all blogs"><b>RS</b><small>VIEW ALL<br>ARTICLES</small><i aria-hidden="true">↗</i></a>
       </div>
-
-      <div class="blog-carousel" data-blog-carousel>
-        <article class="blog-card blog-card-empty" data-blog-card="0" data-card-index="0" data-empty="true" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="blog-empty-title">
-          <header class="blog-card-head">
-            <div class="blog-card-art"><span class="blog-empty-art-word">CODE</span><em>soon.</em><i></i><b>SYSTEMS → PRODUCTION</b></div>
-            <span class="blog-card-category">ENGINEERING ARCHIVE / IN PREPARATION</span>
+      <div class="blog-carousel" data-blog-carousel data-state="ready" data-inview="true" role="region" aria-label="Blog posts carousel">
+        <div class="blog-carousel-viewport" data-blog-viewport tabindex="0" aria-label="Published blog posts; use horizontal scrolling to explore">
+          <div class="blog-carousel-track" data-blog-track>
+            <div class="blog-carousel-group" data-blog-group></div>
+          </div>
+        </div>
+        <article class="blog-empty-card" data-blog-empty aria-labelledby="blog-empty-title" style="display:none;">
+          <header class="blog-card-media blog-empty-media">
+            <span class="blog-card-media-index">FIELD NOTES / 00</span>
+            <div class="blog-empty-art" aria-hidden="true"><span class="blog-empty-art-word">WRITE</span><em>soon.</em><i></i><b>IDEAS → USEFUL WORK</b></div>
+            <span class="blog-card-category">EDITORIAL ARCHIVE / IN PREPARATION</span>
           </header>
           <div class="blog-card-body">
-            <div class="blog-card-meta"><span>POST INDEX / 00</span><span>IN PREPARATION</span></div>
-            <h3 id="blog-empty-title">Concurrency in PostgreSQL: Row-Level Locking vs Application Mutexes</h3>
-            <p>This technical article is currently in preparation. It explores pessimistic row locking patterns, transaction deadlocks, and consistency across distributed replicas.</p>
+            <div class="blog-card-meta"><span>POST INDEX / 00</span><span>NOT PUBLISHED</span></div>
+            <h3 id="blog-empty-title">The first field note is being prepared.</h3>
+            <p>This archive is ready for original articles. No sample posts or placeholder articles have been published.</p>
             <div class="blog-card-foot"><span>BY RAFIUL HASAN SHAFIN</span><span class="blog-card-arrow" aria-hidden="true">↗</span></div>
           </div>
         </article>
         <div class="blog-carousel-bottom section-inner">
-          <p class="blog-carousel-status" data-blog-status role="status" aria-live="polite">POST INDEX / 00 <span>—</span> ARTICLES IN PREPARATION</p>
-          <button class="blog-motion-toggle" data-blog-motion-toggle type="button" aria-pressed="false" aria-label="Pause automatic blog scrolling" hidden>PAUSE MOTION <span aria-hidden="true">Ⅱ</span></button>
+          <p class="blog-carousel-status" data-blog-status role="status" aria-live="polite">POST INDEX / 05 <span>—</span> 5 ARTICLES PUBLISHED</p>
+          <button class="blog-motion-toggle" data-blog-motion-toggle type="button" aria-pressed="false" aria-label="Pause automatic blog scrolling">PAUSE MOTION <span aria-hidden="true">Ⅱ</span></button>
         </div>
       </div>
     </section>
 
     <!-- SECTION 05: CONTACT -->
     <section class="contact section-block" id="contact" data-section="05">
-      <div class="section-bar">
-        <span>05 / CONTACT</span>
-        <span>HAVE A ROLE OR PROJECT IN MIND?</span>
-        <span>OPEN CHANNEL — 05</span>
-      </div>
+      <div class="section-bar"><span>05 / CONTACT</span><span>HAVE SOMETHING IN MIND?</span><span>OPEN CHANNEL — 05</span></div>
       <div class="contact-inner section-inner">
         <div class="contact-panel" data-reveal>
           <div class="contact-grid" aria-hidden="true"></div>
           <div class="contact-glow" aria-hidden="true"></div>
-          <div class="contact-stamp" aria-hidden="true">
-            <span>RS</span>
-            <b>OPEN<br>TO WORK</b>
-            <i>↗</i>
-          </div>
+          <div class="contact-stamp" aria-hidden="true"><span>RS</span><b>OPEN<br>TO WORK</b><i>↗</i></div>
           <div class="contact-giant" aria-hidden="true">LET’S<br><em>TALK.</em></div>
           <div class="contact-content">
             <p class="kicker"><span class="live-dot"></span> GOOD WORK STARTS HERE</p>
-            <h2>Have an engineering role or project in mind?</h2>
-            <p>I am looking for backend and full-stack software engineering opportunities. Let’s connect.</p>
+            <h2>Have something in mind?</h2>
+            <p>If my work feels relevant, let’s talk.</p>
             <div class="contact-link-grid" aria-label="Contact and profile links">
               <a class="contact-action contact-action-primary" href="mailto:rafiulshafin007@gmail.com">Email Shafin <span aria-hidden="true">↗</span></a>
               <a class="contact-action" href="cv.html" data-open-cv aria-haspopup="dialog" aria-controls="case-overlay">View CV <span aria-hidden="true">↗</span></a>
-              <a class="contact-action" href="https://github.com/rafiulshafin" target="_blank" rel="me noopener noreferrer">GitHub Profile <span aria-hidden="true">↗</span></a>
-              <a class="contact-action" href="https://www.linkedin.com/in/rafiulshafin" target="_blank" rel="me noopener noreferrer">LinkedIn Profile <span aria-hidden="true">↗</span></a>
+              <a class="contact-action" href="https://www.linkedin.com/in/rafiulshafin" target="_blank" rel="me noopener noreferrer">LinkedIn profile <span aria-hidden="true">↗</span></a>
+              <a class="contact-action" href="https://github.com/rafiulshafin" target="_blank" rel="me noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
               <a class="contact-action" href="tel:+8801737701127">+880 1737701127 <span aria-hidden="true">↗</span></a>
             </div>
           </div>
@@ -595,22 +572,17 @@
 
   <footer class="site-footer">
     <a class="wordmark" href="#home"><span class="mark">S</span><span>shafin<span class="dot">.</span></span></a>
-    <span>SOFTWARE ENGINEER · DHAKA, BANGLADESH</span>
+    <span>INDEPENDENT PORTFOLIO · DHAKA, BANGLADESH</span>
     <span>© 2026 RAFIUL HASAN SHAFIN</span>
     <a href="#home" class="back-top">BACK TO TOP ↑</a>
   </footer>
 
-  <!-- MODAL CASE OVERLAY / DOCUMENT VIEWER -->
+  <!-- CASE OVERLAY MODAL -->
   <section class="case-overlay" id="case-overlay" hidden aria-hidden="true" aria-label="Document viewer">
     <div class="case-overlay-panel" role="dialog" aria-modal="true" aria-labelledby="case-overlay-title" tabindex="-1">
       <header class="case-overlay-header">
         <div class="case-overlay-title-block">
-          <p class="case-overlay-kicker">
-            <span class="case-overlay-live-dot"></span>
-            <span id="case-overlay-index">CASE 01 / SELECTED WORK</span>
-            <span class="case-overlay-divider">—</span>
-            <span id="case-overlay-confidential">TECHNICAL DOCUMENTATION</span>
-          </p>
+          <p class="case-overlay-kicker"><span class="case-overlay-live-dot"></span><span id="case-overlay-index">CASE 01 / SELECTED WORK</span><span class="case-overlay-divider">—</span><span id="case-overlay-confidential">CONFIDENTIAL DETAILS REMOVED</span></p>
           <h2 id="case-overlay-title">Selected work</h2>
         </div>
         <div class="case-overlay-actions">
@@ -622,14 +594,11 @@
         </div>
       </header>
       <div class="case-overlay-stage" id="case-overlay-stage" data-load-state="idle">
-        <div class="case-overlay-loading" id="case-overlay-loading" role="status">
-          <span class="case-loading-mark">S<span>.</span></span>
-          <span id="case-overlay-loading-label">Preparing document</span>
-          <i></i>
-        </div>
+        <div class="case-overlay-loading" id="case-overlay-loading" role="status"><span class="case-loading-mark">S<span>.</span></span><span id="case-overlay-loading-label">Preparing document</span><i></i></div>
         <iframe id="case-overlay-frame" title="Portfolio document" loading="eager" allow="fullscreen" src="about:blank"></iframe>
       </div>
     </div>
   </section>
+  <script src="assets/js/work-line-waves.js" defer></script>
 </body>
 </html>
