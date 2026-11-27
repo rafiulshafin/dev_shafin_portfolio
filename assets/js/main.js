@@ -150,7 +150,7 @@
       const restoreRatio = asciiState.baseFontSize / currentFontSize;
       const contentW = Math.max(1, (heroAscii.scrollWidth || heroAscii.offsetWidth || 1) * restoreRatio);
       const contentH = Math.max(1, (heroAscii.scrollHeight || heroAscii.offsetHeight || 1) * restoreRatio);
-      const fitScale = Math.min(1, availableW / contentW, availableH / contentH);
+      const fitScale = Math.min(1.35, availableW / contentW, availableH / contentH);
       const fittedFontSize = asciiState.baseFontSize * fitScale;
       const priorFontSize = parseFloat(heroAscii.style.fontSize) || 0;
       if (!priorFontSize || Math.abs(priorFontSize - fittedFontSize) > 0.05) {

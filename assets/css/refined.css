@@ -639,9 +639,9 @@ main, section, article, aside, nav, header, footer { min-width: 0; }
 /* ===== SHAFIN PROFILE PORTRAIT INTEGRATION ===== */
 .hero-main-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.02fr);
   align-items: center;
-  gap: clamp(24px, 4vw, 56px);
+  gap: clamp(20px, 3vw, 44px);
   width: 100%;
   max-width: var(--width);
   margin: 0 auto;
@@ -705,46 +705,130 @@ main, section, article, aside, nav, header, footer { min-width: 0; }
   background: var(--line-strong);
 }
 
+/* Seamless ASCII portrait stage: NO square borders or outlines */
 .hero-ascii-wrap {
   position: relative;
   z-index: 1;
-  display: grid;
-  place-items: center;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   align-self: center;
-  width: 100%;
-  height: clamp(500px, calc(100svh - 150px), 760px);
-  overflow: hidden;
+  width: 100% !important;
+  max-width: 640px;
+  height: clamp(520px, calc(100svh - 130px), 800px);
+  overflow: visible !important;
   isolation: isolate;
-  border-radius: 16px;
-  border: 1px solid var(--line);
-  background: radial-gradient(ellipse at 52% 45%, color-mix(in srgb, var(--accent) 5%, transparent), transparent 60%),
-              radial-gradient(ellipse at 54% 62%, color-mix(in srgb, var(--blue) 8%, transparent), transparent 70%);
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  /* Move ASCII section and words comfortably to the left */
+  transform: translateX(-40px);
+  margin-right: 0 !important;
+  margin-left: -20px !important;
 }
-.hero-photo-real {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: clamp(260px, 30vw, 380px);
-  height: clamp(340px, 42vw, 500px);
-  object-fit: cover;
-  border-radius: 12px;
-  border: 1px solid var(--line-strong);
-  box-shadow: 0 25px 60px rgba(0,0,0,0.5);
-  opacity: 0.15;
-  mix-blend-mode: luminosity;
-  filter: grayscale(85%) contrast(1.15);
-  transition: opacity 0.4s ease, filter 0.4s ease, transform 0.4s ease;
-  pointer-events: auto;
-  z-index: 0;
+
+@media (max-width: 960px) {
+  .hero-ascii-wrap {
+    transform: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
 }
-.hero-ascii-wrap:hover .hero-photo-real {
-  opacity: 0.88;
-  filter: grayscale(5%) contrast(1.08);
-  transform: translate(-50%, -50%) scale(1.02);
+
+.hero-ascii-wrap::before,
+.hero-ascii-wrap::after {
+  display: none !important;
 }
-.hero-ascii-wrap:hover .hero-ascii-art {
-  opacity: 0.22;
+
+/* ASCII section header words */
+.hero-ascii-label {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto 16px;
+  padding: 0 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--faint);
+  text-transform: uppercase;
+}
+.hero-ascii-label span:first-child {
+  color: var(--accent);
+}
+.hero-ascii-label span:last-child {
+  color: var(--muted);
+}
+
+/* Enlarged profile picture ASCII artwork */
+.hero-ascii-art {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: max-content;
+  max-width: none;
+  margin: 0 auto;
+  padding: 0;
+  color: #c0d3e0 !important;
+  opacity: 0.72 !important;
+  font-family: "Share Tech Mono", "DejaVu Sans Mono", "Liberation Mono", "Courier New", monospace;
+  font-size: clamp(9.5px, 0.95vw, 13.8px) !important;
+  font-weight: 400;
+  line-height: 1.10 !important;
+  letter-spacing: 0.02em;
+  white-space: pre;
+  text-align: center;
+  text-shadow: 0 0 18px rgba(110, 160, 190, 0.28);
+  user-select: none;
+  transform: scale(1.15);
+  transform-origin: center center;
+}
+
+/* ASCII section footer words */
+.hero-ascii-footer {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 500px;
+  margin: 20px auto 0;
+  padding: 0 4px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--faint);
+  text-transform: uppercase;
+}
+.hero-ascii-footer i {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+html[data-theme="light"] .hero-ascii-label span:first-child {
+  color: #3f6820 !important;
+}
+html[data-theme="light"] .hero-ascii-label span:last-child,
+html[data-theme="light"] .hero-ascii-footer span {
+  color: rgba(30, 35, 40, 0.75) !important;
+}
+html[data-theme="light"] .hero-ascii-footer i {
+  background: #3f6820 !important;
+}
+html[data-theme="light"] .hero-ascii-art {
+  color: #2b3a42 !important;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.08) !important;
 }
 
 /* About Section Photo Card */
