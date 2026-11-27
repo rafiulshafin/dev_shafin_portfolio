@@ -1,0 +1,506 @@
+/* =====================================================================
+   INTERACTIVE MOVING FLOWCHART & FULL README VIEWER STYLES
+   Designed for Rafiul Hasan Shafin Portfolio Case Studies
+   ===================================================================== */
+
+/* Container for the Interactive Moving Flowchart */
+.flowchart-interactive-stage {
+  position: relative;
+  margin: 36px 0 54px;
+  background: color-mix(in srgb, var(--panel) 92%, var(--bg));
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.flowchart-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel-2) 65%, var(--bg));
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.flowchart-status-beacon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.flowchart-status-beacon i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  animation: beaconPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes beaconPulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.35); }
+}
+
+.flowchart-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flowchart-btn {
+  padding: 5px 11px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.flowchart-btn:hover {
+  background: var(--panel-2);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.flowchart-btn.is-active {
+  background: var(--accent);
+  color: #0b0c0d;
+  font-weight: 700;
+  border-color: var(--accent);
+}
+
+/* Moving Flow Canvas */
+.flowchart-canvas {
+  position: relative;
+  padding: clamp(24px, 3.5vw, 42px) clamp(20px, 3vw, 36px);
+  background-image: 
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Moving Connecting Wire SVG */
+.flow-svg-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.flow-wire {
+  stroke: var(--line-strong);
+  stroke-width: 2;
+  fill: none;
+}
+
+.flow-wire-pulse {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 8 12;
+  animation: wireStream 1.4s linear infinite;
+  fill: none;
+  filter: drop-shadow(0 0 6px var(--accent));
+}
+
+@keyframes wireStream {
+  from { stroke-dashoffset: 40; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Track Nodes Grid */
+.flow-nodes-track {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.flow-node-card {
+  position: relative;
+  padding: 18px 18px 20px;
+  background: color-mix(in srgb, var(--panel-2) 94%, var(--bg));
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.flow-node-card:hover,
+.flow-node-card.is-active {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 16px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.flow-node-card.stage-client { border-top: 3px solid #4e86ff; }
+.flow-node-card.stage-gateway { border-top: 3px solid var(--accent); }
+.flow-node-card.stage-api { border-top: 3px solid #b892ff; }
+.flow-node-card.stage-engine { border-top: 3px solid #ff7b72; }
+.flow-node-card.stage-db { border-top: 3px solid #3fb950; }
+.flow-node-card.stage-ci { border-top: 3px solid #d29922; }
+
+.flow-node-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--faint);
+}
+
+.flow-node-head b {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.flow-node-beacon {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line-strong);
+  transition: all 0.25s ease;
+}
+
+.flow-node-card.is-active .flow-node-beacon,
+.flow-node-card:hover .flow-node-beacon {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.flow-node-title {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.flow-node-desc {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.flow-node-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: var(--faint);
+  text-transform: uppercase;
+}
+
+.flow-node-foot code {
+  padding: 2px 5px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  border-radius: 2px;
+}
+
+/* Interactive Inspector Console */
+.flowchart-inspector {
+  padding: 20px 24px;
+  border-top: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--panel) 96%, var(--bg));
+  display: grid;
+  grid-template-columns: minmax(180px, 0.4fr) minmax(0, 1fr) minmax(200px, 0.5fr);
+  gap: 24px;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .flowchart-inspector {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.inspector-meta {
+  font-family: var(--mono);
+}
+
+.inspector-meta small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--faint);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.inspector-meta strong {
+  display: block;
+  font-size: 14px;
+  color: var(--accent);
+}
+
+.inspector-detail {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.inspector-guarantee {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.inspector-guarantee span {
+  display: block;
+  font-size: 9px;
+  color: var(--faint);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.inspector-guarantee b {
+  color: #3fb950;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* =====================================================================
+   COMPLETE README MARKDOWN VIEWER STYLES
+   ===================================================================== */
+
+.readme-document {
+  margin: 48px 0;
+  padding: clamp(24px, 4vw, 56px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.readme-header {
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 36px;
+}
+
+.readme-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 20px;
+}
+
+.readme-badges img {
+  height: 22px;
+  border-radius: 3px;
+}
+
+.readme-repo-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  background: color-mix(in srgb, var(--panel-2) 80%, var(--bg));
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  margin-top: 20px;
+}
+
+.readme-repo-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.readme-repo-info b {
+  color: var(--ink);
+}
+
+.readme-repo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--accent);
+  color: #0b0c0d;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.readme-repo-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  color: #0b0c0d;
+}
+
+/* Section Headings inside README */
+.readme-section-title {
+  margin: 40px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--display);
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.04em;
+}
+
+.readme-sub-title {
+  margin: 28px 0 12px;
+  font-family: var(--display);
+  font-size: clamp(17px, 1.8vw, 22px);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Markdown Tables */
+.readme-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin: 20px 0 28px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+.readme-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  text-align: left;
+}
+
+.readme-table th {
+  padding: 12px 16px;
+  background: color-mix(in srgb, var(--panel-2) 75%, var(--bg));
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 1px solid var(--line-strong);
+  white-space: nowrap;
+}
+
+.readme-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.readme-table tr:last-child td {
+  border-bottom: none;
+}
+
+.readme-table tr:hover td {
+  background: color-mix(in srgb, var(--panel-2) 40%, transparent);
+}
+
+.readme-table code {
+  padding: 2px 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 11px;
+  border-radius: 2px;
+}
+
+/* Code Blocks */
+.readme-code-block {
+  position: relative;
+  margin: 20px 0 28px;
+  background: #08090a;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.readme-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: #111316;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--faint);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.readme-code-block pre {
+  margin: 0;
+  padding: 18px 20px;
+  overflow-x: auto;
+  font-family: "Geist Mono", "Share Tech Mono", monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #e6edf3;
+}
+
+/* Markdown Lists & Blockquotes */
+.readme-list {
+  margin: 16px 0 24px;
+  padding-left: 24px;
+  color: var(--muted);
+  line-height: 1.85;
+  font-size: 14.5px;
+}
+
+.readme-list li {
+  margin-bottom: 8px;
+}
+
+.readme-list strong {
+  color: var(--ink);
+}
+
+.readme-blockquote {
+  margin: 20px 0 28px;
+  padding: 16px 22px;
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--panel-2) 60%, var(--bg));
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.readme-blockquote p {
+  margin: 0;
+}

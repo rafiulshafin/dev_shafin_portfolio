@@ -8,41 +8,27 @@
   <meta name="theme-color" content="#0b0c0d">
   <script id="shafin-light-theme-init">(function(){try{var t=localStorage.getItem('shafin-theme')||localStorage.getItem('promit-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m&&document.documentElement.dataset.theme==='light')m.setAttribute('content','#f5f4ed');}catch(e){}})();</script>
   <script>if (new URLSearchParams(location.search).has("overlay")) document.documentElement.classList.add("case-in-overlay");</script>
-  <title>Concurrency-Safe School Admission System | Rafiul Hasan Shafin</title>
+  <title>School Admission System — Concurrency & Dockerized Architecture | Rafiul Hasan Shafin</title>
   <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/site-bundle.css">
   <link rel="stylesheet" href="../assets/css/case-study.css">
-  <link rel="stylesheet" href="../assets/css/refined.css">
-  <link rel="stylesheet" href="../assets/css/quality-fixes.css">
+  <link rel="stylesheet" href="../assets/css/interactive-flowchart.css">
   <link rel="stylesheet" href="../assets/css/case-overlay-frame.css">
-  <link rel="stylesheet" href="../assets/css/smooth-parallax.css">
+  <link rel="stylesheet" href="../assets/css/refined.css">
   <link rel="stylesheet" href="../assets/css/light-theme-overhaul.css">
-  <link rel="stylesheet" href="../assets/css/lenis.css">
-  <link rel="stylesheet" href="../assets/css/motion-preference.css">
-  <link rel="stylesheet" href="../assets/css/target-cursor.css">
   
   <script src="../assets/js/main.js" defer></script>
-  <script src="../assets/js/smooth-parallax.js" defer></script>
+  <script src="../assets/js/interactive-flowchart.js" defer></script>
   <script src="/assets/vendor/lenis.min.js" defer></script>
   <script src="/assets/js/smooth-scroll.js" defer></script>
   <script src="../assets/js/target-cursor.js" defer></script>
 
   <meta name="author" content="Rafiul Hasan Shafin">
-  <meta name="description" content="A high-concurrency admission platform engineered with ASP.NET Core Web API, React, and PostgreSQL, preventing double-bookings with row-level locks and transactional integrity.">
-  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="description" content="Full production documentation and interactive architecture flowchart for the Dockerized School Admission System in ASP.NET Core, React, and PostgreSQL.">
   <link rel="canonical" href="https://shafin.dev/case-studies/school-admission-system.html">
-  <meta property="og:site_name" content="Rafiul Hasan Shafin Portfolio">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Concurrency-Safe School Admission System | Rafiul Hasan Shafin">
-  <meta property="og:description" content="A high-concurrency admission platform engineered with ASP.NET Core Web API, React, and PostgreSQL, preventing double-bookings with row-level locks and transactional integrity.">
-  <meta property="og:url" content="https://shafin.dev/case-studies/school-admission-system.html">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Concurrency-Safe School Admission System | Rafiul Hasan Shafin">
-  <meta name="twitter:description" content="A high-concurrency admission platform engineered with ASP.NET Core Web API, React, and PostgreSQL, preventing double-bookings with row-level locks and transactional integrity.">
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -50,129 +36,285 @@
   <header class="case-nav">
     <a class="wordmark" href="../" aria-label="Rafiul Hasan Shafin home"><span class="mark">S</span><span>shafin<span class="dot">.</span></span></a>
     <nav class="case-nav-links" aria-label="Case study navigation">
-      <a href="../#work">Selected work</a>
+      <a href="../#work">← Back to Portfolio</a>
       <a href="../#about">Profile</a>
       <a href="mailto:rafiulshafin007@gmail.com">Contact ↗</a>
     </nav>
   </header>
-  <aside class="scroll-rail" aria-hidden="true">
-    <div class="rail-percent"><span id="rail-percent">000</span><small>%</small></div>
-    <div class="rail-chapter" data-chapter="overview">OVERVIEW</div>
-    <div class="rail-chapter" data-chapter="architecture">ARCHITECTURE</div>
-    <div class="rail-chapter" data-chapter="concurrency">CONCURRENCY</div>
-    <div class="rail-chapter" data-chapter="outcomes">VERIFICATION</div>
-    <div class="rail-scale">
-      <span class="rail-tick tick-0"><i></i><b>0</b></span>
-      <span class="rail-tick tick-20"><i></i><b>20</b></span>
-      <span class="rail-tick tick-40"><i></i><b>40</b></span>
-      <span class="rail-tick tick-60"><i></i><b>60</b></span>
-      <span class="rail-tick tick-80"><i></i><b>80</b></span>
-      <span class="rail-tick tick-100"><i></i><b>100</b></span>
-      <div class="rail-track"><div class="rail-fill"></div><span class="rail-thumb"></span></div>
-    </div>
-  </aside>
   <main id="main" class="case-shell">
-    <section class="case-hero" id="overview" data-section="overview">
-      <p class="case-kicker">CASE 01 / CONCURRENCY &amp; BACKEND ARCHITECTURE <span>/ FULL TECHNICAL SPEC</span></p>
+    <section class="case-hero" id="overview">
+      <p class="case-kicker">CASE 01 / CONCURRENCY PLATFORM <span>/ FULL TECHNICAL SPECIFICATION</span></p>
       <div class="case-hero-grid">
         <div>
-          <h1>Eliminate race conditions in <em>high-demand reservations.</em></h1>
+          <h1>School Admission<br><em>System.</em></h1>
           <div class="case-meta">
-            <span>MY ROLE <b>Lead Full-Stack Engineer</b></span>
-            <span>STACK <b>ASP.NET Core · React · PostgreSQL · Docker</b></span>
-            <span>REPO <b><a href="https://github.com/rafiulshafin" target="_blank" rel="noopener" style="color:var(--accent);">GitHub Source ↗</a></b></span>
+            <span>ROLE <b>Lead Backend &amp; Concurrency Engineer</b></span>
+            <span>STACK <b>ASP.NET Core (.NET 10) · React · PostgreSQL · Docker</b></span>
+            <span>REPO <b><a href="https://github.com/rafiulshafin/SchoolAdmissionSystem" target="_blank" rel="noopener" style="color:var(--accent);">github.com/rafiulshafin/SchoolAdmissionSystem ↗</a></b></span>
           </div>
         </div>
-        <p class="case-deck">During student enrollment peaks, concurrent users compete for limited seats. This platform maintains transactional consistency across multiple backend instances using pessimistic row locking, automated expiration workers, and dual-layer test suites.</p>
+        <p class="case-deck">A Dockerized school admission platform built with ASP.NET Core Web API, React, and PostgreSQL. It supports admission class management, temporary seat reservations, simulated payment confirmation, automatic hold expiration, and high-concurrency requests with zero double-booking.</p>
       </div>
     </section>
 
     <div class="case-stats">
-      <div class="case-stat"><strong>0% Double Booking</strong><span>PostgreSQL row-level locking (SELECT ... FOR UPDATE) eliminated race conditions under high concurrent simulation.</span></div>
-      <div class="case-stat"><strong>2 Backend Replicas</strong><span>Load-balanced with Nginx over one centralized PostgreSQL cluster with complete seat count synchronization.</span></div>
-      <div class="case-stat"><strong>Automated Expiry</strong><span>Temporary seat reservation holds auto-release unconfirmed seats when checkout timer lapses.</span></div>
+      <div class="case-stat"><strong>0<span>%</span></strong><span>Double-booking rate under simultaneous concurrent admissions</span></div>
+      <div class="case-stat"><strong>02</strong><span>Independent backend API replicas sharing synchronized PostgreSQL</span></div>
+      <div class="case-stat"><strong>600<span>s</span></strong><span>Default reservation hold TTL with automatic sweep worker</span></div>
     </div>
 
-    <section class="case-system" id="system-map" data-section="architecture">
-      <div class="case-system-heading" data-reveal>
+    <!-- INTERACTIVE MOVING ARCHITECTURE FLOWCHART -->
+    <section class="case-system" id="architecture-flow" data-flowchart-stage>
+      <div class="case-system-heading">
         <div>
-          <p class="case-kicker">SYSTEM ARCHITECTURE / DISTRIBUTED FLOW</p>
-          <h2>High-concurrency reservation lifecycle.<br><em>Guaranteed ACID consistency.</em></h2>
+          <p class="case-kicker">INTERACTIVE ARCHITECTURE FLOWCHART <span>/ LIVE DATA STREAM</span></p>
+          <h2>Distributed Concurrency Lifecycle.<br><em>Guaranteed ACID Consistency.</em></h2>
         </div>
-        <p>A multi-stage pipeline: student holds seat, database issues row-lock in transaction, simulated payment gateway processes hold, and automated expiration worker frees stale allocations.</p>
+        <p>Click on any architecture node below to inspect protocols, payloads, transaction scopes, and concurrency safeguards in real-time.</p>
       </div>
-      <div class="system-map-frame">
-        <div class="system-map-topline"><span>01 / TRANSACTION PIPELINE → ISOLATION → CONFIRMATION</span><span><i></i> PRODUCTION DOCKER ARCHITECTURE</span></div>
-        <div class="system-main-route">
-          <article class="system-stage" data-reveal>
-            <div class="system-stage-head"><span>01</span><small>REQUEST</small></div>
-            <h3>Client Selection</h3>
-            <p>Student selects course/seat on React (Vite) interface. Sends idempotent hold reservation payload.</p>
-            <div class="system-stage-foot">REACT · AXIOS</div>
-          </article>
-          <div class="system-link" aria-hidden="true"><i></i><b>→</b></div>
-          <article class="system-stage" data-reveal>
-            <div class="system-stage-head"><span>02</span><small>GATEWAY</small></div>
-            <h3>Nginx Reverse Proxy</h3>
-            <p>Handles SSL termination, rate-limiting, and distributes traffic between two ASP.NET Core API instances.</p>
-            <div class="system-stage-foot">NGINX CONTAINER</div>
-          </article>
-          <div class="system-link" aria-hidden="true"><i></i><b>→</b></div>
-          <article class="system-stage stage-decision" data-reveal>
-            <div class="system-stage-head"><span>03</span><small>LOCKING</small></div>
-            <h3>Pessimistic Row Lock</h3>
-            <p>Database transaction opens: queries row with SELECT FOR UPDATE, checks capacity, decrements available count, creates temporary hold with TTL.</p>
-            <div class="system-stage-foot">POSTGRESQL · ACID</div>
-          </article>
-          <div class="system-link" aria-hidden="true"><i></i><b>→</b></div>
-          <article class="system-stage" data-reveal>
-            <div class="system-stage-head"><span>04</span><small>CONFIRM</small></div>
-            <h3>Payment &amp; Final Commit</h3>
-            <p>Student confirms via simulated payment. If confirmed within window, hold transforms into permanent student enrollment.</p>
-            <div class="system-stage-foot">ASP.NET CORE WEB API</div>
-          </article>
+
+      <div class="flowchart-interactive-stage">
+        <div class="flowchart-topline">
+          <div class="flowchart-status-beacon"><i></i> LIVE ARCHITECTURAL DATA FLOW — TRAFFIC ACTIVE</div>
+          <div class="flowchart-controls">
+            <button class="flowchart-btn" type="button" data-trace-btn>▶ RUN TRACE</button>
+            <button class="flowchart-btn" type="button" data-pause-btn>⏸ PAUSE</button>
+          </div>
         </div>
-        <div class="system-route-break" data-reveal><span></span><b>ACTIVE RECOVERY WORKER FREES EXPIRED ALLOCATIONS</b><span></span></div>
-        <div class="system-outcome-route">
-          <article class="system-outcome" data-reveal>
-            <span>05 / HOLD EXPIRED</span>
-            <div class="outcome-number">01</div>
-            <h3>Timeout Sweep</h3>
-            <p>Hosted Background Worker polls expired holds every 15s and returns unconfirmed seats to the available pool.</p>
-          </article>
-          <div class="system-link" aria-hidden="true"><i></i><b>→</b></div>
-          <article class="system-outcome outcome-active" data-reveal>
-            <span>06 / TESTING</span>
-            <div class="outcome-number">02</div>
-            <h3>Integration Tests</h3>
-            <p>xUnit and Testcontainers spin up clean ephemeral PostgreSQL Docker instances for realistic stress tests.</p>
-          </article>
-          <div class="system-link" aria-hidden="true"><i></i><b>→</b></div>
-          <article class="system-outcome" data-reveal>
-            <span>07 / FRONTEND</span>
-            <div class="outcome-number">03</div>
-            <h3>Vitest UI Coverage</h3>
-            <p>Component rendering, countdown timers, and optimistic UI transitions tested in Vitest.</p>
-          </article>
+
+        <div class="flowchart-canvas">
+          <svg class="flow-svg-overlay" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="120" y1="80" x2="1080" y2="80" class="flow-wire" />
+            <line x1="120" y1="80" x2="1080" y2="80" class="flow-wire-pulse" />
+          </svg>
+
+          <div class="flow-nodes-track">
+            <!-- Node 1 -->
+            <div class="flow-node-card stage-client is-active" 
+                 data-title="01 / React (Vite) Frontend Client" 
+                 data-desc="Student selects class/seat. Dispatches idempotent POST /api/admissions/apply with student ID and class identifier."
+                 data-protocol="HTTP / REST / X-Student-Id Header"
+                 data-guarantee="Optimistic UI Updates · Error Boundaries">
+              <div class="flow-node-head"><span>STAGE 01</span><b>CLIENT</b><i class="flow-node-beacon"></i></div>
+              <h3 class="flow-node-title">React Web Client</h3>
+              <p class="flow-node-desc">Single-page application handling seat picking, countdown hold timer, and payment simulation.</p>
+              <div class="flow-node-foot"><span>PORT 8080</span><code>REACT + VITE</code></div>
+            </div>
+
+            <!-- Node 2 -->
+            <div class="flow-node-card stage-gateway" 
+                 data-title="02 / Nginx Reverse Proxy" 
+                 data-desc="Ingress gateway terminating client requests, enforcing rate limits, and load balancing across twin .NET instances."
+                 data-protocol="Reverse Proxy / HTTP 1.1 / Upstream Routing"
+                 data-guarantee="Zero Downtime Failover · SSL Termination">
+              <div class="flow-node-head"><span>STAGE 02</span><b>GATEWAY</b><i class="flow-node-beacon"></i></div>
+              <h3 class="flow-node-title">Nginx Proxy</h3>
+              <p class="flow-node-desc">Distributes concurrent admission traffic between Backend API 1 (8081) and Backend API 2 (8082).</p>
+              <div class="flow-node-foot"><span>INGRESS</span><code>NGINX CONTAINER</code></div>
+            </div>
+
+            <!-- Node 3 -->
+            <div class="flow-node-card stage-api" 
+                 data-title="03 / Twin ASP.NET Core 10 Web APIs" 
+                 data-desc="Two load-balanced backend containers executing application services, validation rules, and DbContext scopes."
+                 data-protocol="C# / .NET 10 / ASP.NET Core API"
+                 data-guarantee="Independent Stateless Containers · Shared Cluster">
+              <div class="flow-node-head"><span>STAGE 03</span><b>BACKEND</b><i class="flow-node-beacon"></i></div>
+              <h3 class="flow-node-title">Twin .NET APIs</h3>
+              <p class="flow-node-desc">Runs business logic, admission validation, and transactional database commands across two nodes.</p>
+              <div class="flow-node-foot"><span>PORTS 8081, 8082</span><code>.NET 10 WEB API</code></div>
+            </div>
+
+            <!-- Node 4 -->
+            <div class="flow-node-card stage-engine" 
+                 data-title="04 / Pessimistic Concurrency Engine" 
+                 data-desc="Opens serializable database transaction and executes SELECT ... FOR UPDATE row lock over seat capacity record."
+                 data-protocol="SQL: SELECT ... FOR UPDATE / Row Lock"
+                 data-guarantee="100% Elimination of Double-Booking Races">
+              <div class="flow-node-head"><span>STAGE 04</span><b>CONCURRENCY</b><i class="flow-node-beacon"></i></div>
+              <h3 class="flow-node-title">Pessimistic Row Lock</h3>
+              <p class="flow-node-desc">Acquires exclusive database row lock. Atomically decrements remaining seats and creates timed hold.</p>
+              <div class="flow-node-foot"><span>ISOLATION</span><code>ACID ROW LOCK</code></div>
+            </div>
+
+            <!-- Node 5 -->
+            <div class="flow-node-card stage-db" 
+                 data-title="05 / PostgreSQL 16 &amp; Expiry Worker" 
+                 data-desc="Persisted relational storage with background Hosted Service sweeping unconfirmed holds every 15s upon 600s TTL expiry."
+                 data-protocol="PostgreSQL Wire Protocol / Port 5433"
+                 data-guarantee="Persistent Named Volumes · Auto Rollback">
+              <div class="flow-node-head"><span>STAGE 05</span><b>STORAGE</b><i class="flow-node-beacon"></i></div>
+              <h3 class="flow-node-title">PostgreSQL Cluster</h3>
+              <p class="flow-node-desc">Stores confirmed student admissions, hold tokens, and class quotas. Automatic hold rollback.</p>
+              <div class="flow-node-foot"><span>PORT 5433</span><code>POSTGRESQL + EF CORE</code></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inspector Output Console -->
+        <div class="flowchart-inspector">
+          <div class="inspector-meta">
+            <small>SELECTED ARCHITECTURE STAGE</small>
+            <strong class="inspector-step-title">01 / React (Vite) Frontend Client</strong>
+          </div>
+          <div class="inspector-detail">
+            <span class="inspector-step-desc">Student selects class/seat. Dispatches idempotent POST /api/admissions/apply with student ID and class identifier.</span>
+          </div>
+          <div class="inspector-guarantee">
+            <span>PROTOCOL &amp; INTEGRITY GUARANTEE</span>
+            <b class="inspector-step-guarantee">Optimistic UI Updates · Error Boundaries</b>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="case-content-section" id="concurrency" data-section="concurrency">
-      <div class="case-section-label">01 / DEEP DIVE<small>CONCURRENCY &amp; LOCKS</small></div>
-      <div class="case-section-body">
-        <h2>Handling race conditions when 100 students click one seat.</h2>
-        <p>In standard web architectures, simple SELECT queries followed by UPDATE commands suffer from race conditions: two requests read remaining capacity as 1 at the exact same millisecond, and both write admissions, resulting in overbooking.</p>
-        <p>To eliminate this, the platform utilizes PostgreSQL row-level locks inside serializable transaction blocks. The incoming request acquires exclusive lock over the seat inventory record, evaluates conditions atomically, and either assigns a reservation token or fails immediately with a polite retry response.</p>
-        <div class="case-note"><strong>Engineering Principle:</strong> Concurrency issues cannot be resolved purely at application level in distributed multi-instance environments; the database engine must enforce physical row-level isolation guarantees.</div>
+    <!-- FULL REPOSITORY README DOCUMENTATION -->
+    <article class="readme-document">
+      <div class="readme-header">
+        <p class="case-kicker">OFFICIAL GITHUB REPOSITORY DOCUMENTATION <span>/ VERBATIM SOURCE</span></p>
+        <h2 style="font-size:clamp(26px,3vw,38px); margin:12px 0 8px; font-family:var(--display);">School Admission System</h2>
+        <p style="color:var(--muted); font-size:16px; margin:0 0 16px;">A Dockerized school admission system built with ASP.NET Core Web API, React, and PostgreSQL.</p>
+        
+        <div class="readme-repo-banner">
+          <div class="readme-repo-info">
+            <span>REPOSITORY: <b>rafiulshafin/SchoolAdmissionSystem</b></span>
+            <span>BRANCH: <b>main</b></span>
+            <span>LICENSE: <b>MIT</b></span>
+          </div>
+          <a class="readme-repo-btn" href="https://github.com/rafiulshafin/SchoolAdmissionSystem" target="_blank" rel="noopener">Open on GitHub ↗</a>
+        </div>
       </div>
-    </section>
+
+      <h3 class="readme-section-title">Technology Stack</h3>
+      <ul class="readme-list">
+        <li><strong>Backend:</strong> ASP.NET Core Web API (.NET 10)</li>
+        <li><strong>Frontend:</strong> React, Vite, JavaScript</li>
+        <li><strong>Database:</strong> PostgreSQL</li>
+        <li><strong>ORM:</strong> Entity Framework Core</li>
+        <li><strong>Containerization:</strong> Docker and Docker Compose</li>
+        <li><strong>Backend Testing:</strong> xUnit and Testcontainers</li>
+        <li><strong>Frontend Testing:</strong> Vitest and React Testing Library</li>
+      </ul>
+
+      <h3 class="readme-section-title">Project Structure</h3>
+      <div class="readme-code-block">
+        <div class="readme-code-header"><span>DIRECTORY TREE</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+        <pre><code>SchoolAdmissionSystem/
+├── backend/
+│   ├── SchoolAdmission.Api/
+│   └── SchoolAdmissionSystem.slnx
+├── frontend/
+├── tests/
+│   └── SchoolAdmission.Api.Tests/
+├── docker-compose.yml
+├── README.md
+├── ASSUMPTIONS.md
+├── AI_USAGE.md
+└── .gitignore</code></pre>
+      </div>
+
+      <h3 class="readme-section-title">Prerequisites</h3>
+      <ul class="readme-list">
+        <li>Docker Desktop</li>
+        <li>Git</li>
+      </ul>
+      <p style="color:var(--muted);">Docker Compose starts the complete application. You do not need to install .NET, Node.js, or PostgreSQL separately to run it.</p>
+
+      <h3 class="readme-section-title">Run the Application</h3>
+      <p style="color:var(--muted);">Clone the repository and spin up all containers:</p>
+      <div class="readme-code-block">
+        <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+        <pre><code>git clone https://github.com/rafiulshafin/SchoolAdmissionSystem.git
+cd SchoolAdmissionSystem
+
+# Build and start all services in detached mode
+docker compose up -d --build
+
+# Check the running containers
+docker compose ps</code></pre>
+      </div>
+
+      <h3 class="readme-section-title">Application URLs &amp; Port Allocation</h3>
+      <div class="readme-table-wrapper">
+        <table class="readme-table">
+          <thead>
+            <tr><th>Service</th><th>URL / Port</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Frontend Web UI</strong></td><td><code>http://localhost:8080</code></td><td>React + Vite single-page application</td></tr>
+            <tr><td><strong>Backend API 1</strong></td><td><code>http://localhost:8081</code></td><td>Primary ASP.NET Core Web API instance</td></tr>
+            <tr><td><strong>Backend API 2</strong></td><td><code>http://localhost:8082</code></td><td>Secondary ASP.NET Core Web API instance (replica)</td></tr>
+            <tr><td><strong>PostgreSQL Database</strong></td><td><code>localhost:5433</code></td><td>Shared PostgreSQL relational cluster</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="color:var(--muted);">Both backend instances share the exact same PostgreSQL database to verify synchronized concurrency.</p>
+
+      <h3 class="readme-section-title">Main Features</h3>
+      <ul class="readme-list">
+        <li>Create admission classes with configurable seat capacity and shifts.</li>
+        <li>View admission classes and seat availability in real time.</li>
+        <li>Apply for admission using a 17-digit student identifier.</li>
+        <li>Temporarily reserve a seat when an application is submitted.</li>
+        <li>Confirm admission through simulated payment.</li>
+        <li>Automatically expire reservations after the configured hold duration.</li>
+        <li>Release seats from expired or cancelled reservations back to the pool.</li>
+        <li>Prevent duplicate active or confirmed applications for the same student and admission class.</li>
+        <li>Handle concurrent admission requests safely using PostgreSQL transactions and row-level locking.</li>
+        <li>Recover a student's existing applications after refreshing or reopening the application.</li>
+        <li>Periodically refresh admission status and seat availability.</li>
+      </ul>
+
+      <h3 class="readme-section-title">Hold Duration &amp; Expiration Configuration</h3>
+      <p style="color:var(--muted);">The default reservation duration is <strong>600 seconds (10 minutes)</strong>. It can be modified through the <code>HOLD_DURATION_SECONDS</code> environment variable in <code>docker-compose.yml</code>.</p>
+
+      <h3 class="readme-section-title">Running Automated Tests</h3>
+      <h4 class="readme-sub-title">Backend Tests (xUnit &amp; Testcontainers)</h4>
+      <p style="color:var(--muted);">Run from the repository root. Docker Desktop must be running because the backend integration tests use Testcontainers to spin up ephemeral PostgreSQL containers:</p>
+      <div class="readme-code-block">
+        <div class="readme-code-header"><span>POWERSHELL / BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+        <pre><code>dotnet test .\tests\SchoolAdmission.Api.Tests\SchoolAdmission.Api.Tests.csproj</code></pre>
+      </div>
+
+      <h4 class="readme-sub-title">Frontend Tests (Vitest &amp; RTL)</h4>
+      <div class="readme-code-block">
+        <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+        <pre><code>cd frontend
+npm install
+npm test
+
+# Lint and production build
+npm run lint
+npm run build</code></pre>
+      </div>
+
+      <h3 class="readme-section-title">Stopping the Application</h3>
+      <div class="readme-code-block">
+        <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+        <pre><code># Stop containers while preserving database volume
+docker compose down
+
+# Stop containers and permanently delete database volume
+docker compose down -v</code></pre>
+      </div>
+
+      <h3 class="readme-section-title">Important Architectural Notes</h3>
+      <div class="readme-blockquote">
+        <p><strong>Student Identification:</strong> Uses the <code>X-Student-Id</code> request header as an assignment-level identification mechanism.<br>
+        <strong>Payment Simulation:</strong> Payment confirmation is simulated; no third-party payment gateway is integrated.<br>
+        <strong>High-Concurrency Protection:</strong> Dual backend instances running independently on ports 8081 and 8082 demonstrate that PostgreSQL row-level locks prevent race conditions across distributed multi-instance environments.</p>
+      </div>
+    </article>
+    <nav class="case-bottom-nav">
+      <a href="../#work">← Return to Selected Work</a>
+      <a href="pos-management-system.html">Next Case: Point of Sale (POS) Management System →</a>
+    </nav>
   </main>
   <footer class="site-footer">
     <a class="wordmark" href="../#home"><span class="mark">S</span><span>shafin<span class="dot">.</span></span></a>
-    <span>SOFTWARE ENGINEER · DHAKA, BANGLADESH</span>
+    <span>DHAKA, BANGLADESH</span>
     <span>© 2026 RAFIUL HASAN SHAFIN</span>
-    <a href="#overview" class="back-top">BACK TO TOP ↑</a>
+    <a href="#main" class="back-top">BACK TO TOP ↑</a>
   </footer>
 </body>
 </html>

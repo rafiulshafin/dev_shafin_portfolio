@@ -8,41 +8,27 @@
   <meta name="theme-color" content="#0b0c0d">
   <script id="shafin-light-theme-init">(function(){try{var t=localStorage.getItem('shafin-theme')||localStorage.getItem('promit-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m&&document.documentElement.dataset.theme==='light')m.setAttribute('content','#f5f4ed');}catch(e){}})();</script>
   <script>if (new URLSearchParams(location.search).has("overlay")) document.documentElement.classList.add("case-in-overlay");</script>
-  <title>Enterprise Point of Sale (POS) Management System | Rafiul Hasan Shafin</title>
+  <title>Point of Sale (POS) Management System — Stored Procedures & MVC | Rafiul Hasan Shafin</title>
   <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/site-bundle.css">
   <link rel="stylesheet" href="../assets/css/case-study.css">
-  <link rel="stylesheet" href="../assets/css/refined.css">
-  <link rel="stylesheet" href="../assets/css/quality-fixes.css">
+  <link rel="stylesheet" href="../assets/css/interactive-flowchart.css">
   <link rel="stylesheet" href="../assets/css/case-overlay-frame.css">
-  <link rel="stylesheet" href="../assets/css/smooth-parallax.css">
+  <link rel="stylesheet" href="../assets/css/refined.css">
   <link rel="stylesheet" href="../assets/css/light-theme-overhaul.css">
-  <link rel="stylesheet" href="../assets/css/lenis.css">
-  <link rel="stylesheet" href="../assets/css/motion-preference.css">
-  <link rel="stylesheet" href="../assets/css/target-cursor.css">
   
   <script src="../assets/js/main.js" defer></script>
-  <script src="../assets/js/smooth-parallax.js" defer></script>
+  <script src="../assets/js/interactive-flowchart.js" defer></script>
   <script src="/assets/vendor/lenis.min.js" defer></script>
   <script src="/assets/js/smooth-scroll.js" defer></script>
   <script src="../assets/js/target-cursor.js" defer></script>
 
   <meta name="author" content="Rafiul Hasan Shafin">
-  <meta name="description" content="A web-based POS system in ASP.NET Core MVC, C#, and SQL Server with six interconnected business modules and stored procedure business logic.">
-  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="description" content="Full documentation and interactive moving architecture flowchart for the web-based Point of Sale (POS) System in ASP.NET Core MVC, C#, and Microsoft SQL Server.">
   <link rel="canonical" href="https://shafin.dev/case-studies/pos-management-system.html">
-  <meta property="og:site_name" content="Rafiul Hasan Shafin Portfolio">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Enterprise Point of Sale (POS) Management System | Rafiul Hasan Shafin">
-  <meta property="og:description" content="A web-based POS system in ASP.NET Core MVC, C#, and SQL Server with six interconnected business modules and stored procedure business logic.">
-  <meta property="og:url" content="https://shafin.dev/case-studies/pos-management-system.html">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Enterprise Point of Sale (POS) Management System | Rafiul Hasan Shafin">
-  <meta name="twitter:description" content="A web-based POS system in ASP.NET Core MVC, C#, and SQL Server with six interconnected business modules and stored procedure business logic.">
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -50,63 +36,228 @@
   <header class="case-nav">
     <a class="wordmark" href="../" aria-label="Rafiul Hasan Shafin home"><span class="mark">S</span><span>shafin<span class="dot">.</span></span></a>
     <nav class="case-nav-links" aria-label="Case study navigation">
-      <a href="../#work">Selected work</a>
+      <a href="../#work">← Back to Portfolio</a>
       <a href="../#about">Profile</a>
       <a href="mailto:rafiulshafin007@gmail.com">Contact ↗</a>
     </nav>
   </header>
-  <aside class="scroll-rail" aria-hidden="true">
-    <div class="rail-percent"><span id="rail-percent">000</span><small>%</small></div>
-    <div class="rail-chapter" data-chapter="overview">OVERVIEW</div>
-    <div class="rail-chapter" data-chapter="architecture">ARCHITECTURE</div>
-    <div class="rail-chapter" data-chapter="concurrency">CONCURRENCY</div>
-    <div class="rail-chapter" data-chapter="outcomes">VERIFICATION</div>
-    <div class="rail-scale">
-      <span class="rail-tick tick-0"><i></i><b>0</b></span>
-      <span class="rail-tick tick-20"><i></i><b>20</b></span>
-      <span class="rail-tick tick-40"><i></i><b>40</b></span>
-      <span class="rail-tick tick-60"><i></i><b>60</b></span>
-      <span class="rail-tick tick-80"><i></i><b>80</b></span>
-      <span class="rail-tick tick-100"><i></i><b>100</b></span>
-      <div class="rail-track"><div class="rail-fill"></div><span class="rail-thumb"></span></div>
-    </div>
-  </aside>
   <main id="main" class="case-shell">
-    <section class="case-hero" id="overview" data-section="overview">
-      <p class="case-kicker">CASE 02 / ENTERPRISE BACKEND &amp; STORED PROCEDURES <span>/ PRODUCTION CASE</span></p>
+    <section class="case-hero" id="overview">
+      <p class="case-kicker">CASE 02 / ENTERPRISE BACKEND ARCHITECTURE <span>/ FULL TECHNICAL SPECIFICATION</span></p>
       <div class="case-hero-grid">
         <div>
-          <h1>Unified enterprise architecture across <em>six retail modules.</em></h1>
+          <h1>Point of Sale (POS)<br><em>Management System.</em></h1>
           <div class="case-meta">
-            <span>MY ROLE <b>Backend &amp; Database Architect</b></span>
-            <span>STACK <b>C# · ASP.NET Core MVC · SQL Server · JavaScript</b></span>
-            <span>REPO <b><a href="https://github.com/rafiulshafin" target="_blank" rel="noopener" style="color:var(--accent);">GitHub Source ↗</a></b></span>
+            <span>ROLE <b>Backend &amp; Database Architect</b></span>
+            <span>STACK <b>C# · ASP.NET Core MVC · Microsoft SQL Server · JavaScript</b></span>
+            <span>REPO <b><a href="https://github.com/rafiulshafin/POS-Management-System" target="_blank" rel="noopener" style="color:var(--accent);">github.com/rafiulshafin/POS-Management-System ↗</a></b></span>
           </div>
         </div>
-        <p class="case-deck">Retail operations demand real-time stock sync across physical warehouses and checkout registers. This enterprise platform coordinates authentication, staff management, catalog inventory, receiving shipments, and warehouse stock transfers via reusable SQL Server stored procedures.</p>
+        <p class="case-deck">A web-based Point of Sale (POS) Management System developed to manage essential retail business operations through a centralized interface: employee management, product catalog, warehouse operations, product receiving, and stock ledgers via pre-compiled stored procedures.</p>
       </div>
     </section>
 
     <div class="case-stats">
-      <div class="case-stat"><strong>6 Core Modules</strong><span>Authentication, Employee, Product, Warehouse, Receiving, and Stock management integrated seamlessly.</span></div>
-      <div class="case-stat"><strong>Reusable REST Layer</strong><span>Unified API controllers executing parameterized stored procedures for zero SQL injection and optimal execution plans.</span></div>
-      <div class="case-stat"><strong>Session Security</strong><span>Role-based access control, cryptographic session handling, and CSRF token validation on all operations.</span></div>
+      <div class="case-stat"><strong>06</strong><span>Core retail business management modules integrated into one workflow</span></div>
+      <div class="case-stat"><strong>100<span>%</span></strong><span>CRUD operations executed through pre-compiled stored procedures</span></div>
+      <div class="case-stat"><strong>0<span>%</span></strong><span>Raw SQL injection exposure via strictly parameterized stored procedure calls</span></div>
     </div>
 
-    <section class="case-content-section" id="architecture" data-section="architecture">
-      <div class="case-section-label">01 / ARCHITECTURE<small>STORED PROCEDURES &amp; CRUD</small></div>
-      <div class="case-section-body">
-        <h2>Separation of concerns: clean controllers, optimized SQL engine.</h2>
-        <p>Rather than relying on unoptimized queries, all CRUD operations and inventory calculations are encapsulated in pre-compiled SQL Server stored procedures with explicit transaction blocks. This delivers sub-millisecond query execution and complete audit tracking of every stock movement.</p>
-        <p>The frontend provides responsive searchable dropdowns, asynchronous AJAX pagination, and client-side form validation backed by comprehensive server-side checks.</p>
+    <!-- INTERACTIVE MOVING ARCHITECTURE FLOWCHART -->
+    <section class="case-system" id="architecture-flow" data-flowchart-stage>
+      <div class="case-system-heading">
+        <div>
+          <p class="case-kicker">INTERACTIVE ARCHITECTURE FLOWCHART <span>/ LIVE DATA STREAM</span></p>
+          <h2>Modular Retail Data Flow.<br><em>Encapsulated Stored Procedure Pipeline.</em></h2>
+        </div>
+        <p>Click on any architecture node below to trace client requests from frontend AJAX inputs down to SQL Server execution plans.</p>
+      </div>
+
+      <div class="flowchart-interactive-stage">
+        <div class="flowchart-topline">
+          <div class="flowchart-status-beacon"><i></i> LIVE ARCHITECTURAL DATA FLOW — TRAFFIC ACTIVE</div>
+          <div class="flowchart-controls">
+            <button class="flowchart-btn" type="button" data-trace-btn>▶ RUN TRACE</button>
+            <button class="flowchart-btn" type="button" data-pause-btn>⏸ PAUSE</button>
+          </div>
+        </div>
+
+        <div class="flowchart-canvas">
+          <svg class="flow-svg-overlay" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="120" y1="80" x2="1080" y2="80" class="flow-wire" />
+            <line x1="120" y1="80" x2="1080" y2="80" class="flow-wire-pulse" />
+          </svg>
+
+          <div class="flow-nodes-track">
+            <!-- Node 1 -->
+            <div class="flow-node-card stage-client is-active" 
+                 data-title="01 / Frontend User Interface" 
+                 data-desc="Interactive POS dashboard with Choices.js searchable dropdowns, dynamic Bootstrap tables, and async Fetch/AJAX form submissions."
+                 data-protocol="HTML5 / CSS3 / JavaScript / Choices.js"
+                 data-guarantee="Asynchronous Pagination · Instant Validation">
+              <div class="flow-node-head"><span>STAGE 01</span><b>FRONTEND</b><i class="flow-node-beacon"></i></div>
+              <h3 class="flow-node-title">Dynamic UI &amp; Dashboard</h3>
+              <p class="flow-node-desc">Client views for product entry, employee directory, warehouse receiving records, and stock summaries.</p>
+              <div class="flow-node-foot"><span>CLIENT</span><code>AJAX / FETCH API</code></div>
+            </div>
+
+            <!-- Node 2 -->
+            <div class="flow-node-card stage-gateway" 
+                 data-title="02 / Authentication &amp; Session Filter" 
+                 data-desc="Secures endpoints with role validation, session cookies, and anti-forgery request token verification."
+                 data-protocol="ASP.NET Core Session / CSRF Tokens"
+                 data-guarantee="Cryptographic Session Validation">
+              <div class="flow-node-head"><span>STAGE 02</span><b>SECURITY</b><i class="flow-node-beacon"></i></div>
+              <h3 class="flow-node-title">Session &amp; Auth Filter</h3>
+              <p class="flow-node-desc">Validates active user session before granting access to employee or inventory CRUD endpoints.</p>
+              <div class="flow-node-foot"><span>SECURITY</span><code>ACTION FILTERS</code></div>
+            </div>
+
+            <!-- Node 3 -->
+            <div class="flow-node-card stage-api" 
+                 data-title="03 / ASP.NET Core MVC &amp; REST Layer" 
+                 data-desc="Controllers process incoming requests, map view models, and coordinate with the encapsulated database access service."
+                 data-protocol="C# / ASP.NET Core MVC Controllers"
+                 data-guarantee="Clean Separation of Concerns">
+              <div class="flow-node-head"><span>STAGE 03</span><b>CONTROLLER</b><i class="flow-node-beacon"></i></div>
+              <h3 class="flow-node-title">MVC / REST Controllers</h3>
+              <p class="flow-node-desc">Coordinates employee, product, warehouse, and receiving workflows into parameterized executions.</p>
+              <div class="flow-node-foot"><span>BACKEND</span><code>ASP.NET CORE MVC</code></div>
+            </div>
+
+            <!-- Node 4 -->
+            <div class="flow-node-card stage-engine" 
+                 data-title="04 / Stored Procedure Execution Engine" 
+                 data-desc="Executes pre-compiled SQL stored procedures with strongly-typed parameters. Eliminates raw SQL injection risks."
+                 data-protocol="ADO.NET / Parameterized SqlCommand"
+                 data-guarantee="Sub-millisecond Execution Plans">
+              <div class="flow-node-head"><span>STAGE 04</span><b>EXECUTION</b><i class="flow-node-beacon"></i></div>
+              <h3 class="flow-node-title">Stored Procedures Layer</h3>
+              <p class="flow-node-desc">Encapsulates business rules inside SQL procedures (sp_AddEmployee, sp_ReceiveProduct, sp_UpdateStock).</p>
+              <div class="flow-node-foot"><span>DATA LAYER</span><code>STORED PROCS</code></div>
+            </div>
+
+            <!-- Node 5 -->
+            <div class="flow-node-card stage-db" 
+                 data-title="05 / Microsoft SQL Server Relational Database" 
+                 data-desc="Normalized relational tables with foreign key constraints, transaction logs, and aggregated inventory balances."
+                 data-protocol="T-SQL / Relational Integrity / ACID"
+                 data-guarantee="Atomic Stock Updates · Full Audit Trail">
+              <div class="flow-node-head"><span>STAGE 05</span><b>STORAGE</b><i class="flow-node-beacon"></i></div>
+              <h3 class="flow-node-title">Microsoft SQL Server</h3>
+              <p class="flow-node-desc">Stores user credentials, branch structures, catalog specs, receiving records, and warehouse balances.</p>
+              <div class="flow-node-foot"><span>RDBMS</span><code>MS SQL SERVER</code></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flowchart-inspector">
+          <div class="inspector-meta">
+            <small>SELECTED ARCHITECTURE STAGE</small>
+            <strong class="inspector-step-title">01 / Frontend User Interface</strong>
+          </div>
+          <div class="inspector-detail">
+            <span class="inspector-step-desc">Interactive POS dashboard with Choices.js searchable dropdowns, dynamic Bootstrap tables, and async Fetch/AJAX form submissions.</span>
+          </div>
+          <div class="inspector-guarantee">
+            <span>PROTOCOL &amp; INTEGRITY GUARANTEE</span>
+            <b class="inspector-step-guarantee">Asynchronous Pagination · Instant Validation</b>
+          </div>
+        </div>
       </div>
     </section>
+
+    <!-- FULL REPOSITORY README DOCUMENTATION -->
+    <article class="readme-document">
+      <div class="readme-header">
+        <p class="case-kicker">OFFICIAL GITHUB REPOSITORY DOCUMENTATION <span>/ VERBATIM SOURCE</span></p>
+        <h2 style="font-size:clamp(26px,3vw,38px); margin:12px 0 8px; font-family:var(--display);">Point of Sale (POS) Management System</h2>
+        <p style="color:var(--muted); font-size:16px; margin:0 0 16px;">A centralized retail business management system built with ASP.NET Core MVC, C#, and Microsoft SQL Server.</p>
+        
+        <div class="readme-repo-banner">
+          <div class="readme-repo-info">
+            <span>REPOSITORY: <b>rafiulshafin/POS-Management-System</b></span>
+            <span>BRANCH: <b>main</b></span>
+            <span>AUTHOR: <b>Rafiul Hasan Shafin</b></span>
+          </div>
+          <a class="readme-repo-btn" href="https://github.com/rafiulshafin/POS-Management-System" target="_blank" rel="noopener">Open on GitHub ↗</a>
+        </div>
+      </div>
+
+      <h3 class="readme-section-title">Overview</h3>
+      <p style="color:var(--muted); line-height:1.8;">This project is built using <strong>ASP.NET Core MVC, C#, JavaScript, Bootstrap, and Microsoft SQL Server</strong>. It follows a structured backend architecture where application operations communicate with the database through reusable API endpoints and SQL Server stored procedures.</p>
+      <p style="color:var(--muted); line-height:1.8;">The system is designed to simplify day-to-day business data management while providing an interactive dashboard for managing products, employees, warehouse records, and receiving information.</p>
+
+      <h3 class="readme-section-title">Key Features</h3>
+      <ul class="readme-list">
+        <li><strong>🔐 User Authentication &amp; Session Management:</strong> Secure authentication with session state persistence.</li>
+        <li><strong>👥 Employee Management:</strong> Add employees, update employee information, delete employees, and branch management.</li>
+        <li><strong>📦 Product Management:</strong> Product entry and editing, product specifications, product color management, and catalog details.</li>
+        <li><strong>🏭 Warehouse Management:</strong> Warehouse/receiving data management, product receiving records, quantity tracking, and receiving-date information.</li>
+        <li><strong>📊 Dashboard &amp; Data Management:</strong> Dynamic data tables, overall quantity summaries, searchable and interactive interfaces, loading states and validation.</li>
+        <li><strong>🗄️ Database Management:</strong> SQL Server database, stored-procedure-based CRUD operations, structured relational data handling.</li>
+        <li><strong>🔗 API Integration:</strong> REST API communication between frontend and backend, reusable database execution workflow.</li>
+      </ul>
+
+      <h3 class="readme-section-title">Technology Stack</h3>
+      <div class="readme-table-wrapper">
+        <table class="readme-table">
+          <thead>
+            <tr><th>Layer</th><th>Technologies &amp; Libraries</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Backend</strong></td><td>C#, ASP.NET Core MVC, REST API, SQL Server, Stored Procedures</td></tr>
+            <tr><td><strong>Frontend</strong></td><td>HTML5, CSS3, JavaScript, Bootstrap, AJAX / Fetch API, Choices.js</td></tr>
+            <tr><td><strong>Development Tools</strong></td><td>Visual Studio, Git, GitHub</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="readme-section-title">Project Architecture</h3>
+      <p style="color:var(--muted);">The application follows a modular approach where the frontend communicates with the ASP.NET Core backend through API requests. The backend processes requests and executes the required SQL Server stored procedures to perform database operations:</p>
+      <div class="readme-code-block">
+        <div class="readme-code-header"><span>ARCHITECTURE DIAGRAM</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+        <pre><code>Frontend
+   │
+   │ JavaScript / Fetch API
+   ▼
+ASP.NET Core MVC / REST API
+   │
+   │ Stored Procedures
+   ▼
+Microsoft SQL Server</code></pre>
+      </div>
+
+      <h3 class="readme-section-title">Main Modules Detailed Breakdown</h3>
+      <ul class="readme-list">
+        <li><strong>Employee Management:</strong> Provides functionality for managing employee information, branches, and employee records through CRUD operations.</li>
+        <li><strong>Product Management:</strong> Allows users to manage products along with product specifications, colors, and related product information.</li>
+        <li><strong>Warehouse &amp; Receiving:</strong> Provides receiving records with product names, quantities, receiving numbers, and receiving dates, along with aggregated quantity information.</li>
+        <li><strong>Dashboard:</strong> Provides an interactive interface for navigating between different POS modules and displaying business data dynamically.</li>
+      </ul>
+
+      <h3 class="readme-section-title">Purpose &amp; Real-World Engineering Applications</h3>
+      <p style="color:var(--muted);">The main goal of this project is to develop a practical retail/POS management solution while applying real-world software development concepts such as:</p>
+      <ul class="readme-list">
+        <li>MVC architecture &amp; clean code principles</li>
+        <li>REST API integration with asynchronous execution</li>
+        <li>Relational database design &amp; stored procedures</li>
+        <li>Parameterized CRUD operations with zero injection vulnerability</li>
+        <li>Session management &amp; security validation</li>
+        <li>Dynamic frontend data handling with Choices.js &amp; Bootstrap</li>
+        <li>Modular JavaScript development &amp; Git-based version control</li>
+      </ul>
+    </article>
+    <nav class="case-bottom-nav">
+      <a href="../#work">← Return to Selected Work</a>
+      <a href="doomsday-mcu-planner.html">Next Case: Doomsday Ready: MCU Rewatch & Ticket Planner →</a>
+    </nav>
   </main>
   <footer class="site-footer">
     <a class="wordmark" href="../#home"><span class="mark">S</span><span>shafin<span class="dot">.</span></span></a>
-    <span>SOFTWARE ENGINEER · DHAKA, BANGLADESH</span>
+    <span>DHAKA, BANGLADESH</span>
     <span>© 2026 RAFIUL HASAN SHAFIN</span>
-    <a href="#overview" class="back-top">BACK TO TOP ↑</a>
+    <a href="#main" class="back-top">BACK TO TOP ↑</a>
   </footer>
 </body>
 </html>

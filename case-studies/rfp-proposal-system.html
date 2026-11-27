@@ -8,41 +8,27 @@
   <meta name="theme-color" content="#0b0c0d">
   <script id="shafin-light-theme-init">(function(){try{var t=localStorage.getItem('shafin-theme')||localStorage.getItem('promit-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m&&document.documentElement.dataset.theme==='light')m.setAttribute('content','#f5f4ed');}catch(e){}})();</script>
   <script>if (new URLSearchParams(location.search).has("overlay")) document.documentElement.classList.add("case-in-overlay");</script>
-  <title>Doomsday Ready: MCU Rewatch & Ticket Planner | Rafiul Hasan Shafin</title>
+  <title>Doomsday Ready: MCU Rewatch & Ticket Planner — Graph Theory & DP | Rafiul Hasan Shafin</title>
   <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/site-bundle.css">
   <link rel="stylesheet" href="../assets/css/case-study.css">
-  <link rel="stylesheet" href="../assets/css/refined.css">
-  <link rel="stylesheet" href="../assets/css/quality-fixes.css">
+  <link rel="stylesheet" href="../assets/css/interactive-flowchart.css">
   <link rel="stylesheet" href="../assets/css/case-overlay-frame.css">
-  <link rel="stylesheet" href="../assets/css/smooth-parallax.css">
+  <link rel="stylesheet" href="../assets/css/refined.css">
   <link rel="stylesheet" href="../assets/css/light-theme-overhaul.css">
-  <link rel="stylesheet" href="../assets/css/lenis.css">
-  <link rel="stylesheet" href="../assets/css/motion-preference.css">
-  <link rel="stylesheet" href="../assets/css/target-cursor.css">
   
   <script src="../assets/js/main.js" defer></script>
-  <script src="../assets/js/smooth-parallax.js" defer></script>
+  <script src="../assets/js/interactive-flowchart.js" defer></script>
   <script src="/assets/vendor/lenis.min.js" defer></script>
   <script src="/assets/js/smooth-scroll.js" defer></script>
   <script src="../assets/js/target-cursor.js" defer></script>
 
   <meta name="author" content="Rafiul Hasan Shafin">
-  <meta name="description" content="A full-stack algorithmic system featuring Kahn's topological sort (O(V+E)) for chronological movie ordering and dynamic programming for optimal ticket bundle allocation.">
-  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="description" content="Full documentation and interactive moving flowchart for Doomsday Ready: MCU Rewatch & Ticket Planner in React, Express, TypeScript, and PostgreSQL with custom Kahn's topological sort and unbounded knapsack DP.">
   <link rel="canonical" href="https://shafin.dev/case-studies/doomsday-mcu-planner.html">
-  <meta property="og:site_name" content="Rafiul Hasan Shafin Portfolio">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Doomsday Ready: MCU Rewatch & Ticket Planner | Rafiul Hasan Shafin">
-  <meta property="og:description" content="A full-stack algorithmic system featuring Kahn's topological sort (O(V+E)) for chronological movie ordering and dynamic programming for optimal ticket bundle allocation.">
-  <meta property="og:url" content="https://shafin.dev/case-studies/doomsday-mcu-planner.html">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Doomsday Ready: MCU Rewatch & Ticket Planner | Rafiul Hasan Shafin">
-  <meta name="twitter:description" content="A full-stack algorithmic system featuring Kahn's topological sort (O(V+E)) for chronological movie ordering and dynamic programming for optimal ticket bundle allocation.">
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -50,63 +36,246 @@
   <header class="case-nav">
     <a class="wordmark" href="../" aria-label="Rafiul Hasan Shafin home"><span class="mark">S</span><span>shafin<span class="dot">.</span></span></a>
     <nav class="case-nav-links" aria-label="Case study navigation">
-      <a href="../#work">Selected work</a>
+      <a href="../#work">← Back to Portfolio</a>
       <a href="../#about">Profile</a>
       <a href="mailto:rafiulshafin007@gmail.com">Contact ↗</a>
     </nav>
   </header>
-  <aside class="scroll-rail" aria-hidden="true">
-    <div class="rail-percent"><span id="rail-percent">000</span><small>%</small></div>
-    <div class="rail-chapter" data-chapter="overview">OVERVIEW</div>
-    <div class="rail-chapter" data-chapter="architecture">ARCHITECTURE</div>
-    <div class="rail-chapter" data-chapter="concurrency">CONCURRENCY</div>
-    <div class="rail-chapter" data-chapter="outcomes">VERIFICATION</div>
-    <div class="rail-scale">
-      <span class="rail-tick tick-0"><i></i><b>0</b></span>
-      <span class="rail-tick tick-20"><i></i><b>20</b></span>
-      <span class="rail-tick tick-40"><i></i><b>40</b></span>
-      <span class="rail-tick tick-60"><i></i><b>60</b></span>
-      <span class="rail-tick tick-80"><i></i><b>80</b></span>
-      <span class="rail-tick tick-100"><i></i><b>100</b></span>
-      <div class="rail-track"><div class="rail-fill"></div><span class="rail-thumb"></span></div>
-    </div>
-  </aside>
   <main id="main" class="case-shell">
-    <section class="case-hero" id="overview" data-section="overview">
-      <p class="case-kicker">CASE 03 / ALGORITHM DESIGN &amp; GRAPH THEORY <span>/ FULL-STACK SPEC</span></p>
+    <section class="case-hero" id="overview">
+      <p class="case-kicker">CASE 03 / ALGORITHM DESIGN &amp; GRAPH THEORY <span>/ FULL TECHNICAL SPECIFICATION</span></p>
       <div class="case-hero-grid">
         <div>
-          <h1>Solving dependency graphs and <em>knapsack ticket bundling.</em></h1>
+          <h1>Doomsday Ready 🎬🍿<br><em>MCU Planner.</em></h1>
           <div class="case-meta">
-            <span>MY ROLE <b>Algorithm &amp; Full-Stack Developer</b></span>
-            <span>STACK <b>TypeScript · Express · React · PostgreSQL · Prisma</b></span>
-            <span>DEMO <b><a href="https://github.com/rafiulshafin" target="_blank" rel="noopener" style="color:var(--accent);">Live on Render ↗</a></b></span>
+            <span>ROLE <b>Algorithm &amp; Full-Stack Developer</b></span>
+            <span>STACK <b>TypeScript 5.5 · Express · React 18 · PostgreSQL 16 · Prisma</b></span>
+            <span>DEMO <b><a href="https://doomsday-frontend.onrender.com" target="_blank" rel="noopener" style="color:var(--accent);">Live on Render ↗</a></b></span>
+            <span>REPO <b><a href="https://github.com/rafiulshafin/Doomsday" target="_blank" rel="noopener" style="color:var(--accent);">github.com/rafiulshafin/Doomsday ↗</a></b></span>
           </div>
         </div>
-        <p class="case-deck">Navigating a cinematic universe requires respecting complex narrative prerequisites and finding optimal ticket packages for groups. Built without external optimization libraries, this system implements custom Kahn's topological sorting and dynamic programming solvers.</p>
+        <p class="case-deck">A full-stack web application designed for Marvel Cinematic Universe fans to plan their rewatch ahead of Avengers: Doomsday and optimize opening-night watch-party seat bundles. Authored with zero third-party graph or optimization libraries.</p>
       </div>
     </section>
 
     <div class="case-stats">
-      <div class="case-stat"><strong>O(V + E) Topological Sort</strong><span>Custom Kahn's algorithm resolves multi-node story prerequisites while detecting circular reference anomalies.</span></div>
-      <div class="case-stat"><strong>DP Bundle Optimizer</strong><span>Dynamic programming solver finds the minimal cost and ticket combination for groups of any size.</span></div>
-      <div class="case-stat"><strong>Containerized CI</strong><span>Automated Vitest and Supertest suites running inside Docker Compose pipeline before cloud deployment on Render.</span></div>
+      <div class="case-stat"><strong>O(V + E)</strong><span>Kahn's topological sort resolving DAG prerequisites with cycle detection</span></div>
+      <div class="case-stat"><strong>&lt; 2<span>ms</span></strong><span>Unbounded knapsack dynamic programming ticket optimizer for 10,000 seats</span></div>
+      <div class="case-stat"><strong>16 / 16</strong><span>Automated test suites passed covering edge cases and REST contracts</span></div>
     </div>
 
-    <section class="case-content-section" id="architecture" data-section="architecture">
-      <div class="case-section-label">01 / ALGORITHMS<small>GRAPH PREREQUISITES &amp; DP</small></div>
-      <div class="case-section-body">
-        <h2>Mathematical purity: no third-party graph dependencies.</h2>
-        <p>The universe prerequisite graph is modeled as a Directed Acyclic Graph (DAG). Kahn's algorithm computes in-degrees for all vertices, processes unconstrained nodes into an execution queue, and decrements edge counts. If the processed count doesn't equal total nodes, circular dependency cycles are reported instantly.</p>
-        <p>The ticket bundling engine implements unbounded knapsack dynamic programming with memoization to solve integer optimization for multi-tier cinema passes.</p>
+    <!-- INTERACTIVE MOVING ARCHITECTURE FLOWCHART -->
+    <section class="case-system" id="architecture-flow" data-flowchart-stage>
+      <div class="case-system-heading">
+        <div>
+          <p class="case-kicker">INTERACTIVE ARCHITECTURE FLOWCHART <span>/ LIVE DATA STREAM</span></p>
+          <h2>Mathematical Purity &amp; Algorithmic Pipeline.<br><em>Zero Third-Party Solver Dependencies.</em></h2>
+        </div>
+        <p>Click on any architecture node below to inspect DAG graph traversal, Kahn's resolution, or knapsack memoization transitions.</p>
+      </div>
+
+      <div class="flowchart-interactive-stage">
+        <div class="flowchart-topline">
+          <div class="flowchart-status-beacon"><i></i> LIVE ALGORITHMIC DATA FLOW — SOLVER RUNNING</div>
+          <div class="flowchart-controls">
+            <button class="flowchart-btn" type="button" data-trace-btn>▶ RUN TRACE</button>
+            <button class="flowchart-btn" type="button" data-pause-btn>⏸ PAUSE</button>
+          </div>
+        </div>
+
+        <div class="flowchart-canvas">
+          <svg class="flow-svg-overlay" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="120" y1="80" x2="1080" y2="80" class="flow-wire" />
+            <line x1="120" y1="80" x2="1080" y2="80" class="flow-wire-pulse" />
+          </svg>
+
+          <div class="flow-nodes-track">
+            <!-- Node 1 -->
+            <div class="flow-node-card stage-client is-active" 
+                 data-title="01 / React 18 + Tailwind Frontend" 
+                 data-desc="Three dedicated views: Movies catalog, Rewatch Plan roadmap with progress bar, and Watch-Party booking quote calculator."
+                 data-protocol="React 18.3 / Vite / Tailwind CSS / Port 5173"
+                 data-guarantee="Instant Optimistic Updates · Live on Render">
+              <div class="flow-node-head"><span>STAGE 01</span><b>FRONTEND</b><i class="flow-node-beacon"></i></div>
+              <h3 class="flow-node-title">React UI Views</h3>
+              <p class="flow-node-desc">Interactive watched toggles, prerequisite modals, and one-click booking presets (6, 11, 44, 7 seats).</p>
+              <div class="flow-node-foot"><span>PORT 5173</span><code>REACT + TAILWIND</code></div>
+            </div>
+
+            <!-- Node 2 -->
+            <div class="flow-node-card stage-gateway" 
+                 data-title="02 / Nginx Gateway &amp; Reverse Proxy" 
+                 data-desc="Proxies /api/* requests to Express backend, handles caching, and provides seamless CORS support."
+                 data-protocol="Nginx Reverse Proxy / Port 5173 -> 5000"
+                 data-guarantee="Production Parity in Docker Compose">
+              <div class="flow-node-head"><span>STAGE 02</span><b>GATEWAY</b><i class="flow-node-beacon"></i></div>
+              <h3 class="flow-node-title">Nginx Proxy</h3>
+              <p class="flow-node-desc">Routes client traffic to backend API container while serving optimized production static assets.</p>
+              <div class="flow-node-foot"><span>ROUTING</span><code>NGINX INGRESS</code></div>
+            </div>
+
+            <!-- Node 3 -->
+            <div class="flow-node-card stage-api" 
+                 data-title="03 / Express.js &amp; TypeScript API" 
+                 data-desc="Type-safe REST API with RFC error handling, /health healthchecks, and input schema validation."
+                 data-protocol="Node.js 20+ / Express / TypeScript 5.5"
+                 data-guarantee="Strongly Typed DTOs · RFC 7807 Errors">
+              <div class="flow-node-head"><span>STAGE 03</span><b>REST API</b><i class="flow-node-beacon"></i></div>
+              <h3 class="flow-node-title">Express API Service</h3>
+              <p class="flow-node-desc">Processes CRUD operations for movies, prerequisites, and cinema ticket configurations on port 5000.</p>
+              <div class="flow-node-foot"><span>PORT 5000</span><code>EXPRESS + TS</code></div>
+            </div>
+
+            <!-- Node 4 -->
+            <div class="flow-node-card stage-engine" 
+                 data-title="04 / Custom Algorithmic Engine" 
+                 data-desc="Feature 1: 3-color DFS cycle detector + Kahn's topological sort. Feature 2: Unbounded knapsack DP bundle solver."
+                 data-protocol="Kahn's O(V+E) + Dynamic Programming dp[w]"
+                 data-guarantee="Zero 3rd-party solver packages · Math Purity">
+              <div class="flow-node-head"><span>STAGE 04</span><b>ALGORITHMS</b><i class="flow-node-beacon"></i></div>
+              <h3 class="flow-node-title">Kahn's Sort &amp; DP</h3>
+              <p class="flow-node-desc">Computes chronological prerequisite watch order and finds minimal bundle purchase in &lt;2ms.</p>
+              <div class="flow-node-foot"><span>MATH LOGIC</span><code>DAG + KNAPSACK</code></div>
+            </div>
+
+            <!-- Node 5 -->
+            <div class="flow-node-card stage-db" 
+                 data-title="05 / Prisma ORM &amp; PostgreSQL 16" 
+                 data-desc="Relational schema with self-referencing many-to-many MoviePrerequisite join table and cascading integrity."
+                 data-protocol="Prisma Client / PostgreSQL 16"
+                 data-guarantee="Automated Seed Data · Cascading Deletes">
+              <div class="flow-node-head"><span>STAGE 05</span><b>STORAGE</b><i class="flow-node-beacon"></i></div>
+              <h3 class="flow-node-title">PostgreSQL &amp; Prisma</h3>
+              <p class="flow-node-desc">Persists movies, prerequisites, and cinema bundles with automated Prisma migrations and seeding.</p>
+              <div class="flow-node-foot"><span>PORT 5432</span><code>POSTGRESQL 16</code></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flowchart-inspector">
+          <div class="inspector-meta">
+            <small>SELECTED ARCHITECTURE STAGE</small>
+            <strong class="inspector-step-title">01 / React 18 + Tailwind Frontend</strong>
+          </div>
+          <div class="inspector-detail">
+            <span class="inspector-step-desc">Three dedicated views: Movies catalog, Rewatch Plan roadmap with progress bar, and Watch-Party booking quote calculator.</span>
+          </div>
+          <div class="inspector-guarantee">
+            <span>PROTOCOL &amp; INTEGRITY GUARANTEE</span>
+            <b class="inspector-step-guarantee">Instant Optimistic Updates · Live on Render</b>
+          </div>
+        </div>
       </div>
     </section>
+
+    <!-- FULL REPOSITORY README DOCUMENTATION -->
+    <article class="readme-document">
+      <div class="readme-header">
+        <p class="case-kicker">OFFICIAL GITHUB REPOSITORY DOCUMENTATION <span>/ VERBATIM SOURCE</span></p>
+        <h2 style="font-size:clamp(26px,3vw,38px); margin:12px 0 8px; font-family:var(--display);">Doomsday Ready 🎬🍿</h2>
+        <p style="color:var(--muted); font-size:16px; margin:0 0 16px;">Blinto Talent Accelerator 2027 Full-Stack Developer Internship Assessment.</p>
+        
+        <div class="readme-badges">
+          <img src="https://img.shields.io/badge/tests-16%20passed-success" alt="Tests">
+          <img src="https://img.shields.io/badge/Node.js-v20%2B-green.svg" alt="Node">
+          <img src="https://img.shields.io/badge/TypeScript-5.5-blue.svg" alt="TypeScript">
+          <img src="https://img.shields.io/badge/PostgreSQL-16-336791.svg" alt="Postgres">
+          <img src="https://img.shields.io/badge/Prisma-5.22-2D3748.svg" alt="Prisma">
+          <img src="https://img.shields.io/badge/React-18.3-61DAFB.svg" alt="React">
+          <img src="https://img.shields.io/badge/Docker-Compose-2496ED.svg" alt="Docker">
+        </div>
+
+        <div class="readme-repo-banner">
+          <div class="readme-repo-info">
+            <span>REPOSITORY: <b>rafiulshafin/Doomsday</b></span>
+            <span>BRANCH: <b>main</b></span>
+            <span>LIVE CLOUD DEMO: <b>doomsday-frontend.onrender.com</b></span>
+          </div>
+          <a class="readme-repo-btn" href="https://github.com/rafiulshafin/Doomsday" target="_blank" rel="noopener">Open on GitHub ↗</a>
+        </div>
+      </div>
+
+      <h3 class="readme-section-title">Live Application &amp; Access Links</h3>
+      <div class="readme-table-wrapper">
+        <table class="readme-table">
+          <thead><tr><th>Environment</th><th>Access Link</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td>🌐 <strong>Live Cloud Demo (Render)</strong></td><td><a href="https://doomsday-frontend.onrender.com" target="_blank" rel="noopener" style="color:var(--accent);">doomsday-frontend.onrender.com ↗</a></td><td>Hosted 24/7 online. Open directly in browser with zero setup.</td></tr>
+            <tr><td>💻 <strong>Local Docker (Frontend)</strong></td><td><code>http://localhost:5173</code></td><td>Accessible after running <code>docker compose up</code></td></tr>
+            <tr><td>🔌 <strong>Local Docker (Backend API)</strong></td><td><code>http://localhost:5000/api</code></td><td>REST API endpoints for movies, rewatch ordering, and cinemas</td></tr>
+            <tr><td>🩺 <strong>Backend Healthcheck</strong></td><td><code>http://localhost:5000/health</code></td><td>Instant API health verification (<code>{"status":"ok"}</code>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="readme-section-title">Project Overview</h3>
+      <p style="color:var(--muted); line-height:1.8;">MCU movies frequently build on previous installments, creating a complex dependency graph. As <em>Avengers: Doomsday</em> approaches, fans need an exact roadmap of which movies to rewatch and in what order. Simultaneously, cinemas sell opening-night tickets only in fixed bundle sizes (e.g., bundles of 2, 5, or 6, 9, 20 seats). Fans need to determine the fewest bundles to purchase so that everyone in their group gets a seat without paying for empty chairs.</p>
+
+      <h3 class="readme-section-title">Custom Core Algorithms</h3>
+      <h4 class="readme-sub-title">1. Cycle Detection &amp; Rewatch Order (Feature 1)</h4>
+      <ul class="readme-list">
+        <li><strong>Circular Dependency Detection:</strong> Checks for self-dependencies (<code>movieId === prereqId</code>), executes BFS reachability from proposed prerequisites, and runs a three-color depth-first search (<code>0: unvisited, 1: visiting, 2: visited</code>) across the proposed graph. Rejects cycles with HTTP <code>409 CIRCULAR_DEPENDENCY</code>.</li>
+        <li><strong>Topological Rewatch Order:</strong> Executes <strong>Kahn's Algorithm</strong> with a priority queue (sorted by release year and title for deterministic chronological order) to yield the exact sequence where every movie appears strictly after all its prerequisites. Calculates total watched movies and remaining unwatched runtime in minutes.</li>
+      </ul>
+
+      <h4 class="readme-sub-title">2. Minimum Seat Bundle Optimizer (Feature 2)</h4>
+      <ul class="readme-list">
+        <li><strong>Unbounded Knapsack / Minimum Coin Change DP:</strong> Given cinema bundle sizes <em>S = {s₁, s₂, ...}</em> and group size <em>N</em> up to 10,000 seats:
+          <ul>
+            <li>Maintains <code>dp[w]</code> representing the minimum number of bundles needed for exact seat count <em>w</em>.</li>
+            <li>Transitions: <code>dp[w] = min(dp[w - s] + 1)</code> for each bundle size <em>s</em>.</li>
+            <li>Time Complexity: <code>O(N · |S|) &le; 10,000 &times; 10 = 100,000</code> operations (&lt; 2 milliseconds execution).</li>
+            <li>If <code>dp[N] == INF</code>, returns <code>{ possible: false, formatted: "Not possible" }</code>.</li>
+            <li>Otherwise, backtracks through <code>parent</code> to reconstruct the exact count of each bundle size in descending order (e.g. <code>4 bundles: 20 &times; 1, 9 &times; 2, 6 &times; 1</code>).</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3 class="readme-section-title">API Reference</h3>
+      <div class="readme-table-wrapper">
+        <table class="readme-table">
+          <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>POST</code></td><td><code>/api/movies</code></td><td>Create a movie (title, releaseYear, runtime, prerequisites, watched)</td></tr>
+            <tr><td><code>GET</code></td><td><code>/api/movies</code></td><td>List all movies with their prerequisite relationships</td></tr>
+            <tr><td><code>PATCH</code></td><td><code>/api/movies/:id</code></td><td>Update movie attributes, toggle watched, or edit prerequisites</td></tr>
+            <tr><td><code>GET</code></td><td><code>/api/movies/:id/rewatch-order</code></td><td>Compute ordered rewatch list, watched count, and unwatched runtime</td></tr>
+            <tr><td><code>POST</code></td><td><code>/api/cinemas</code></td><td>Create a cinema (name, bundleSizes)</td></tr>
+            <tr><td><code>GET</code></td><td><code>/api/cinemas</code></td><td>List all available cinemas</td></tr>
+            <tr><td><code>GET</code></td><td><code>/api/cinemas/:id/booking?groupSize=N</code></td><td>Calculate minimum bundle booking quote</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="readme-section-title">Quick Start Guide (Docker Compose)</h3>
+      <div class="readme-code-block">
+        <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+        <pre><code># Start entire full-stack application with one command
+docker compose up --build
+
+# Open frontend in your browser:
+# http://localhost:5173</code></pre>
+      </div>
+
+      <h3 class="readme-section-title">Automated Testing</h3>
+      <div class="readme-code-block">
+        <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+        <pre><code>cd backend
+npm install
+npm test</code></pre>
+      </div>
+      <p style="color:var(--muted);">Includes 16 automated tests covering cycle detection, Kahn's algorithm, unbounded knapsack optimization up to 10,000 seats, and REST contract validation.</p>
+    </article>
+    <nav class="case-bottom-nav">
+      <a href="../#work">← Return to Selected Work</a>
+      <a href="acadex-management-system.html">Next Case: Acadex Educational Management System →</a>
+    </nav>
   </main>
   <footer class="site-footer">
     <a class="wordmark" href="../#home"><span class="mark">S</span><span>shafin<span class="dot">.</span></span></a>
-    <span>SOFTWARE ENGINEER · DHAKA, BANGLADESH</span>
+    <span>DHAKA, BANGLADESH</span>
     <span>© 2026 RAFIUL HASAN SHAFIN</span>
-    <a href="#overview" class="back-top">BACK TO TOP ↑</a>
+    <a href="#main" class="back-top">BACK TO TOP ↑</a>
   </footer>
 </body>
 </html>
