@@ -129,48 +129,112 @@
     <!-- SECTION 00: HERO -->
     <section class="hero" id="home" data-section="home">
       <div class="hero-stage">
-        <canvas class="hero-ascii-particles" aria-hidden="true"></canvas>
-      </div>
-      <div class="hero-inner section-inner">
-        <p class="kicker"><span class="live-dot"></span> OPEN FOR SOFTWARE ENGINEERING ROLES</p>
-        
-        <h1 class="hero-title-dissolve">
-          <span class="ascii-dissolve-output" aria-hidden="true"></span>
-          <span class="visually-hidden">Rafiul Hasan Shafin</span>
-        </h1>
-
-        <p class="hero-deck">
-          Software engineer who builds full-stack web applications with ASP.NET Core, C#, React, and Node.js. 
-          Specializing in RESTful API design, unit testing, transactional concurrency, and cloud containerization with Docker.
-        </p>
-
-        <div class="hero-meta-grid">
-          <article class="hero-tile" data-parallax="0.04">
-            <span class="hero-tile-index">01 / APIS</span>
-            <h3>Backend Systems</h3>
-            <p>ASP.NET Core · C# · Node.js · Express · EF Core · Prisma</p>
-          </article>
-          <article class="hero-tile" data-parallax="0.06">
-            <span class="hero-tile-index">02 / DATA</span>
-            <h3>Concurrency &amp; SQL</h3>
-            <p>PostgreSQL · SQL Server · Row-Level Locks · Stored Procs</p>
-          </article>
-          <article class="hero-tile" data-parallax="0.08">
-            <span class="hero-tile-index">03 / OPS</span>
-            <h3>DevOps &amp; Testing</h3>
-            <p>Docker · Docker Compose · Nginx · xUnit · Testcontainers</p>
-          </article>
-          <article class="hero-tile" data-parallax="0.10">
-            <span class="hero-tile-index">04 / BASE</span>
-            <h3>Dhaka, Bangladesh</h3>
-            <p>American International Univ. BD · Open to Remote &amp; Relocation</p>
-          </article>
+        <div id="hero-silk" class="hero-silk-layer" aria-hidden="true"><canvas></canvas></div>
+        <div class="hero-canvas" aria-hidden="true">
+          <div class="hero-grid-lines"></div>
+          <div class="hero-orbit orbit-blue"></div>
+          <div class="hero-orbit orbit-green"></div>
+          <div class="hero-orbit orbit-red"></div>
+          <div class="hero-orbit orbit-dashed"></div>
+          <div class="hero-tile tile-01" data-parallax=".12"><div class="tile-motion"><div class="mini-screen screen-film"><i></i><i></i><b>BACKEND SYSTEMS / 01</b></div></div></div>
+          <div class="hero-tile tile-02" data-parallax="-.20"><div class="tile-motion"><div class="mini-chart"><span></span><span></span><span></span><span></span><span></span><b>POSTGRESQL LOCKS</b></div></div></div>
+          <div class="hero-tile tile-03" data-parallax=".17"><div class="tile-motion"><div class="mini-paper"><b>RS<span>.</span></b><i></i><i></i><i></i><em>ENGINEERING / 02</em></div></div></div>
+          <div class="hero-tile tile-04" data-parallax="-.11"><div class="tile-motion"><div class="mini-grid-art"><span>01</span><span>02</span><span>03</span><span>04</span><i></i></div></div></div>
+          <div class="hero-tile tile-05" data-parallax=".22"><div class="tile-motion"><div class="mini-workflow"><i>MODEL</i><b>→</b><i>TEST</i><b>→</b><i>SHIP</i></div></div></div>
+          <div class="hero-tile tile-06" data-parallax="-.16"><div class="tile-motion"><div class="mini-color-field"><i></i><i></i><i></i><b>RESTFUL API</b></div></div></div>
+          <div class="hero-tile tile-07" data-parallax=".14"><div class="tile-motion"><div class="mini-signal"><b>↗</b><span>HIGH CONCURRENCY</span><small>ACID CONSISTENCY</small></div></div></div>
+          <div class="hero-tile tile-08" data-parallax="-.24"><div class="tile-motion"><div class="mini-dashboard"><i></i><i></i><i></i><span></span><b>DOCKER COMPOSE</b></div></div></div>
+          <div class="hero-tile tile-09" data-parallax=".10"><div class="tile-motion"><div class="mini-wave"><i></i><i></i><i></i><i></i><i></i><b>SCHEMA → ARCHITECTURE</b></div></div></div>
+          <div class="hero-tile tile-10" data-parallax="-.13"><div class="tile-motion"><div class="mini-nodes"><i></i><i></i><i></i><span></span><span></span><b>GRAPH TOPOLOGY</b></div></div></div>
+          <div class="hero-tile tile-11" data-parallax=".19"><div class="tile-motion"><div class="mini-deck"><i></i><i></i><i></i><b>TESTCONTAINERS / 03</b></div></div></div>
+          <div class="hero-tile tile-12" data-parallax="-.10"><div class="tile-motion"><div class="mini-orbit-art"><i></i><i></i><b>FULL-STACK</b></div></div></div>
         </div>
-
-        <div class="hero-actions">
-          <a class="button button-accent" href="#work">Explore Selected Work ↓</a>
-          <a class="button button-outline" href="cv.html" data-open-cv aria-haspopup="dialog" aria-controls="case-overlay">View CV ↗</a>
-          <a class="button button-outline" href="mailto:rafiulshafin007@gmail.com">Email Directly ↗</a>
+        <div class="hero-ascii-particles" aria-hidden="true"></div>
+        <div class="hero-main-layout">
+          <div class="hero-center" data-reveal>
+            <p class="kicker"><span class="live-dot"></span> SOFTWARE ENGINEER · BACKEND &amp; FULL-STACK</p>
+            <h1 class="hero-title hero-title-dissolve" aria-label="SHAFIN">
+              <span class="hero-title-fallback" aria-hidden="true">SHAFIN<span class="hero-period">.</span></span>
+              <pre class="ascii-dissolve-output" aria-hidden="true"></pre>
+            </h1>
+            <p class="hero-subtitle">From concurrent systems to <em>production reliability.</em></p>
+            <p class="hero-lede">
+              Software engineer who builds full-stack web applications with ASP.NET Core, C#, React, and Node.js. 
+              Specializing in RESTful API design, unit testing, transactional concurrency, and cloud containerization with Docker.
+            </p>
+            <div class="hero-buttons">
+              <a class="button button-accent" href="#work">Explore selected work <span>↘</span></a>
+              <a class="button button-outline" href="cv.html" data-open-cv aria-haspopup="dialog" aria-controls="case-overlay">View CV <span>↗</span></a>
+              <a class="button button-outline" href="mailto:rafiulshafin007@gmail.com">Contact Directly <span>↗</span></a>
+            </div>
+            <div class="hero-meta">
+              <span>DHAKA, BANGLADESH</span><i></i><span>ASP.NET CORE × REACT × POSTGRESQL</span><i></i><span>CONCURRENCY / APIS / DOCKER</span>
+            </div>
+          </div>
+          <div class="hero-ascii-wrap" aria-hidden="true" title="Rafiul Hasan Shafin — Hover to reveal photograph">
+            <div class="hero-ascii-label"><span>PORTRAIT / FIG. 01</span><span>RAFIUL HASAN SHAFIN</span></div>
+            <img class="hero-photo-real" src="assets/images/shafin.jpg" alt="Rafiul Hasan Shafin">
+            <pre class="hero-ascii-art">
+                                                                                                                
+                                                                                                                
+                                                                                                                
+                                                                                                                
+                                                                                                                
+                                                                                                                
+                                                                                                                
+                                                                                                                
+                                               .  ..       .  .      .                                          
+                                      . . . ........  . ........ ..    .                                        
+                                    ................................ ..     . .                                 
+                         .  ..... ............................................. .. .                            
+                      . .. ......................................................... . .                        
+              ..     ......................................................................                     
+             .  ....................................................................... .. .  .                 
+             ....................................         .....................................                 
+         ..................................                .   ....................................             
+    . . . ................................            . .    ..   :.::::.............................           
+   ..............................:::::..                            :.:...::::.......................  .        
+   .......................:::.::::::::.:          :+******+=         ::::::::::::.:..................... .      
+ ........................:::::::::::::::.    :=+***######**++=       :::::::::::::::.::...................      
+. ...................:.::::::::::::::::::   :-=+*#####%%##***+.      :::::::::::::::::::................... ..  
+...................::::::::::::::::::::::  .:. ..-+*+=. :=+=*++     :::::::::::::::::::::.................... . 
+.................::::::::::::::::::::::::.     : .:%*-.=   =+++=  -+:::::::::::::::::::::::::.................. 
+...............::::::::::::::::::::::::::  :=--=+:############*+ :+++:::::::::::::::::::::::::.:............... 
+.............:...::::::::::::::::::::::::: .=**#+:*#*##%%%%#**++ #*+::::::::::::::::::::::::::::................
+.............::.::::::::::::::::::::--:-:-  :=++-  .-*######*+-  *+:-::::::::::::::::::::::::::::...............
+............:::::::::::::::::::-::--:----:.  :-    .. ..-**--=.  :--::----::::-:::::::::::::::::.:..............
+............:::::::::::::::::::-----------:.   .:.   :=*:-:...  :-::---:-----:-::::::::::::::::::::.............
+............::::::::::::::::-::-------------:   ...=--=-: .    :#=:---------:---:::::::::::::::::::.:...........
+.........::::::::::::::::::-::::-------------:              .:%%%   --------------::::::::::::::::::.:..........
+...........:::::::::::::::-::--:--------------:.          .#%%@.     :---------------:::::::::::::::.:..........
+..........:::::::::::::::::---------------------       -*#%%%%     .     .----------::-:::::::::::::::::........
+.......:..:::::::::::::::::-------:----------.  .   .+*#%%%%..                 -------::-:::::::::::::::........
+.......::::::::::::::::::::----:------:::.           *%%%%-.                        :::::::::::::::::::.:.......
+.........:::::::::::::::::-:-----:-:::        -=-  . =- @                       ..      :::::::::::::::::.......
+........::::::::::::::::-:::-:---:::         ++*   +%#@%       .          . . .          ::::::::::::::::.......
+........:.:::::::::::::::-::----:::         +*#= ..##@%                .                  :::::::::::::::.:.....
+.........:::::::::::::::::::::::-::        :##     #%                                      ::::::::::::::.......
+........::.:::::::::::::::-:::::-::        ##*   .#%                                       ::::::::::::::.......
+.........::::::::::::::::::::::::::       ###    :%                                         ::::::::::::::......
+...........::::::::::::::::::::::::      +*%     #                                          :::::::::::::.......
+...........::::::::::::::::::::::::      **#    +                                            ::::::::::::.......
+...........:.:.::::::::::::::::::::      *#                                                  :::::::::::........
+............::::::::::::::::::::::.       #                                                  ::::::::::::.......
+..............::::::::::::::::::::        #                                                  ::::::::::.........
+.............:.:.:::::::::::::::::        +                                                  :::::.:::::........
+..................::::::::::::::::                                                            :::::::.:.........
+...................:::::::::::::::                                                            :::::::::.........
+ . .................:..:.::.:::::.                                                            .::::::...........
+.......................:::...:.:..                                                            .:::..:...........
+ ............................:....                                                            ..................
+   ...............................                                                            ..................
+     ............................                                                             ..................
+    .  ..........................                                                             ..................
+         ........................                                                             ..................
+          ......................                                                             ................ ..
+          . .. .................                                                             .............. ....
+            </pre>
+          </div>
         </div>
       </div>
     </section>

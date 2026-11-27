@@ -634,3 +634,163 @@ main, section, article, aside, nav, header, footer { min-width: 0; }
   html:not([data-motion-mode="full"]) .map-live i, html:not([data-motion-mode="full"]) .map-arrow, html:not([data-motion-mode="full"]) .crm-pulse, html:not([data-motion-mode="full"]) .glyph-monitor i, html:not([data-motion-mode="full"]) .system-link b{ animation: none !important; }
   html:not([data-motion-mode="full"]) .home-map-node, html:not([data-motion-mode="full"]) .system-stage, html:not([data-motion-mode="full"]) .system-channel, html:not([data-motion-mode="full"]) .system-outcome{ transition: none !important; }
 }
+
+
+/* ===== SHAFIN PROFILE PORTRAIT INTEGRATION ===== */
+.hero-main-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  width: 100%;
+  max-width: var(--width);
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  padding: 0 var(--page-gutter);
+}
+@media (max-width: 960px) {
+  .hero-main-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+.hero-center {
+  position: relative;
+  z-index: 3;
+}
+.hero-subtitle {
+  font-family: var(--display);
+  font-size: clamp(20px, 2.6vw, 32px);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 16px 0 12px;
+}
+.hero-subtitle em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+.hero-lede {
+  font-size: clamp(14px, 1.2vw, 17px);
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 52ch;
+  margin-bottom: 24px;
+}
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--faint);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.hero-meta i {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.hero-ascii-wrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 100%;
+  height: clamp(500px, calc(100svh - 150px), 760px);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: radial-gradient(ellipse at 52% 45%, color-mix(in srgb, var(--accent) 5%, transparent), transparent 60%),
+              radial-gradient(ellipse at 54% 62%, color-mix(in srgb, var(--blue) 8%, transparent), transparent 70%);
+}
+.hero-photo-real {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(260px, 30vw, 380px);
+  height: clamp(340px, 42vw, 500px);
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+  opacity: 0.15;
+  mix-blend-mode: luminosity;
+  filter: grayscale(85%) contrast(1.15);
+  transition: opacity 0.4s ease, filter 0.4s ease, transform 0.4s ease;
+  pointer-events: auto;
+  z-index: 0;
+}
+.hero-ascii-wrap:hover .hero-photo-real {
+  opacity: 0.88;
+  filter: grayscale(5%) contrast(1.08);
+  transform: translate(-50%, -50%) scale(1.02);
+}
+.hero-ascii-wrap:hover .hero-ascii-art {
+  opacity: 0.22;
+}
+
+/* About Section Photo Card */
+.about-portrait-card {
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px;
+  overflow: hidden;
+  max-width: 380px;
+  margin: 0 auto 32px;
+}
+.about-portrait-wrap {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+}
+.about-portrait-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  filter: contrast(1.05);
+}
+.about-portrait-badge {
+  padding: 14px 4px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-family: var(--mono);
+}
+.about-portrait-badge span {
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: .08em;
+}
+.about-portrait-badge b {
+  font-family: var(--display);
+  font-size: 16px;
+  color: var(--ink);
+  letter-spacing: .02em;
+}
+.about-portrait-badge small {
+  font-size: 11px;
+  color: var(--muted);
+}
