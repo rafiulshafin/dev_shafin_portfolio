@@ -638,26 +638,40 @@ main, section, article, aside, nav, header, footer { min-width: 0; }
 
 /* ===== SHAFIN PROFILE PORTRAIT INTEGRATION ===== */
 .hero-main-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.02fr);
-  align-items: center;
-  gap: clamp(20px, 3vw, 44px);
-  width: 100%;
-  max-width: var(--width);
-  margin: 0 auto;
-  position: relative;
-  z-index: 2;
-  padding: 0 var(--page-gutter);
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr) !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: clamp(48px, 6vw, 108px) !important;
+  width: 100% !important;
+  max-width: min(calc(100% - 2 * var(--page-gutter)), 1580px) !important;
+  margin: 0 auto !important;
+  position: relative !important;
+  z-index: 2 !important;
+  padding: 0 clamp(24px, 3.5vw, 64px) !important;
 }
-@media (max-width: 960px) {
+
+@media (min-width: 1550px) {
   .hero-main-layout {
-    grid-template-columns: 1fr;
-    gap: 32px;
+    max-width: 1680px !important;
+    gap: clamp(64px, 7vw, 128px) !important;
   }
 }
+
+@media (max-width: 960px) {
+  .hero-main-layout {
+    grid-template-columns: 1fr !important;
+    gap: 36px !important;
+    padding: 0 var(--page-gutter) !important;
+  }
+}
+
 .hero-center {
   position: relative;
   z-index: 3;
+  width: 100%;
+  max-width: 680px;
+  justify-self: start;
 }
 .hero-subtitle {
   font-family: var(--display);
@@ -705,7 +719,7 @@ main, section, article, aside, nav, header, footer { min-width: 0; }
   background: var(--line-strong);
 }
 
-/* Seamless ASCII portrait stage: NO square borders or outlines */
+/* Seamless ASCII portrait stage: Spacious, clean, no square borders or collision */
 .hero-ascii-wrap {
   position: relative;
   z-index: 1;
@@ -714,9 +728,10 @@ main, section, article, aside, nav, header, footer { min-width: 0; }
   align-items: center;
   justify-content: center;
   align-self: center;
+  justify-self: end !important;
   width: 100% !important;
-  max-width: 640px;
-  height: clamp(520px, calc(100svh - 130px), 800px);
+  max-width: 580px;
+  height: clamp(500px, calc(100svh - 130px), 780px);
   overflow: visible !important;
   isolation: isolate;
   border: none !important;
@@ -724,17 +739,15 @@ main, section, article, aside, nav, header, footer { min-width: 0; }
   box-shadow: none !important;
   border-radius: 0 !important;
   background: transparent !important;
-  /* Move ASCII section and words comfortably to the left */
-  transform: translateX(-40px);
-  margin-right: 0 !important;
-  margin-left: -20px !important;
+  transform: none !important;
+  margin: 0 !important;
 }
 
 @media (max-width: 960px) {
   .hero-ascii-wrap {
-    transform: none !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
+    justify-self: center !important;
+    margin: 0 auto !important;
+    max-width: 480px;
   }
 }
 
@@ -743,92 +756,44 @@ main, section, article, aside, nav, header, footer { min-width: 0; }
   display: none !important;
 }
 
-/* ASCII section header words */
-.hero-ascii-label {
-  display: flex !important;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  max-width: 500px;
-  margin: 0 auto 16px;
-  padding: 0 4px;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  color: var(--faint);
-  text-transform: uppercase;
-}
-.hero-ascii-label span:first-child {
-  color: var(--accent);
-}
-.hero-ascii-label span:last-child {
-  color: var(--muted);
+/* Explicitly removed words above & below profile picture */
+.hero-ascii-label,
+.hero-ascii-footer {
+  display: none !important;
 }
 
-/* Enlarged profile picture ASCII artwork */
+/* Enlarged, pristine profile picture ASCII artwork */
 .hero-ascii-art {
   position: relative;
   z-index: 1;
   display: block;
   width: max-content;
-  max-width: none;
+  max-width: 100%;
   margin: 0 auto;
   padding: 0;
   color: #c0d3e0 !important;
-  opacity: 0.72 !important;
+  opacity: 0.75 !important;
   font-family: "Share Tech Mono", "DejaVu Sans Mono", "Liberation Mono", "Courier New", monospace;
-  font-size: clamp(9.5px, 0.95vw, 13.8px) !important;
+  font-size: clamp(9px, 0.88vw, 13px) !important;
   font-weight: 400;
   line-height: 1.10 !important;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.015em;
   white-space: pre;
   text-align: center;
   text-shadow: 0 0 18px rgba(110, 160, 190, 0.28);
   user-select: none;
-  transform: scale(1.15);
+  transform: scale(1.08);
   transform-origin: center center;
 }
 
-/* ASCII section footer words */
-.hero-ascii-footer {
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  width: 100%;
-  max-width: 500px;
-  margin: 20px auto 0;
-  padding: 0 4px;
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  color: var(--faint);
-  text-transform: uppercase;
-}
-.hero-ascii-footer i {
-  display: inline-block;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 70%, transparent);
-}
-
-html[data-theme="light"] .hero-ascii-label span:first-child {
-  color: #3f6820 !important;
-}
-html[data-theme="light"] .hero-ascii-label span:last-child,
-html[data-theme="light"] .hero-ascii-footer span {
-  color: rgba(30, 35, 40, 0.75) !important;
-}
-html[data-theme="light"] .hero-ascii-footer i {
-  background: #3f6820 !important;
-}
 html[data-theme="light"] .hero-ascii-art {
   color: #2b3a42 !important;
   text-shadow: 0 0 10px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Hide coordinates requested for removal */
+.hero-coordinate.coordinate-left {
+  display: none !important;
 }
 
 /* About Section Photo Card */
