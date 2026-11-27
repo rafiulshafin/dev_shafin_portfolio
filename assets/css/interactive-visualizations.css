@@ -1,25 +1,25 @@
 /* ==========================================================================
-   INTERACTIVE ENGINEERING VISUALIZATIONS SUITE (NO EMOJIS, HIGH TECH)
+   INTERACTIVE MERMAID & ARCHITECTURE VISUALIZATIONS SUITE
+   Renders authentic Mermaid diagrams with real-time SVG animations and motions.
    ========================================================================== */
 
 .visualizer-suite {
-  margin: 32px 0 48px;
-  background: #0d0f11;
+  margin: 36px 0 54px;
+  background: #090c0f;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 4px;
+  border-radius: 6px;
   overflow: hidden;
-  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
-  color: #e2e8f0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
 }
 
-/* Header & Tab Bar */
+/* Header Bar */
 .visualizer-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   padding: 14px 20px;
-  background: #13171a;
+  background: #11151a;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   gap: 12px;
 }
@@ -28,11 +28,11 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.78rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.76rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #94a3b8;
-  margin: 0;
 }
 
 .visualizer-title strong {
@@ -60,22 +60,22 @@
 }
 
 .vis-tab-btn {
-  background: #1a2024;
+  background: #181d22;
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: #94a3b8;
   padding: 6px 14px;
   font-size: 0.72rem;
-  font-family: inherit;
+  font-family: var(--font-mono, monospace);
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  border-radius: 2px;
+  border-radius: 3px;
   cursor: pointer !important;
   transition: all 0.2s ease;
   user-select: none;
 }
 
 .vis-tab-btn:hover {
-  background: #242c32;
+  background: #242c33;
   color: #f8fafc;
   border-color: rgba(255, 255, 255, 0.25);
 }
@@ -93,582 +93,299 @@
   display: none;
   padding: 24px;
   position: relative;
+  background: #090c0f;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 .vis-view-panel.is-active {
   display: block;
 }
 
-/* Control Strip */
+/* Controls Strip */
 .vis-controls-strip {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 20px;
-  padding-bottom: 14px;
+  padding-bottom: 12px;
   border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
   gap: 12px;
 }
 
 .vis-hint {
-  font-size: 0.72rem;
-  color: #64748b;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.74rem;
+  color: #94a3b8;
   display: flex;
   align-items: center;
+  gap: 8px;
+}
+
+.vis-hint span:first-child {
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+.vis-btn-group {
+  display: flex;
   gap: 8px;
 }
 
 .vis-action-btn {
-  background: #1e293b;
+  background: #141b22;
   border: 1px solid #38bdf8;
   color: #38bdf8;
-  padding: 6px 16px;
+  padding: 6px 14px;
   font-size: 0.72rem;
-  font-family: inherit;
+  font-family: var(--font-mono, monospace);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  border-radius: 2px;
+  border-radius: 3px;
   cursor: pointer !important;
   transition: all 0.2s ease;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .vis-action-btn:hover {
   background: #38bdf8;
-  color: #0f172a;
+  color: #030712;
   box-shadow: 0 0 16px rgba(56, 189, 248, 0.4);
 }
 
 /* ==========================================================================
-   VIEW 1: SYSTEM ARCHITECTURE FLOWCHART
+   MERMAID DIAGRAM STAGE & SVG ANIMATION RULES
    ========================================================================== */
-.flowchart-container {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  position: relative;
-}
-
-.flow-layer {
-  background: #111518;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-left: 3px solid #38bdf8;
-  border-radius: 3px;
-  padding: 16px 20px;
-  position: relative;
-}
-
-.flow-layer.layer-server {
-  border-left-color: #a855f7;
-}
-
-.flow-layer.layer-data {
-  border-left-color: #10b981;
-}
-
-.flow-layer-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 14px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.flow-layer-tag {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #cbd5e1;
-}
-
-.flow-layer-badge {
-  font-size: 0.65rem;
-  padding: 2px 8px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 2px;
-  color: #94a3b8;
-}
-
-.flow-nodes-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
-}
-
-.flow-node-card {
-  background: #161b1f;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 12px 14px;
-  border-radius: 2px;
-  cursor: pointer !important;
-  transition: all 0.22s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.flow-node-card:hover {
-  background: #1c242a;
-  border-color: #38bdf8;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-}
-
-.flow-node-card.is-active-node {
-  border-color: #38bdf8;
-  background: #1b2832;
-  box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
-}
-
-.node-label {
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: #f1f5f9;
-  margin-bottom: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.node-meta {
-  font-size: 0.67rem;
-  color: #64748b;
-  line-height: 1.35;
-}
-
-.node-indicator {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #64748b;
-}
-
-.flow-node-card:hover .node-indicator,
-.flow-node-card.is-active-node .node-indicator {
-  background: #38bdf8;
-  box-shadow: 0 0 8px #38bdf8;
-}
-
-/* Layer Connector Graphic */
-.flow-connector-graphic {
+.mermaid-diagram-stage {
+  width: 100%;
+  overflow-x: auto;
+  min-height: 280px;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 28px;
+  padding: 24px 12px;
+  background: #0b0f14;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
   position: relative;
+  -webkit-overflow-scrolling: touch;
 }
 
-.connector-stream-line {
-  width: 2px;
-  height: 100%;
-  background: linear-gradient(180deg, #38bdf8 0%, rgba(56, 189, 248, 0.1) 100%);
-  position: relative;
-}
-
-.stream-pulse {
-  position: absolute;
-  top: 0;
-  left: -2px;
-  width: 6px;
-  height: 12px;
-  background: #38bdf8;
-  border-radius: 3px;
-  box-shadow: 0 0 10px #38bdf8;
-  animation: streamFlowDown 1.5s infinite linear;
-}
-
-@keyframes streamFlowDown {
-  0% { top: 0%; opacity: 0; }
-  30% { opacity: 1; }
-  80% { opacity: 1; }
-  100% { top: 100%; opacity: 0; }
-}
-
-.connector-badge {
-  position: absolute;
-  background: #0f172a;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  font-size: 0.62rem;
-  padding: 2px 10px;
-  border-radius: 10px;
-  color: #94a3b8;
-  letter-spacing: 0.06em;
-}
-
-/* Node Inspection Drawer */
-.node-inspector-drawer {
-  margin-top: 18px;
-  padding: 16px 20px;
-  background: #0a0c0e;
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  border-radius: 2px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
-  animation: inspectorFade 0.25s ease-out;
-}
-
-@keyframes inspectorFade {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.inspector-field h5 {
-  font-size: 0.65rem;
-  color: #64748b;
-  text-transform: uppercase;
-  margin: 0 0 4px;
-  letter-spacing: 0.06em;
-}
-
-.inspector-field p {
-  font-size: 0.74rem;
-  color: #e2e8f0;
-  margin: 0;
-  font-weight: 500;
-}
-
-/* ==========================================================================
-   VIEW 2: ENTITY RELATIONSHIP (ER) DATA MODEL
-   ========================================================================== */
-.er-model-container {
+.mermaid {
+  width: 100%;
   display: flex;
-  flex-direction: column;
-  gap: 24px;
+  justify-content: center;
+  font-family: 'Inter', -apple-system, sans-serif !important;
 }
 
-.er-tables-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 18px;
+.mermaid svg {
+  max-width: 100% !important;
+  height: auto !important;
+  font-family: inherit !important;
 }
 
-.er-table-card {
-  background: #111518;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 3px;
-  overflow: hidden;
-  transition: all 0.25s ease;
+/* Flowchart Edges Animation */
+.mermaid svg .edgePath path,
+.mermaid svg .flowchart-link {
+  stroke: #38bdf8 !important;
+  stroke-width: 2px !important;
+  stroke-dasharray: 6 4 !important;
+  animation: flowPacketAnimation 1.4s linear infinite !important;
+  transition: stroke 0.3s ease, stroke-width 0.3s ease;
+}
+
+@keyframes flowPacketAnimation {
+  from { stroke-dashoffset: 20; }
+  to { stroke-dashoffset: 0; }
+}
+
+.mermaid svg .marker,
+.mermaid svg marker path {
+  fill: #38bdf8 !important;
+  stroke: #38bdf8 !important;
+}
+
+/* Flowchart Nodes */
+.mermaid svg .node rect,
+.mermaid svg .node circle,
+.mermaid svg .node polygon,
+.mermaid svg .node path {
+  fill: #161b22 !important;
+  stroke: #38bdf8 !important;
+  stroke-width: 1.5px !important;
+  rx: 4px !important;
+  ry: 4px !important;
   cursor: pointer !important;
+  transition: all 0.25s ease !important;
 }
 
-.er-table-card:hover {
-  border-color: #10b981;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-  transform: translateY(-2px);
+.mermaid svg .node:hover rect,
+.mermaid svg .node:hover circle,
+.mermaid svg .node:hover polygon,
+.mermaid svg .node.is-inspected rect {
+  fill: #1e293b !important;
+  stroke: #34d399 !important;
+  stroke-width: 2.5px !important;
+  filter: drop-shadow(0 0 12px rgba(52, 211, 153, 0.6)) !important;
 }
 
-.er-table-card.is-active-table {
-  border-color: #10b981;
-  box-shadow: 0 0 18px rgba(16, 185, 129, 0.3);
+.mermaid svg .node .label {
+  color: #f8fafc !important;
+  fill: #f8fafc !important;
+  font-family: 'Inter', -apple-system, sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
 }
 
-.er-table-card.is-dimmed {
-  opacity: 0.35;
-  filter: grayscale(0.5);
+/* Clusters / Subgraphs */
+.mermaid svg .cluster rect {
+  fill: #0c1015 !important;
+  stroke: rgba(255, 255, 255, 0.16) !important;
+  stroke-width: 1.5px !important;
+  rx: 6px !important;
 }
 
-.er-table-header {
-  background: #182024;
-  padding: 10px 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.mermaid svg .cluster text {
+  fill: #cbd5e1 !important;
+  font-family: var(--font-mono, monospace) !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
 }
 
-.er-table-name {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #f8fafc;
-  letter-spacing: 0.06em;
+/* Sequence Diagram Styles */
+.mermaid svg .actor {
+  fill: #161b22 !important;
+  stroke: #38bdf8 !important;
+  stroke-width: 2px !important;
+  rx: 4px !important;
 }
 
-.er-table-type {
-  font-size: 0.62rem;
-  padding: 2px 6px;
-  background: rgba(16, 185, 129, 0.15);
-  border: 1px solid #10b981;
-  border-radius: 2px;
-  color: #10b981;
+.mermaid svg text.actor {
+  fill: #f8fafc !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
 }
 
-.er-columns-list {
-  padding: 10px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.mermaid svg .actor-line {
+  stroke: rgba(255, 255, 255, 0.2) !important;
+  stroke-dasharray: 4 4 !important;
 }
 
-.er-column-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.7rem;
-  padding: 4px 6px;
-  border-radius: 2px;
-  transition: background 0.15s ease;
+.mermaid svg .messageLine0,
+.mermaid svg .messageLine1 {
+  stroke: #38bdf8 !important;
+  stroke-width: 2px !important;
+  transition: all 0.3s ease !important;
 }
 
-.er-column-row:hover {
-  background: rgba(255, 255, 255, 0.05);
+.mermaid svg .messageText {
+  fill: #cbd5e1 !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
 }
 
-.er-col-left {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.mermaid svg .sequenceNumber {
+  fill: #090c0f !important;
+  stroke: #f59e0b !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
 }
 
-.er-col-name {
-  color: #cbd5e1;
-  font-weight: 600;
+/* Sequence Highlight Animation */
+.mermaid svg .sequence-active-line {
+  stroke: #10b981 !important;
+  stroke-width: 4px !important;
+  filter: drop-shadow(0 0 10px #10b981) !important;
+  stroke-dasharray: 8 4 !important;
+  animation: flowPacketAnimation 0.8s linear infinite !important;
 }
 
-.er-col-key {
-  font-size: 0.6rem;
-  font-weight: 700;
-  padding: 1px 4px;
-  border-radius: 2px;
-  text-transform: uppercase;
+.mermaid svg .sequence-active-text {
+  fill: #34d399 !important;
+  font-weight: 800 !important;
 }
 
-.er-col-key.pk {
-  background: rgba(245, 158, 11, 0.2);
-  color: #f59e0b;
-  border: 1px solid #f59e0b;
+/* ER Diagram Styles */
+.mermaid svg .er.entityBox {
+  fill: #161b22 !important;
+  stroke: #10b981 !important;
+  stroke-width: 1.5px !important;
+  rx: 4px !important;
+  cursor: pointer !important;
+  transition: all 0.25s ease !important;
 }
 
-.er-col-key.fk {
-  background: rgba(56, 189, 248, 0.2);
-  color: #38bdf8;
-  border: 1px solid #38bdf8;
+.mermaid svg .er.entityBox:hover,
+.mermaid svg .er.entityBox.is-active-entity {
+  fill: #1e293b !important;
+  stroke: #34d399 !important;
+  filter: drop-shadow(0 0 12px rgba(52, 211, 153, 0.6)) !important;
 }
 
-.er-col-type {
-  color: #64748b;
-  font-size: 0.65rem;
+.mermaid svg .er.entityLabel {
+  fill: #f8fafc !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
 }
 
-/* ER Relationship Bar */
-.er-relations-bar {
-  background: #0d1114;
+.mermaid svg .er.attributeBoxOdd,
+.mermaid svg .er.attributeBoxEven {
+  fill: #0d1117 !important;
+  stroke: rgba(255, 255, 255, 0.08) !important;
+}
+
+.mermaid svg .er.relationshipLine {
+  stroke: #38bdf8 !important;
+  stroke-width: 2px !important;
+  stroke-dasharray: 6 3 !important;
+  animation: flowPacketAnimation 1.5s linear infinite !important;
+}
+
+/* Telemetry Strip */
+.diagram-telemetry-strip {
+  margin-top: 14px;
+  padding: 10px 16px;
+  background: #0f141a;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 3px;
-  padding: 14px 18px;
-}
-
-.er-relations-title {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  color: #94a3b8;
-  margin: 0 0 10px;
-  letter-spacing: 0.06em;
-}
-
-.er-relation-items {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.er-relation-pill {
-  background: #141a1e;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 6px 12px;
-  border-radius: 2px;
-  font-size: 0.7rem;
-  color: #cbd5e1;
   display: flex;
   align-items: center;
-  gap: 8px;
-  cursor: pointer !important;
-  transition: all 0.2s ease;
-}
-
-.er-relation-pill:hover,
-.er-relation-pill.is-active-rel {
-  border-color: #10b981;
-  background: #182420;
-  color: #a7f3d0;
-}
-
-.er-rel-cardinality {
-  color: #10b981;
-  font-weight: 700;
-}
-
-/* ==========================================================================
-   VIEW 3: PROJECT LIFECYCLE & PULL REQUEST (PR) WORKFLOW
-   ========================================================================== */
-.pr-workflow-container {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.pr-timeline-track {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 12px;
-  position: relative;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
 }
 
-.pr-stage-card {
-  background: #111518;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 2px;
-  padding: 14px 12px;
-  position: relative;
-  cursor: pointer !important;
-  transition: all 0.22s ease;
-  user-select: none;
-}
-
-.pr-stage-card:hover {
-  background: #181e22;
-  border-color: #f59e0b;
-}
-
-.pr-stage-card.is-active-stage {
-  border-color: #f59e0b;
-  background: #1e1d18;
-  box-shadow: 0 0 14px rgba(245, 158, 11, 0.25);
-}
-
-.pr-stage-card.is-running-stage {
-  border-color: #10b981;
-  background: #11221c;
-  animation: stageRunningPulse 1s infinite alternate;
-}
-
-@keyframes stageRunningPulse {
-  from { box-shadow: 0 0 6px rgba(16, 185, 129, 0.2); }
-  to { box-shadow: 0 0 18px rgba(16, 185, 129, 0.6); }
-}
-
-.pr-stage-num {
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: #f59e0b;
-  letter-spacing: 0.08em;
-  margin-bottom: 6px;
-}
-
-.pr-stage-title {
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: #f8fafc;
-  margin-bottom: 4px;
-  line-height: 1.25;
-}
-
-.pr-stage-actor {
-  font-size: 0.65rem;
-  color: #64748b;
-  line-height: 1.2;
-}
-
-.pr-stage-status-badge {
-  margin-top: 10px;
-  font-size: 0.6rem;
-  padding: 2px 6px;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 2px;
-  display: inline-block;
-  color: #94a3b8;
-}
-
-.pr-stage-card.is-passed-stage .pr-stage-status-badge {
-  background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.3);
-}
-
-/* Simulated CLI Terminal */
-.pr-terminal-console {
-  background: #080a0c;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 3px;
-  overflow: hidden;
-}
-
-.terminal-header {
-  background: #111417;
-  padding: 8px 14px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.terminal-dots {
-  display: flex;
-  gap: 6px;
-}
-
-.terminal-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #334155;
-}
-
-.terminal-title {
-  font-size: 0.65rem;
-  color: #64748b;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.terminal-body {
-  padding: 14px 16px;
-  min-height: 130px;
-  max-height: 220px;
-  overflow-y: auto;
-  font-size: 0.72rem;
-  line-height: 1.5;
-  color: #cbd5e1;
-}
-
-.terminal-line {
-  margin-bottom: 4px;
-  display: flex;
-  gap: 10px;
-}
-
-.terminal-time {
-  color: #475569;
-  user-select: none;
-}
-
-.terminal-text {
-  color: #e2e8f0;
-}
-
-.terminal-text.success {
-  color: #34d399;
-}
-
-.terminal-text.info {
+.telemetry-badge {
+  background: rgba(56, 189, 248, 0.15);
   color: #38bdf8;
+  padding: 2px 8px;
+  border-radius: 2px;
+  border: 1px solid #38bdf8;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 
-.terminal-text.warn {
-  color: #f59e0b;
+.telemetry-status {
+  color: #cbd5e1;
+  line-height: 1.4;
 }
 
 /* Light Theme Overrides */
 html[data-theme="light"] .visualizer-suite {
   background: #ffffff;
   border-color: #cbd5e1;
-  color: #0f172a;
 }
 
 html[data-theme="light"] .visualizer-header {
@@ -691,46 +408,16 @@ html[data-theme="light"] .vis-tab-btn.is-active {
   color: #ffffff;
 }
 
-html[data-theme="light"] .flow-layer {
+html[data-theme="light"] .vis-view-panel {
+  background: #ffffff;
+}
+
+html[data-theme="light"] .mermaid-diagram-stage {
   background: #f8fafc;
   border-color: #e2e8f0;
 }
 
-html[data-theme="light"] .flow-node-card {
-  background: #ffffff;
-  border-color: #cbd5e1;
-}
-
-html[data-theme="light"] .node-label {
-  color: #0f172a;
-}
-
-html[data-theme="light"] .er-table-card {
-  background: #ffffff;
-  border-color: #cbd5e1;
-}
-
-html[data-theme="light"] .er-table-header {
+html[data-theme="light"] .diagram-telemetry-strip {
   background: #f1f5f9;
-}
-
-html[data-theme="light"] .er-table-name {
-  color: #0f172a;
-}
-
-html[data-theme="light"] .er-col-name {
-  color: #1e293b;
-}
-
-html[data-theme="light"] .pr-stage-card {
-  background: #ffffff;
-  border-color: #cbd5e1;
-}
-
-html[data-theme="light"] .pr-stage-title {
-  color: #0f172a;
-}
-
-html[data-theme="light"] .pr-terminal-console {
-  background: #0f172a;
+  border-color: #e2e8f0;
 }

@@ -12,21 +12,24 @@
   <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
   <link rel="stylesheet" href="../assets/css/site-bundle.css">
   <link rel="stylesheet" href="../assets/css/case-study.css">
+  <link rel="stylesheet" href="../assets/css/readme-typography.css">
   <link rel="stylesheet" href="../assets/css/interactive-visualizations.css">
   <link rel="stylesheet" href="../assets/css/case-overlay-frame.css">
   <link rel="stylesheet" href="../assets/css/refined.css">
   <link rel="stylesheet" href="../assets/css/light-theme-overhaul.css">
   
+  <script src="../assets/vendor/mermaid.min.js"></script>
   <script src="../assets/js/main.js" defer></script>
   <script src="../assets/js/interactive-visualizations.js" defer></script>
   <script src="/assets/vendor/lenis.min.js" defer></script>
   <script src="/assets/js/smooth-scroll.js" defer></script>
 
   <meta name="author" content="Rafiul Hasan Shafin">
-  <meta name="description" content="Full production documentation and interactive engineering visualizations for TaskFlow Protocol v2.5 PRO: high-performance Task & Project Orchestration Platform built with Node.js and Express.">
+  <meta name="description" content="Full production documentation and interactive architecture diagrams for TaskFlow Protocol v2.5 PRO: high-performance Task & Project Orchestration Platform built with Node.js and Express.">
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -62,17 +65,17 @@
 <div class="case-stat"><strong>60fps</strong><span>Lightweight canvas particle physics engine in ambient hero HUD</span></div>
     </div>
 
-    <!-- COMPLETE INTERACTIVE VISUALIZATIONS SUITE -->
+    <!-- AUTHENTIC MERMAID ARCHITECTURE SUITE -->
     <section class="visualizer-suite" id="visualizer-suite">
       <div class="visualizer-header">
         <div class="visualizer-title">
           <i class="visualizer-pulse-dot"></i>
-          <span>SYSTEM SUITE // <strong>TASKFLOW PROTOCOL V2.5 PRO</strong></span>
+          <span>INTERACTIVE ARCHITECTURE SUITE // <strong>TASKFLOW PROTOCOL V2.5 PRO</strong></span>
         </div>
         <div class="visualizer-tabs">
           <button class="vis-tab-btn is-active" type="button" data-target-view="flowchart">[01. ARCHITECTURE FLOWCHART]</button>
           <button class="vis-tab-btn" type="button" data-target-view="er-model">[02. ER DATA MODEL]</button>
-          <button class="vis-tab-btn" type="button" data-target-view="pr-workflow">[03. PR &amp; CI/CD WORKFLOW]</button>
+          <button class="vis-tab-btn" type="button" data-target-view="pr-workflow">[03. PR &amp; LIFECYCLE WORKFLOW]</button>
         </div>
       </div>
 
@@ -80,667 +83,17 @@
       <div class="vis-view-panel is-active" data-view-id="flowchart">
         <div class="vis-controls-strip">
           <div class="vis-hint">
-            <span>[FLOW] Click any architecture node below to inspect protocol telemetry and contract parameters.</span>
+            <span>[FLOWCHART]</span>
+            <span>Exact system architecture &amp; workflow from repository. Hover or click nodes to inspect.</span>
           </div>
-          <button class="vis-action-btn" type="button" data-action="trigger-stream">TRIGGER DATA STREAM</button>
-        </div>
-
-        <div class="flowchart-container">
-          
-    <div class="flow-layer layer-client">
-      <div class="flow-layer-header">
-        <span class="flow-layer-tag">Layer 01: Client Presentation Layer (Desktop PWA & Web)</span>
-        <span class="flow-layer-badge">BROWSER / DESKTOP</span>
-      </div>
-      <div class="flow-nodes-grid">
-        
-    <div class="flow-node-card" 
-         data-node-name="Obsidian Glassmorphic UI" 
-         data-node-layer="Layer 01: Client Presentation Layer (Desktop PWA & Web)" 
-         data-node-protocol="CSS Grid & Flexbox / PWA" 
-         data-node-latency="0.2ms" 
-         data-node-desc="Futuristic ambient dark HUD with 60fps particle physics and telemetry system bars.">
-      <div class="node-label">
-        <span>Obsidian Glassmorphic UI</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Obsidian & Crimson · PWA Ready</div>
-    </div>
-  
-
-    <div class="flow-node-card" 
-         data-node-name="Kanban Drag & Drop Engine" 
-         data-node-layer="Layer 01: Client Presentation Layer (Desktop PWA & Web)" 
-         data-node-protocol="HTML5 Drag and Drop API" 
-         data-node-latency="0.3ms" 
-         data-node-desc="Real-time kanban workflow across 4 stages (To Do, In Progress, In Review, Done).">
-      <div class="node-label">
-        <span>Kanban Drag & Drop Engine</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">HTML5 Drag & Drop · 4 Stages</div>
-    </div>
-  
-
-    <div class="flow-node-card" 
-         data-node-name="Analytics Engine (Chart.js 4.4)" 
-         data-node-layer="Layer 01: Client Presentation Layer (Desktop PWA & Web)" 
-         data-node-protocol="HTML5 Canvas Rendering" 
-         data-node-latency="1.1ms" 
-         data-node-desc="Interactive velocity trends, status distributions, category performance, and audit stream.">
-      <div class="node-label">
-        <span>Analytics Engine (Chart.js 4.4)</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Chart.js 4.4 · 7-Day Velocity</div>
-    </div>
-  
-
-    <div class="flow-node-card" 
-         data-node-name="Interactive Monthly Calendar" 
-         data-node-layer="Layer 01: Client Presentation Layer (Desktop PWA & Web)" 
-         data-node-protocol="Dynamic Date Grid" 
-         data-node-latency="0.4ms" 
-         data-node-desc="Visual deadline calendar with month navigation and click-to-schedule day cells.">
-      <div class="node-label">
-        <span>Interactive Monthly Calendar</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Monthly View · Deadline Badges</div>
-    </div>
-  
-
-    <div class="flow-node-card" 
-         data-node-name="Workflow Dependency Flowchart" 
-         data-node-layer="Layer 01: Client Presentation Layer (Desktop PWA & Web)" 
-         data-node-protocol="SVG / Node Graph" 
-         data-node-latency="0.5ms" 
-         data-node-desc="Interactive node graph visually connecting pipeline stages and task dependencies.">
-      <div class="node-label">
-        <span>Workflow Dependency Flowchart</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Node Graph · Dependency Visualizer</div>
-    </div>
-  
-
-    <div class="flow-node-card" 
-         data-node-name="Command Palette (Ctrl + K)" 
-         data-node-layer="Layer 01: Client Presentation Layer (Desktop PWA & Web)" 
-         data-node-protocol="Keyboard Event Listener" 
-         data-node-latency="0.1ms" 
-         data-node-desc="Fuzzy search, quick actions, view switching, audio alerts, and export triggers.">
-      <div class="node-label">
-        <span>Command Palette (Ctrl + K)</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Fuzzy Search · Quick Actions</div>
-    </div>
-  
-      </div>
-    </div>
-    
-      <div class="flow-connector-graphic">
-        <div class="connector-stream-line">
-          <div class="stream-pulse"></div>
-        </div>
-        <span class="connector-badge">HTTP REST / ASYNC JSON</span>
-      </div>
-    
-  
-
-    <div class="flow-layer layer-server">
-      <div class="flow-layer-header">
-        <span class="flow-layer-tag">Layer 02: Node.js Express Backend Engine (ServerLayer)</span>
-        <span class="flow-layer-badge">PORT 3000 / RENDER</span>
-      </div>
-      <div class="flow-nodes-grid">
-        
-    <div class="flow-node-card" 
-         data-node-name="Express REST Router" 
-         data-node-layer="Layer 02: Node.js Express Backend Engine (ServerLayer)" 
-         data-node-protocol="Express v4.21 REST Endpoints" 
-         data-node-latency="0.9ms" 
-         data-node-desc="Handles /api/tasks, /api/stats, /api/ai endpoints with full CRUD and sorting/filtering.">
-      <div class="node-label">
-        <span>Express REST Router</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">REST Router · 15+ Endpoints</div>
-    </div>
-  
-
-    <div class="flow-node-card" 
-         data-node-name="Static Asset Pipeline" 
-         data-node-layer="Layer 02: Node.js Express Backend Engine (ServerLayer)" 
-         data-node-protocol="Cache-Control / Static Middleware" 
-         data-node-latency="0.2ms" 
-         data-node-desc="Serves client assets with aggressive caching headers and compressed delivery.">
-      <div class="node-label">
-        <span>Static Asset Pipeline</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Asset Pipeline · Gzip / Cache</div>
-    </div>
-  
-
-    <div class="flow-node-card" 
-         data-node-name="Request Logger Middleware" 
-         data-node-layer="Layer 02: Node.js Express Backend Engine (ServerLayer)" 
-         data-node-protocol="Structured JSON Console Logger" 
-         data-node-latency="0.1ms" 
-         data-node-desc="Formats and streams method, URL, status code, and latency telemetry for every request.">
-      <div class="node-label">
-        <span>Request Logger Middleware</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Logger Middleware · Telemetry</div>
-    </div>
-  
-
-    <div class="flow-node-card" 
-         data-node-name="Centralized Error & 404 Handler" 
-         data-node-layer="Layer 02: Node.js Express Backend Engine (ServerLayer)" 
-         data-node-protocol="Express Error Middleware" 
-         data-node-latency="0.2ms" 
-         data-node-desc="Standardizes error responses and intercepts uncaught rejections gracefully.">
-      <div class="node-label">
-        <span>Centralized Error & 404 Handler</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Error Handler · JSON Errors</div>
-    </div>
-  
-
-    <div class="flow-node-card" 
-         data-node-name="Vercel Serverless Bridge (/api)" 
-         data-node-layer="Layer 02: Node.js Express Backend Engine (ServerLayer)" 
-         data-node-protocol="Serverless Function Bridge" 
-         data-node-latency="1.4ms" 
-         data-node-desc="Enables seamless deployment to Vercel hobby instances via ephemeral /tmp filesystem.">
-      <div class="node-label">
-        <span>Vercel Serverless Bridge (/api)</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Vercel Bridge · /api Adapter</div>
-    </div>
-  
-      </div>
-    </div>
-    
-      <div class="flow-connector-graphic">
-        <div class="connector-stream-line">
-          <div class="stream-pulse"></div>
-        </div>
-        <span class="connector-badge">ATOMIC DISK IO / STORAGE.JS</span>
-      </div>
-    
-  
-
-    <div class="flow-layer layer-data">
-      <div class="flow-layer-header">
-        <span class="flow-layer-tag">Layer 03: Resilient Storage Engine (DataLayer)</span>
-        <span class="flow-layer-badge">PERSISTENCE ENGINE</span>
-      </div>
-      <div class="flow-nodes-grid">
-        
-    <div class="flow-node-card" 
-         data-node-name="Atomic JSON Storage Engine" 
-         data-node-layer="Layer 03: Resilient Storage Engine (DataLayer)" 
-         data-node-protocol="fs.writeFile + Atomic Rename" 
-         data-node-latency="0.8ms" 
-         data-node-desc="Guarantees ACID-like file writes using atomic temp-to-final rename pattern in storage.js.">
-      <div class="node-label">
-        <span>Atomic JSON Storage Engine</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">storage.js · Zero Corruption</div>
-    </div>
-  
-
-    <div class="flow-node-card" 
-         data-node-name="Local DB: data/tasks.json" 
-         data-node-layer="Layer 03: Resilient Storage Engine (DataLayer)" 
-         data-node-protocol="JSON File Persistence" 
-         data-node-latency="0.5ms" 
-         data-node-desc="Permanent local database file preserving all task records across application restarts.">
-      <div class="node-label">
-        <span>Local DB: data/tasks.json</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">PC Persistent · File Storage</div>
-    </div>
-  
-
-    <div class="flow-node-card" 
-         data-node-name="Cloud Temp DB: /tmp/tasks.json" 
-         data-node-layer="Layer 03: Resilient Storage Engine (DataLayer)" 
-         data-node-protocol="Ephemeral Ramdisk DB" 
-         data-node-latency="0.3ms" 
-         data-node-desc="Fallback ephemeral database engine designed for read-only serverless cloud runtimes.">
-      <div class="node-label">
-        <span>Cloud Temp DB: /tmp/tasks.json</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Serverless Ephemeral · Cloud DB</div>
-    </div>
-  
-
-    <div class="flow-node-card" 
-         data-node-name="Backup JSON & CSV Pipeline" 
-         data-node-layer="Layer 03: Resilient Storage Engine (DataLayer)" 
-         data-node-protocol="RFC 4180 CSV / JSON Exporter" 
-         data-node-latency="1.2ms" 
-         data-node-desc="Instant 1-click full database export and restoration pipeline for complete data portability.">
-      <div class="node-label">
-        <span>Backup JSON & CSV Pipeline</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Export / Import · CSV & JSON</div>
-    </div>
-  
-      </div>
-    </div>
-    
-  
-        </div>
-
-        <div class="node-inspector-drawer">
-          <div class="inspector-field">
-            <h5>Component / Node</h5>
-            <p><strong>Atomic JSON Storage Engine</strong></p>
-          </div>
-          <div class="inspector-field">
-            <h5>Subsystem Layer</h5>
-            <p>Resilient Storage Engine (DataLayer)</p>
-          </div>
-          <div class="inspector-field">
-            <h5>Protocol / Interface</h5>
-            <p><code>Node.js fs.promises / Atomic Rename</code></p>
-          </div>
-          <div class="inspector-field">
-            <h5>Latency / Telemetry</h5>
-            <p style="color: #34d399;">0.8ms // NOMINAL</p>
-          </div>
-          <div class="inspector-field" style="grid-column: 1 / -1;">
-            <h5>Functional Specification</h5>
-            <p style="color: #94a3b8; line-height: 1.45;">Ensures zero database corruption during simultaneous writes by writing to a temporary file before atomically renaming to data/tasks.json or /tmp/tasks.json.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- VIEW 2: ER DATA MODEL -->
-      <div class="vis-view-panel" data-view-id="er-model">
-        <div class="vis-controls-strip">
-          <div class="vis-hint">
-            <span>[SCHEMA] Click any table or relation pill to highlight foreign key dependencies and schema constraints.</span>
+          <div class="vis-btn-group">
+            <button class="vis-action-btn" type="button" data-action="animate-flow">ANIMATE DATA STREAM</button>
           </div>
         </div>
 
-        <div class="er-model-container">
-          <div class="er-tables-grid">
-            
-    <div class="er-table-card" data-table-name="TASK" data-related-tables="SUBTASK,TAG,DEPENDENCY">
-      <div class="er-table-header">
-        <span class="er-table-name">TASK</span>
-        <span class="er-table-type">PRIMARY ENTITY</span>
-      </div>
-      <div class="er-columns-list">
-        
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key pk">PK</span>
-        <span class="er-col-name">id</span>
-      </div>
-      <span class="er-col-type">UUID v4</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">title</span>
-      </div>
-      <span class="er-col-type">string (Required, non-empty)</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">description</span>
-      </div>
-      <span class="er-col-type">string (Markdown/Notes)</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">category</span>
-      </div>
-      <span class="er-col-type">string (Engineering, Design, etc.)</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">priority</span>
-      </div>
-      <span class="er-col-type">string (Critical|High|Medium|Low)</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">status</span>
-      </div>
-      <span class="er-col-type">string (todo|in_progress|review|completed)</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">completed</span>
-      </div>
-      <span class="er-col-type">boolean flag</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">progress</span>
-      </div>
-      <span class="er-col-type">int (0 to 100%)</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">recurring</span>
-      </div>
-      <span class="er-col-type">string (none|daily|weekly|monthly)</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">dueDate</span>
-      </div>
-      <span class="er-col-type">ISO Date (YYYY-MM-DD)</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">createdAt</span>
-      </div>
-      <span class="er-col-type">ISO Timestamp</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">updatedAt</span>
-      </div>
-      <span class="er-col-type">ISO Timestamp</span>
-    </div>
-  
-      </div>
-    </div>
-  ,
-    <div class="er-table-card" data-table-name="SUBTASK" data-related-tables="TASK">
-      <div class="er-table-header">
-        <span class="er-table-name">SUBTASK</span>
-        <span class="er-table-type">CHECKLIST ENTITY</span>
-      </div>
-      <div class="er-columns-list">
-        
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key pk">PK</span>
-        <span class="er-col-name">id</span>
-      </div>
-      <span class="er-col-type">UUID v4</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key fk">FK</span>
-        <span class="er-col-name">taskId</span>
-      </div>
-      <span class="er-col-type">UUID v4 (Parent Task)</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">title</span>
-      </div>
-      <span class="er-col-type">string (Checklist Item)</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">completed</span>
-      </div>
-      <span class="er-col-type">boolean (Checked status)</span>
-    </div>
-  
-      </div>
-    </div>
-  ,
-    <div class="er-table-card" data-table-name="TAG" data-related-tables="TASK">
-      <div class="er-table-header">
-        <span class="er-table-name">TAG</span>
-        <span class="er-table-type">METADATA ENTITY</span>
-      </div>
-      <div class="er-columns-list">
-        
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key pk">PK</span>
-        <span class="er-col-name">name</span>
-      </div>
-      <span class="er-col-type">string (Tag Identifier)</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key fk">FK</span>
-        <span class="er-col-name">taskId</span>
-      </div>
-      <span class="er-col-type">UUID v4 (Parent Task)</span>
-    </div>
-  
-      </div>
-    </div>
-  ,
-    <div class="er-table-card" data-table-name="DEPENDENCY" data-related-tables="TASK">
-      <div class="er-table-header">
-        <span class="er-table-name">DEPENDENCY</span>
-        <span class="er-table-type">GRAPH RELATION ENTITY</span>
-      </div>
-      <div class="er-columns-list">
-        
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key pk, fk">PK, FK</span>
-        <span class="er-col-name">sourceId</span>
-      </div>
-      <span class="er-col-type">UUID v4 (Dependent Task)</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key pk, fk">PK, FK</span>
-        <span class="er-col-name">targetId</span>
-      </div>
-      <span class="er-col-type">UUID v4 (Prerequisite Task)</span>
-    </div>
-  
-      </div>
-    </div>
-  
-          </div>
-
-          <div class="er-relations-bar">
-            <h4 class="er-relations-title">Relational Mappings &amp; Cardinality Constraints</h4>
-            <div class="er-relation-items">
-              
-    <div class="er-relation-pill" data-rel-between="TASK,SUBTASK">
-      <span>TASK ||--o{ SUBTASK : contains</span>
-      <span class="er-rel-cardinality">[1 : N]</span>
-    </div>
-  ,
-    <div class="er-relation-pill" data-rel-between="TASK,TAG">
-      <span>TASK ||--o{ TAG : categorized_by</span>
-      <span class="er-rel-cardinality">[1 : N]</span>
-    </div>
-  ,
-    <div class="er-relation-pill" data-rel-between="TASK,DEPENDENCY">
-      <span>TASK ||--o{ DEPENDENCY : requires</span>
-      <span class="er-rel-cardinality">[1 : N (Graph)]</span>
-    </div>
-  
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- VIEW 3: PR & LIFECYCLE WORKFLOW -->
-      <div class="vis-view-panel" data-view-id="pr-workflow">
-        <div class="vis-controls-strip">
-          <div class="vis-hint">
-            <span>[PIPELINE] Interactive simulation of feature branch pull request, test gating, and automated deployment.</span>
-          </div>
-          <button class="vis-action-btn" type="button" data-action="simulate-pr">RUN PR SIMULATION</button>
-        </div>
-
-        <div class="pr-workflow-container">
-          <div class="pr-timeline-track">
-            
-    <div class="pr-stage-card" data-sim-command="git checkout -b feat/taskflow-upgrade" data-sim-output="Branch created. Feature implemented and tested in local workspace">
-      <div class="pr-stage-num">STAGE 01</div>
-      <div class="pr-stage-title">Developer Feature Development</div>
-      <div class="pr-stage-actor">Developer / User</div>
-      <span class="pr-stage-status-badge">READY</span>
-    </div>
-  ,
-    <div class="pr-stage-card" data-sim-command="npm test" data-sim-output="Passed: 10/10 test cases executed successfully via node:test runner">
-      <div class="pr-stage-num">STAGE 02</div>
-      <div class="pr-stage-title">Automated Test Suite Execution</div>
-      <div class="pr-stage-actor">Terminal / VS Code</div>
-      <span class="pr-stage-status-badge">READY</span>
-    </div>
-  ,
-    <div class="pr-stage-card" data-sim-command="git add . && git commit -m "feat: upgrade TaskFlow v2.5 PRO"" data-sim-output="Commit created with atomic storage and command palette updates">
-      <div class="pr-stage-num">STAGE 03</div>
-      <div class="pr-stage-title">Git Version Control Commit</div>
-      <div class="pr-stage-actor">Git CLI</div>
-      <span class="pr-stage-status-badge">READY</span>
-    </div>
-  ,
-    <div class="pr-stage-card" data-sim-command="git push origin main" data-sim-output="Pushed commits to https://github.com/rafiulshafin/mini-project">
-      <div class="pr-stage-num">STAGE 04</div>
-      <div class="pr-stage-title">Remote GitHub Repo Push</div>
-      <div class="pr-stage-actor">Remote GitHub Repo</div>
-      <span class="pr-stage-status-badge">READY</span>
-    </div>
-  ,
-    <div class="pr-stage-card" data-sim-command="Render auto-deploy webhook triggered" data-sim-output="Build container initiated: npm install -> npm start online">
-      <div class="pr-stage-num">STAGE 05</div>
-      <div class="pr-stage-title">Render CI/CD Webhook Trigger</div>
-      <div class="pr-stage-actor">Render Engine</div>
-      <span class="pr-stage-status-badge">READY</span>
-    </div>
-  ,
-    <div class="pr-stage-card" data-sim-command="curl -I https://taskflow-qgg3.onrender.com" data-sim-output="Live production deployment online and verified. Zero latency pulse OK">
-      <div class="pr-stage-num">STAGE 06</div>
-      <div class="pr-stage-title">Live Production Verification</div>
-      <div class="pr-stage-actor">Production Web App</div>
-      <span class="pr-stage-status-badge">READY</span>
-    </div>
-  
-          </div>
-
-          <div class="pr-terminal-console">
-            <div class="terminal-header">
-              <div class="terminal-dots">
-                <span class="terminal-dot"></span>
-                <span class="terminal-dot"></span>
-                <span class="terminal-dot"></span>
-              </div>
-              <span class="terminal-title">PR CI/CD Execution Telemetry Log</span>
-            </div>
-            <div class="terminal-body">
-              <div class="terminal-line">
-                <span class="terminal-time">[READY]</span>
-                <span class="terminal-text info">Simulation idle. Click "RUN PR SIMULATION" to execute stage-by-stage automated pipeline.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- COMPLETE README DOCUMENTATION SECTION -->
-    <article class="case-readme" id="documentation">
-      <div class="case-system-heading">
-        <div>
-          <p class="case-kicker">REPOSITORY DOCUMENTATION <span>/ AUTHENTIC README SOURCE</span></p>
-          <h2>Complete Technical Manual.<br><em>Full System Architecture &amp; Implementation.</em></h2>
-        </div>
-        <p>Verbatim technical documentation transcribed from the official GitHub repository README, structured for technical audit.</p>
-      </div>
-
-      <h2 class="readme-title">TASKFLOW PROTOCOL // v2.5 PRO</h2>
-<blockquote class="readme-blockquote"><p>An enterprise-grade, high-performance Task & Project Orchestration Platform built with **Node.js** and **Express**. Engineered with a dark obsidian & vibrant crimson design language, multi-view execution matrix (Kanban, List, Analytics, Calendar, Timeline, Workflow Flowchart), and instant keyboard-driven command palette.</p></blockquote>
-<hr class="readme-divider">
-<h2 class="readme-section-title">Live Deployment & Resume Links</h2>
-<li class="readme-list-item"><strong>Live Production URL:</strong> [https://taskflow-qgg3.onrender.com](https://taskflow-qgg3.onrender.com)</li>
-<li class="readme-list-item"><strong>GitHub Repository:</strong> [https://github.com/rafiulshafin/mini-project](https://github.com/rafiulshafin/mini-project)</li>
-<li class="readme-list-item"><strong>Target Role Portfolio Item:</strong> Full-Stack Node.js Developer / Systems Engineer</li>
-<hr class="readme-divider">
-<h2 class="readme-section-title">System Overview & UI Previews</h2>
-<div class="readme-code-block">
-          <div class="readme-code-header"><span>TEXT</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
-          <pre><code>+---------------------------------------------------------------------------------------------------+
-|   TASKFLOW v2.5 PRO    [ ⌘ Command Palette / Search (Ctrl + K) ]    23:15:00 UTC   [+ New Task] |
-+---------------------------------------------------------------------------------------------------+
-|  [ VELOCITY: 94.8% ▲+12% ]       [ ACTIVE SPRINT: SPRINT 42 ]       [ DEADLINE RADAR: 0 ALERTS ]  |
-+---------------------------------------------------------------------------------------------------+
-|  [  Kanban Board ] [  Task List ] [  Analytics ] [  Calendar ] [ ⏱ Timeline ] [  Flow ]|
-+---------------------------------------------------------------------------------------------------+
-|                                                                                                   |
-|  [ TO DO (2) ]          [ IN PROGRESS (1) ]       [ IN REVIEW (1) ]         [ DONE (4) ]          |
-|  +--------------------+ +-----------------------+ +-----------------------+ +-------------------+ |
-|  | Build REST API     | | TaskFlow Next-Gen     | | Architecture Audit    | | Daily Cardio 30m  | |
-|  |  Critical        | |  High Priority      | |  Medium Priority    | |  Low Priority   | |
-|  | #Backend #NodeJS   | | #Platform #v2.5       | | #SecOps #Compliance   | | #Habit #Wellness  | |
-|  | Due: 2026-11-25    | | Due: 2026-11-21       | | Due: 2026-11-24       | | Completed 100%    | |
-|  +--------------------+ +-----------------------+ +-----------------------+ +-------------------+ |
-+---------------------------------------------------------------------------------------------------+</code></pre>
-        </div>
-<hr class="readme-divider">
-<h2 class="readme-section-title">System Architecture & Workflow</h2>
-<div class="readme-code-block">
-          <div class="readme-code-header"><span>MERMAID</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
-          <pre><code>flowchart TD
+        <div class="mermaid-diagram-stage">
+          <div class="mermaid">
+flowchart TD
     subgraph ClientLayer ["Client Presentation Layer (Desktop PWA & Web)"]
         UI["Obsidian & Crimson Glassmorphic UI"]
         KB["Kanban Engine (HTML5 Drag & Drop)"]
@@ -765,26 +118,44 @@
         Backup["JSON Export / Import Pipeline"]
     end
 
-    UI --&gt; Router
-    KB --&gt; Router
-    CH --&gt; Router
-    CAL --&gt; Router
-    WF --&gt; Router
-    CP --&gt; Router
+    UI --> Router
+    KB --> Router
+    CH --> Router
+    CAL --> Router
+    WF --> Router
+    CP --> Router
 
-    Router --&gt; Logger
-    Router --&gt; Errors
-    Router --&gt; Storage
+    Router --> Logger
+    Router --> Errors
+    Router --> Storage
 
-    Storage --&gt; LocalFile
-    Storage --&gt; VercelTemp
-    Storage --&gt; Backup</code></pre>
+    Storage --> LocalFile
+    Storage --> VercelTemp
+    Storage --> Backup
+          </div>
         </div>
-<hr class="readme-divider">
-<h2 class="readme-section-title">Entity Relationship (ER) Data Model</h2>
-<div class="readme-code-block">
-          <div class="readme-code-header"><span>MERMAID</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
-          <pre><code>erDiagram
+
+        <div class="diagram-telemetry-strip" data-telemetry-for="flowchart">
+          <span class="telemetry-badge">FLOW TELEMETRY</span>
+          <span class="telemetry-status">Data stream nominal. Click any component node to inspect operational parameters.</span>
+        </div>
+      </div>
+
+      <!-- VIEW 2: ER DATA MODEL -->
+      <div class="vis-view-panel" data-view-id="er-model">
+        <div class="vis-controls-strip">
+          <div class="vis-hint">
+            <span>[ER MODEL]</span>
+            <span>Exact relational entity relationship schema &amp; key constraints. Hover to trace dependencies.</span>
+          </div>
+          <div class="vis-btn-group">
+            <button class="vis-action-btn" type="button" data-action="highlight-er">TRACE RELATIONS</button>
+          </div>
+        </div>
+
+        <div class="mermaid-diagram-stage">
+          <div class="mermaid">
+erDiagram
     TASK {
         string id PK "UUID v4"
         string title "Required, non-empty"
@@ -819,13 +190,32 @@
 
     TASK ||--o{ SUBTASK : contains
     TASK ||--o{ TAG : categorized_by
-    TASK ||--o{ DEPENDENCY : requires</code></pre>
+    TASK ||--o{ DEPENDENCY : requires
+          </div>
         </div>
-<hr class="readme-divider">
-<h2 class="readme-section-title">Project Lifecycle & Pull Request (PR) Workflow</h2>
-<div class="readme-code-block">
-          <div class="readme-code-header"><span>MERMAID</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
-          <pre><code>sequenceDiagram
+
+        <div class="diagram-telemetry-strip" data-telemetry-for="er-model">
+          <span class="telemetry-badge">SCHEMA TELEMETRY</span>
+          <span class="telemetry-status">ACID relational schema verified. Entity keys, attributes, and foreign keys active.</span>
+        </div>
+      </div>
+
+      <!-- VIEW 3: PR & LIFECYCLE WORKFLOW -->
+      <div class="vis-view-panel" data-view-id="pr-workflow">
+        <div class="vis-controls-strip">
+          <div class="vis-hint">
+            <span>[PR WORKFLOW]</span>
+            <span>Exact sequence diagram from development to production deployment. Click to step through pipeline.</span>
+          </div>
+          <div class="vis-btn-group">
+            <button class="vis-action-btn" type="button" data-action="play-sequence">PLAY PR SEQUENCE</button>
+            <button class="vis-action-btn" type="button" data-action="reset-sequence">RESET</button>
+          </div>
+        </div>
+
+        <div class="mermaid-diagram-stage">
+          <div class="mermaid">
+sequenceDiagram
     autonumber
     actor Dev as Developer / User
     participant CLI as Terminal / VS Code
@@ -834,21 +224,71 @@
     participant Render as Render CI/CD Engine
     participant Prod as Live Production Web App
 
-    Dev-&gt;&gt;CLI: Develop features & run 'npm test'
-    CLI-&gt;&gt;Git: git add . && git commit -m "feat: upgrade TaskFlow"
-    Git-&gt;&gt;GitHub: git push origin main
-    GitHub-&gt;&gt;Render: Webhook Trigger (Auto-Deploy Event)
-    Render-&gt;&gt;Render: Build Container & Start Node Engine ('npm start')
-    Render-&gt;&gt;Prod: Deploy to https://taskflow-qgg3.onrender.com
-    Prod--&gt;&gt;Dev: Live verification & Resume Link ready</code></pre>
+    Dev->>CLI: Develop features & run 'npm test'
+    CLI->>Git: git add . && git commit -m "feat: upgrade TaskFlow"
+    Git->>GitHub: git push origin main
+    GitHub->>Render: Webhook Trigger (Auto-Deploy Event)
+    Render->>Render: Build Container & Start Node Engine ('npm start')
+    Render->>Prod: Deploy to https://taskflow-qgg3.onrender.com
+    Prod-->>Dev: Live verification & Resume Link ready
+          </div>
+        </div>
+
+        <div class="diagram-telemetry-strip" data-telemetry-for="pr-workflow">
+          <span class="telemetry-badge">PIPELINE TELEMETRY</span>
+          <span class="telemetry-status">Click "PLAY PR SEQUENCE" to execute step-by-step automated verification trace.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLETE AUTHENTIC README DOCUMENTATION -->
+    <article class="case-readme" id="documentation">
+      <h1 class="readme-title">TASKFLOW PROTOCOL // v2.5 PRO</h1>
+<blockquote class="readme-blockquote"><p>An enterprise-grade, high-performance Task & Project Orchestration Platform built with <strong>Node.js</strong> and <strong>Express</strong>. Engineered with a dark obsidian & vibrant crimson design language, multi-view execution matrix (Kanban, List, Analytics, Calendar, Timeline, Workflow Flowchart), and instant keyboard-driven command palette.</p></blockquote>
+<hr class="readme-divider">
+<h2 class="readme-section-title">Live Deployment & Resume Links</h2>
+<ul class="readme-list">
+<li class="readme-list-item"><strong>Live Production URL:</strong> <a href="https://taskflow-qgg3.onrender.com" target="_blank" rel="noopener">https://taskflow-qgg3.onrender.com</a></li>
+<li class="readme-list-item"><strong>GitHub Repository:</strong> <a href="https://github.com/rafiulshafin/mini-project" target="_blank" rel="noopener">https://github.com/rafiulshafin/mini-project</a></li>
+<li class="readme-list-item"><strong>Target Role Portfolio Item:</strong> Full-Stack Node.js Developer / Systems Engineer</li>
+</ul>
+<hr class="readme-divider">
+<h2 class="readme-section-title">System Overview & UI Previews</h2>
+<div class="readme-code-block">
+          <div class="readme-code-header"><span>TEXT</span><button class="copy-code-btn" type="button">Copy</button></div>
+          <pre><code>+---------------------------------------------------------------------------------------------------+
+|   TASKFLOW v2.5 PRO    [ ⌘ Command Palette / Search (Ctrl + K) ]    23:15:00 UTC   [+ New Task] |
++---------------------------------------------------------------------------------------------------+
+|  [ VELOCITY: 94.8% ▲+12% ]       [ ACTIVE SPRINT: SPRINT 42 ]       [ DEADLINE RADAR: 0 ALERTS ]  |
++---------------------------------------------------------------------------------------------------+
+|  [  Kanban Board ] [  Task List ] [  Analytics ] [  Calendar ] [ ⏱ Timeline ] [  Flow ]|
++---------------------------------------------------------------------------------------------------+
+|                                                                                                   |
+|  [ TO DO (2) ]          [ IN PROGRESS (1) ]       [ IN REVIEW (1) ]         [ DONE (4) ]          |
+|  +--------------------+ +-----------------------+ +-----------------------+ +-------------------+ |
+|  | Build REST API     | | TaskFlow Next-Gen     | | Architecture Audit    | | Daily Cardio 30m  | |
+|  |  Critical        | |  High Priority      | |  Medium Priority    | |  Low Priority   | |
+|  | #Backend #NodeJS   | | #Platform #v2.5       | | #SecOps #Compliance   | | #Habit #Wellness  | |
+|  | Due: 2026-11-25    | | Due: 2026-11-21       | | Due: 2026-11-24       | | Completed 100%    | |
+|  +--------------------+ +-----------------------+ +-----------------------+ +-------------------+ |
++---------------------------------------------------------------------------------------------------+</code></pre>
         </div>
 <hr class="readme-divider">
+<h2 class="readme-section-title">System Architecture & Workflow</h2>
+<hr class="readme-divider">
+<h2 class="readme-section-title">Entity Relationship (ER) Data Model</h2>
+<hr class="readme-divider">
+<h2 class="readme-section-title">Project Lifecycle & Pull Request (PR) Workflow</h2>
+<hr class="readme-divider">
 <h2 class="readme-section-title">Core Features & Technical Highlights</h2>
-<h3 class="readme-section-title">1. Futuristic Ambient Hero & HUD</h3>
+<h3 class="readme-sub-title">1. Futuristic Ambient Hero & HUD</h3>
+<ul class="readme-list">
 <li class="readme-list-item"><strong>Canvas Particle Physics:</strong> Lightweight 60fps canvas particle mesh with interactive drifting nodes and connecting lines.</li>
 <li class="readme-list-item"><strong>HUD System Bar:</strong> Real-time UTC/Local digital clock, system latency pulse (<code>SYS_ACTIVE</code>), notification center, and theme switcher.</li>
 <li class="readme-list-item"><strong>Productivity Telemetry:</strong> Real-time velocity index, active sprint tracker, and deadline radar.</li>
-<h3 class="readme-section-title">2. Multi-Dimensional Task Visualizations</h3>
+</ul>
+<h3 class="readme-sub-title">2. Multi-Dimensional Task Visualizations</h3>
+<ul class="readme-list">
 <li class="readme-list-item"><strong> Kanban Board:</strong> Full drag-and-drop workflow across 4 stages (<code>To Do</code>, <code>In Progress</code>, <code>In Review</code>, <code>Done</code>) with real-time backend synchronization.</li>
 <li class="readme-list-item"><strong> Traditional List View:</strong> Detailed list view with expandable subtask checklists, status badges, priority markers, and quick actions.</li>
 <li class="readme-list-item"><strong> Interactive Analytics & Charts:</strong> Powered by <strong>Chart.js 4.4</strong>:</li>
@@ -861,36 +301,47 @@
 <li class="readme-list-item"><strong>⏱ Timeline / Gantt View:</strong> Linear visual tracking of task spans, progress percentage, and upcoming deadlines.</li>
 <li class="readme-list-item"><strong> Workflow Flowchart:</strong> Interactive node graph visually connecting pipeline stages and task dependencies.</li>
 <li class="readme-list-item"><strong> Archived Tasks View:</strong> Cold archival storage with 1-click restoration.</li>
-<h3 class="readme-section-title">3. Advanced Task Management & Pinning</h3>
+</ul>
+<h3 class="readme-sub-title">3. Advanced Task Management & Pinning</h3>
+<ul class="readme-list">
 <li class="readme-list-item"><strong> Pinned / Starred Tasks:</strong> 1-click pin to lock critical priorities to the top of Kanban columns and List view with amber-obsidian glow.</li>
 <li class="readme-list-item"><strong>Priorities:</strong> <code>Critical</code> ( neon glow), <code>High</code> (), <code>Medium</code> (), <code>Low</code> ().</li>
 <li class="readme-list-item"><strong>Subtasks & Progress Tracking:</strong> Interactive checklist on cards and in the modal. Parent task progress (0%–100%) auto-calculates from completed subtasks.</li>
 <li class="readme-list-item"><strong> Dynamic Neon Tag Matrix:</strong> Deterministic color-coded tag pills for high-visibility visual categorization.</li>
 <li class="readme-list-item"><strong>Recurring Tasks:</strong> Native support for <code>Daily</code>, <code>Weekly</code>, <code>Monthly</code>, or <code>None</code>.</li>
 <li class="readme-list-item"><strong>Duplicate & Archive:</strong> 1-click task cloning and soft archival.</li>
-<h3 class="readme-section-title">4. AI Intelligence Suite (LLM Integration)</h3>
+</ul>
+<h3 class="readme-sub-title">4. AI Intelligence Suite (LLM Integration)</h3>
+<ul class="readme-list">
 <li class="readme-list-item"><strong> AI Subtask Breakdown:</strong> Generates 4–6 actionable, estimated subtasks from any task title and requirements.</li>
 <li class="readme-list-item"><strong>🪄 AI Smart Polish:</strong> Auto-structures titles, generates professional Markdown descriptions, detects urgency, and suggests relevant tags.</li>
 <li class="readme-list-item"><strong> AI Executive Sprint Briefing:</strong> Generates an executive standup briefing analyzing sprint velocity, critical blockers, and actionable recommendations.</li>
 <li class="readme-list-item"><strong> Dual-Engine Resilience:</strong> Integrates <strong>Google Gemini 1.5/2.0 Flash API</strong> with an intelligent built-in neural fallback engine so AI features always function seamlessly.</li>
-<h3 class="readme-section-title">5. ⏱ Focus Protocol (Integrated Pomodoro Timer)</h3>
+</ul>
+<h3 class="readme-sub-title">5. ⏱ Focus Protocol (Integrated Pomodoro Timer)</h3>
+<ul class="readme-list">
 <li class="readme-list-item"><strong>Multi-Cadence Timer:</strong> 25m Focus / 5m Break / 15m Rest intervals with live progress bar and countdown display.</li>
 <li class="readme-list-item"><strong>Active Task Binding:</strong> Click the <code>⏱</code> button on any task card to bind the timer directly to that task.</li>
 <li class="readme-list-item"><strong> Procedural Web Audio Alerts:</strong> Synthesizes custom sci-fi chimes for task completions, creations, and timer completions using pure Web Audio API (zero audio file downloads, zero latency).</li>
-<h3 class="readme-section-title">6. Global Command Palette (`Ctrl + K` / `⌘K`) & Data Portability</h3>
+</ul>
+<h3 class="readme-sub-title">6. Global Command Palette (`Ctrl + K` / `⌘K`) & Data Portability</h3>
+<ul class="readme-list">
 <li class="readme-list-item">Instant fuzzy search across tasks, tags, and notes.</li>
 <li class="readme-list-item">Quick command actions: Switch viewports, trigger AI sprint briefing, launch Pomodoro timer, toggle sound effects, export CSV/JSON backups, and trigger print/PDF layout.</li>
 <li class="readme-list-item"><strong> CSV & JSON Export:</strong> Full database backup download in JSON or spreadsheet-ready CSV format.</li>
 <li class="readme-list-item"><strong> PDF & Print Engine:</strong> Custom <code>@media print</code> stylesheets optimized for clean, professional paper and PDF export.</li>
+</ul>
 <hr class="readme-divider">
 <h2 class="readme-section-title">Getting Started: How to Clone & Run</h2>
-<h3 class="readme-section-title">Prerequisites</h3>
+<h3 class="readme-sub-title">Prerequisites</h3>
+<ul class="readme-list">
 <li class="readme-list-item"><strong>Node.js</strong> v20.0.0 or higher</li>
 <li class="readme-list-item"><strong>npm</strong> v9.0.0 or higher</li>
 <li class="readme-list-item"><strong>Git</strong></li>
-<h3 class="readme-section-title">Installation & Local Setup</h3>
+</ul>
+<h3 class="readme-sub-title">Installation & Local Setup</h3>
 <div class="readme-code-block">
-          <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+          <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn" type="button">Copy</button></div>
           <pre><code># 1. Clone the repository
 git clone https://github.com/rafiulshafin/mini-project.git
 
@@ -904,14 +355,14 @@ npm install
 npm start</code></pre>
         </div>
 <p class="readme-text">Open your browser at <strong><a href="http://localhost:3000" target="_blank" rel="noopener">http://localhost:3000</a></strong>.</p>
-<h3 class="readme-section-title">Development Mode (Auto-Reload on Change)</h3>
+<h3 class="readme-sub-title">Development Mode (Auto-Reload on Change)</h3>
 <div class="readme-code-block">
-          <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+          <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn" type="button">Copy</button></div>
           <pre><code>npm run dev</code></pre>
         </div>
-<h3 class="readme-section-title">Run Automated Tests</h3>
+<h3 class="readme-sub-title">Run Automated Tests</h3>
 <div class="readme-code-block">
-          <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+          <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn" type="button">Copy</button></div>
           <pre><code>npm test</code></pre>
         </div>
 <p class="readme-text">All <strong>10/10</strong> tests will execute using Node's built-in <code>node:test</code> runner.</p>
@@ -922,14 +373,16 @@ npm start</code></pre>
 <p class="readme-text">2. It automatically starts the background server if not already running and launches in standalone app mode.</p>
 <hr class="readme-divider">
 <h2 class="readme-section-title">Cloud Deployment (Live on Render)</h2>
-<h3 class="readme-section-title">Live Production Deployment (Render)</h3>
+<h3 class="readme-sub-title">Live Production Deployment (Render)</h3>
 <p class="readme-text">The application is live and hosted continuously on <strong>Render</strong>:</p>
-<li class="readme-list-item"><strong>Production URL:</strong> [https://taskflow-qgg3.onrender.com](https://taskflow-qgg3.onrender.com)</li>
+<ul class="readme-list">
+<li class="readme-list-item"><strong>Production URL:</strong> <a href="https://taskflow-qgg3.onrender.com" target="_blank" rel="noopener">https://taskflow-qgg3.onrender.com</a></li>
 <li class="readme-list-item"><strong>Runtime:</strong> Node.js v20+</li>
 <li class="readme-list-item"><strong>Build Command:</strong> <code>npm install</code></li>
 <li class="readme-list-item"><strong>Start Command:</strong> <code>npm start</code></li>
 <li class="readme-list-item"><strong>Continuous Deployment:</strong> Synchronized automatically on every push to the <code>main</code> branch.</li>
-<h3 class="readme-section-title">Alternate Option: Deploying to Vercel</h3>
+</ul>
+<h3 class="readme-sub-title">Alternate Option: Deploying to Vercel</h3>
 <p class="readme-text">1. Push your repository to GitHub (<code>rafiulshafin/mini-project</code>).</p>
 <p class="readme-text">2. Go to <strong><a href="https://vercel.com" target="_blank" rel="noopener">vercel.com</a></strong> and sign in with GitHub.</p>
 <p class="readme-text">3. Switch to your <strong>Personal (Hobby)</strong> account (from the top-left workspace menu).</p>

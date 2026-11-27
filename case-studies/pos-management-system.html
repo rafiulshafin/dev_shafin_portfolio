@@ -12,21 +12,24 @@
   <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
   <link rel="stylesheet" href="../assets/css/site-bundle.css">
   <link rel="stylesheet" href="../assets/css/case-study.css">
+  <link rel="stylesheet" href="../assets/css/readme-typography.css">
   <link rel="stylesheet" href="../assets/css/interactive-visualizations.css">
   <link rel="stylesheet" href="../assets/css/case-overlay-frame.css">
   <link rel="stylesheet" href="../assets/css/refined.css">
   <link rel="stylesheet" href="../assets/css/light-theme-overhaul.css">
   
+  <script src="../assets/vendor/mermaid.min.js"></script>
   <script src="../assets/js/main.js" defer></script>
   <script src="../assets/js/interactive-visualizations.js" defer></script>
   <script src="/assets/vendor/lenis.min.js" defer></script>
   <script src="/assets/js/smooth-scroll.js" defer></script>
 
   <meta name="author" content="Rafiul Hasan Shafin">
-  <meta name="description" content="Full production documentation and interactive engineering visualizations for the Point of Sale Management System in ASP.NET Core MVC, SQL Server, and Stored Procedures.">
+  <meta name="description" content="Full production documentation and interactive architecture diagrams for the Point of Sale Management System in ASP.NET Core MVC, SQL Server, and Stored Procedures.">
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -62,17 +65,17 @@
 <div class="case-stat"><strong>ACID</strong><span>Strict relational data integrity across multi-branch retail ledger</span></div>
     </div>
 
-    <!-- COMPLETE INTERACTIVE VISUALIZATIONS SUITE -->
+    <!-- AUTHENTIC MERMAID ARCHITECTURE SUITE -->
     <section class="visualizer-suite" id="visualizer-suite">
       <div class="visualizer-header">
         <div class="visualizer-title">
           <i class="visualizer-pulse-dot"></i>
-          <span>SYSTEM SUITE // <strong>RETAIL POS PLATFORM</strong></span>
+          <span>INTERACTIVE ARCHITECTURE SUITE // <strong>RETAIL POS PLATFORM</strong></span>
         </div>
         <div class="visualizer-tabs">
           <button class="vis-tab-btn is-active" type="button" data-target-view="flowchart">[01. ARCHITECTURE FLOWCHART]</button>
           <button class="vis-tab-btn" type="button" data-target-view="er-model">[02. ER DATA MODEL]</button>
-          <button class="vis-tab-btn" type="button" data-target-view="pr-workflow">[03. PR &amp; CI/CD WORKFLOW]</button>
+          <button class="vis-tab-btn" type="button" data-target-view="pr-workflow">[03. PR &amp; LIFECYCLE WORKFLOW]</button>
         </div>
       </div>
 
@@ -80,208 +83,49 @@
       <div class="vis-view-panel is-active" data-view-id="flowchart">
         <div class="vis-controls-strip">
           <div class="vis-hint">
-            <span>[FLOW] Click any architecture node below to inspect protocol telemetry and contract parameters.</span>
+            <span>[FLOWCHART]</span>
+            <span>Exact system architecture &amp; workflow from repository. Hover or click nodes to inspect.</span>
           </div>
-          <button class="vis-action-btn" type="button" data-action="trigger-stream">TRIGGER DATA STREAM</button>
+          <div class="vis-btn-group">
+            <button class="vis-action-btn" type="button" data-action="animate-flow">ANIMATE DATA STREAM</button>
+          </div>
         </div>
 
-        <div class="flowchart-container">
-          
-    <div class="flow-layer layer-client">
-      <div class="flow-layer-header">
-        <span class="flow-layer-tag">Layer 01: Frontend Client Presentation</span>
-        <span class="flow-layer-badge">BROWSER UI</span>
-      </div>
-      <div class="flow-nodes-grid">
-        
-    <div class="flow-node-card" 
-         data-node-name="Bootstrap 5 Dashboard" 
-         data-node-layer="Layer 01: Frontend Client Presentation" 
-         data-node-protocol="HTML5 / CSS3 / Responsive" 
-         data-node-latency="0.2ms" 
-         data-node-desc="Interactive administrative dashboard rendering live operational summaries and data tables.">
-      <div class="node-label">
-        <span>Bootstrap 5 Dashboard</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Admin Portal · Modular CSS</div>
-    </div>
-  
+        <div class="mermaid-diagram-stage">
+          <div class="mermaid">
+flowchart TD
+    subgraph FrontendTier ["Frontend Presentation Tier"]
+        UI["Bootstrap 5 POS Dashboard"]
+        Choices["Choices.js Dropdown Manager"]
+        Fetch["Asynchronous Fetch API / AJAX"]
+    end
 
-    <div class="flow-node-card" 
-         data-node-name="Choices.js Dropdown Manager" 
-         data-node-layer="Layer 01: Frontend Client Presentation" 
-         data-node-protocol="DOM Select Component" 
-         data-node-latency="0.1ms" 
-         data-node-desc="Asynchronous searchable picker for high-volume product, branch, and warehouse selection.">
-      <div class="node-label">
-        <span>Choices.js Dropdown Manager</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Searchable Select · Auto-Filter</div>
-    </div>
-  
+    subgraph BackendTier ["ASP.NET Core MVC Application Tier"]
+        MVC["MVC Action Controllers"]
+        Auth["Session Authentication & Guard Filters"]
+        DAL["Reusable REST Data Access Layer"]
+    end
 
-    <div class="flow-node-card" 
-         data-node-name="Asynchronous Fetch API" 
-         data-node-layer="Layer 01: Frontend Client Presentation" 
-         data-node-protocol="AJAX / JSON REST Client" 
-         data-node-latency="0.5ms" 
-         data-node-desc="Dispatches non-blocking HTTP requests for dynamic CRUD without full-page reloads.">
-      <div class="node-label">
-        <span>Asynchronous Fetch API</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Fetch API · DOM Hydration</div>
-    </div>
-  
-      </div>
-    </div>
-    
-      <div class="flow-connector-graphic">
-        <div class="connector-stream-line">
-          <div class="stream-pulse"></div>
-        </div>
-        <span class="connector-badge">HTTP REST / JSON PAYLOADS</span>
-      </div>
-    
-  
+    subgraph DatabaseTier ["Microsoft SQL Server Engine"]
+        SP["Stored Procedures Pipeline\nsp_AddEmployee | sp_ReceiveProduct | sp_UpdateStock"]
+        Tables[(Relational Tables & Stock Ledger)]
+        Audit["Receiving Records & Audit Trail"]
+    end
 
-    <div class="flow-layer layer-server">
-      <div class="flow-layer-header">
-        <span class="flow-layer-tag">Layer 02: Backend Controller & Security Layer</span>
-        <span class="flow-layer-badge">ASP.NET CORE MVC</span>
-      </div>
-      <div class="flow-nodes-grid">
-        
-    <div class="flow-node-card" 
-         data-node-name="MVC Application Controllers" 
-         data-node-layer="Layer 02: Backend Controller & Security Layer" 
-         data-node-protocol="C# / ASP.NET Core MVC" 
-         data-node-latency="1.2ms" 
-         data-node-desc="Routes incoming client operations to dedicated business service contracts and view models.">
-      <div class="node-label">
-        <span>MVC Application Controllers</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Route Routing · Model Binding</div>
-    </div>
-  
-
-    <div class="flow-node-card" 
-         data-node-name="Session & Auth Guard" 
-         data-node-layer="Layer 02: Backend Controller & Security Layer" 
-         data-node-protocol="Action Filter / Cookie Session" 
-         data-node-latency="0.3ms" 
-         data-node-desc="Enforces session verification and role authorization across administrative operations.">
-      <div class="node-label">
-        <span>Session & Auth Guard</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Session Guard · RBAC Filter</div>
-    </div>
-  
-
-    <div class="flow-node-card" 
-         data-node-name="Reusable REST DAL" 
-         data-node-layer="Layer 02: Backend Controller & Security Layer" 
-         data-node-protocol="Data Access Layer / C#" 
-         data-node-latency="0.8ms" 
-         data-node-desc="Reusable abstraction dispatching parameterized SqlCommand executions to SQL Server.">
-      <div class="node-label">
-        <span>Reusable REST DAL</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Repository DAL · Parameterized Queries</div>
-    </div>
-  
-      </div>
-    </div>
-    
-      <div class="flow-connector-graphic">
-        <div class="connector-stream-line">
-          <div class="stream-pulse"></div>
-        </div>
-        <span class="connector-badge">T-SQL PROTOCOL / TDS</span>
-      </div>
-    
-  
-
-    <div class="flow-layer layer-data">
-      <div class="flow-layer-header">
-        <span class="flow-layer-tag">Layer 03: Relational Database & Business Logic</span>
-        <span class="flow-layer-badge">MICROSOFT SQL SERVER</span>
-      </div>
-      <div class="flow-nodes-grid">
-        
-    <div class="flow-node-card" 
-         data-node-name="Stored Procedure Pipeline" 
-         data-node-layer="Layer 03: Relational Database & Business Logic" 
-         data-node-protocol="T-SQL Stored Procedures" 
-         data-node-latency="0.9ms" 
-         data-node-desc="Pre-compiled database execution protecting against SQL injection and enforcing business invariants.">
-      <div class="node-label">
-        <span>Stored Procedure Pipeline</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">sp_AddEmployee · sp_ReceiveProduct</div>
-    </div>
-  
-
-    <div class="flow-node-card" 
-         data-node-name="Stock Ledger Delta Engine" 
-         data-node-layer="Layer 03: Relational Database & Business Logic" 
-         data-node-protocol="SQL Server Engine" 
-         data-node-latency="1.4ms" 
-         data-node-desc="Maintains atomic inventory increment/decrement balances during product receiving batches.">
-      <div class="node-label">
-        <span>Stock Ledger Delta Engine</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Atomic Delta · Stock Balance</div>
-    </div>
-  
-
-    <div class="flow-node-card" 
-         data-node-name="Receiving Audit Trail" 
-         data-node-layer="Layer 03: Relational Database & Business Logic" 
-         data-node-protocol="Relational Foreign Keys" 
-         data-node-latency="1.1ms" 
-         data-node-desc="Persists immutable receiving records linking products, quantities, receiving dates, and warehouses.">
-      <div class="node-label">
-        <span>Receiving Audit Trail</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Audit Trail · Relational FKs</div>
-    </div>
-  
-      </div>
-    </div>
-    
-  
+    UI --> Fetch
+    Choices --> UI
+    Fetch -->|HTTP POST/GET| MVC
+    MVC --> Auth
+    Auth --> DAL
+    DAL -->|ADO.NET Parameterized Call| SP
+    SP --> Tables
+    SP --> Audit
+          </div>
         </div>
 
-        <div class="node-inspector-drawer">
-          <div class="inspector-field">
-            <h5>Component / Node</h5>
-            <p><strong>SQL Server Stored Procedures</strong></p>
-          </div>
-          <div class="inspector-field">
-            <h5>Subsystem Layer</h5>
-            <p>Database & Business Logic Layer</p>
-          </div>
-          <div class="inspector-field">
-            <h5>Protocol / Interface</h5>
-            <p><code>T-SQL / ADO.NET Parameterized Execution</code></p>
-          </div>
-          <div class="inspector-field">
-            <h5>Latency / Telemetry</h5>
-            <p style="color: #34d399;">0.9ms // NOMINAL</p>
-          </div>
-          <div class="inspector-field" style="grid-column: 1 / -1;">
-            <h5>Functional Specification</h5>
-            <p style="color: #94a3b8; line-height: 1.45;">Pre-compiled stored procedures (sp_AddEmployee, sp_ReceiveProduct, sp_UpdateStock) enforcing parameterized SQL injection defenses and consistent transaction execution.</p>
-          </div>
+        <div class="diagram-telemetry-strip" data-telemetry-for="flowchart">
+          <span class="telemetry-badge">FLOW TELEMETRY</span>
+          <span class="telemetry-status">Data stream nominal. Click any component node to inspect operational parameters.</span>
         </div>
       </div>
 
@@ -289,352 +133,74 @@
       <div class="vis-view-panel" data-view-id="er-model">
         <div class="vis-controls-strip">
           <div class="vis-hint">
-            <span>[SCHEMA] Click any table or relation pill to highlight foreign key dependencies and schema constraints.</span>
+            <span>[ER MODEL]</span>
+            <span>Exact relational entity relationship schema &amp; key constraints. Hover to trace dependencies.</span>
+          </div>
+          <div class="vis-btn-group">
+            <button class="vis-action-btn" type="button" data-action="highlight-er">TRACE RELATIONS</button>
           </div>
         </div>
 
-        <div class="er-model-container">
-          <div class="er-tables-grid">
-            
-    <div class="er-table-card" data-table-name="Employee" data-related-tables="Branch">
-      <div class="er-table-header">
-        <span class="er-table-name">Employee</span>
-        <span class="er-table-type">CORE ENTITY</span>
-      </div>
-      <div class="er-columns-list">
-        
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key pk">PK</span>
-        <span class="er-col-name">EmpID</span>
-      </div>
-      <span class="er-col-type">int</span>
-    </div>
-  
+        <div class="mermaid-diagram-stage">
+          <div class="mermaid">
+erDiagram
+    Branch ||--o{ Employee : employs
+    Product ||--o{ ReceivingRecord : receives
+    Warehouse ||--o{ ReceivingRecord : stores
+    Product ||--o{ StockLedger : tracks
+    Warehouse ||--o{ StockLedger : maintains
 
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">EmpName</span>
-      </div>
-      <span class="er-col-type">nvarchar(100)</span>
-    </div>
-  
+    Branch {
+        int BranchID PK
+        string BranchName
+        string Location
+    }
 
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key fk">FK</span>
-        <span class="er-col-name">BranchID</span>
-      </div>
-      <span class="er-col-type">int</span>
-    </div>
-  
+    Employee {
+        int EmpID PK
+        string EmpName
+        int BranchID FK
+        string Role
+        string Status
+    }
 
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">Role</span>
-      </div>
-      <span class="er-col-type">nvarchar(50)</span>
-    </div>
-  
+    Product {
+        int ProductID PK
+        string ProductName
+        int CategoryID FK
+        int ColorID FK
+        string Spec
+        decimal Price
+    }
 
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">Status</span>
-      </div>
-      <span class="er-col-type">nvarchar(20)</span>
-    </div>
-  
-      </div>
-    </div>
-  ,
-    <div class="er-table-card" data-table-name="Branch" data-related-tables="Employee">
-      <div class="er-table-header">
-        <span class="er-table-name">Branch</span>
-        <span class="er-table-type">REFERENCE ENTITY</span>
-      </div>
-      <div class="er-columns-list">
-        
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key pk">PK</span>
-        <span class="er-col-name">BranchID</span>
-      </div>
-      <span class="er-col-type">int</span>
-    </div>
-  
+    Warehouse {
+        int WarehouseID PK
+        string WarehouseName
+        int Capacity
+    }
 
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">BranchName</span>
-      </div>
-      <span class="er-col-type">nvarchar(100)</span>
-    </div>
-  
+    ReceivingRecord {
+        int ReceiveID PK
+        int ProductID FK
+        int WarehouseID FK
+        int Quantity
+        datetime ReceiveDate
+        string ReceiveNumber
+    }
 
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">Location</span>
-      </div>
-      <span class="er-col-type">nvarchar(150)</span>
-    </div>
-  
-      </div>
-    </div>
-  ,
-    <div class="er-table-card" data-table-name="Product" data-related-tables="ReceivingRecord,StockLedger">
-      <div class="er-table-header">
-        <span class="er-table-name">Product</span>
-        <span class="er-table-type">CORE ENTITY</span>
-      </div>
-      <div class="er-columns-list">
-        
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key pk">PK</span>
-        <span class="er-col-name">ProductID</span>
-      </div>
-      <span class="er-col-type">int</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">ProductName</span>
-      </div>
-      <span class="er-col-type">nvarchar(150)</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key fk">FK</span>
-        <span class="er-col-name">CategoryID</span>
-      </div>
-      <span class="er-col-type">int</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key fk">FK</span>
-        <span class="er-col-name">ColorID</span>
-      </div>
-      <span class="er-col-type">int</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">Spec</span>
-      </div>
-      <span class="er-col-type">nvarchar(255)</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">Price</span>
-      </div>
-      <span class="er-col-type">decimal(18,2)</span>
-    </div>
-  
-      </div>
-    </div>
-  ,
-    <div class="er-table-card" data-table-name="Warehouse" data-related-tables="ReceivingRecord,StockLedger">
-      <div class="er-table-header">
-        <span class="er-table-name">Warehouse</span>
-        <span class="er-table-type">CORE ENTITY</span>
-      </div>
-      <div class="er-columns-list">
-        
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key pk">PK</span>
-        <span class="er-col-name">WarehouseID</span>
-      </div>
-      <span class="er-col-type">int</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">WarehouseName</span>
-      </div>
-      <span class="er-col-type">nvarchar(100)</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">Capacity</span>
-      </div>
-      <span class="er-col-type">int</span>
-    </div>
-  
-      </div>
-    </div>
-  ,
-    <div class="er-table-card" data-table-name="ReceivingRecord" data-related-tables="Product,Warehouse">
-      <div class="er-table-header">
-        <span class="er-table-name">ReceivingRecord</span>
-        <span class="er-table-type">TRANSACTION ENTITY</span>
-      </div>
-      <div class="er-columns-list">
-        
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key pk">PK</span>
-        <span class="er-col-name">ReceiveID</span>
-      </div>
-      <span class="er-col-type">int</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key fk">FK</span>
-        <span class="er-col-name">ProductID</span>
-      </div>
-      <span class="er-col-type">int</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key fk">FK</span>
-        <span class="er-col-name">WarehouseID</span>
-      </div>
-      <span class="er-col-type">int</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">Quantity</span>
-      </div>
-      <span class="er-col-type">int</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">ReceiveDate</span>
-      </div>
-      <span class="er-col-type">datetime</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">ReceiveNumber</span>
-      </div>
-      <span class="er-col-type">nvarchar(50)</span>
-    </div>
-  
-      </div>
-    </div>
-  ,
-    <div class="er-table-card" data-table-name="StockLedger" data-related-tables="Product,Warehouse">
-      <div class="er-table-header">
-        <span class="er-table-name">StockLedger</span>
-        <span class="er-table-type">LEDGER ENTITY</span>
-      </div>
-      <div class="er-columns-list">
-        
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key pk">PK</span>
-        <span class="er-col-name">StockID</span>
-      </div>
-      <span class="er-col-type">int</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key fk">FK</span>
-        <span class="er-col-name">ProductID</span>
-      </div>
-      <span class="er-col-type">int</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key fk">FK</span>
-        <span class="er-col-name">WarehouseID</span>
-      </div>
-      <span class="er-col-type">int</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">AvailableQty</span>
-      </div>
-      <span class="er-col-type">int</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">LastUpdated</span>
-      </div>
-      <span class="er-col-type">datetime</span>
-    </div>
-  
-      </div>
-    </div>
-  
+    StockLedger {
+        int StockID PK
+        int ProductID FK
+        int WarehouseID FK
+        int AvailableQty
+        datetime LastUpdated
+    }
           </div>
+        </div>
 
-          <div class="er-relations-bar">
-            <h4 class="er-relations-title">Relational Mappings &amp; Cardinality Constraints</h4>
-            <div class="er-relation-items">
-              
-    <div class="er-relation-pill" data-rel-between="Branch,Employee">
-      <span>Branch ||--o{ Employee : employs</span>
-      <span class="er-rel-cardinality">[1 : N]</span>
-    </div>
-  ,
-    <div class="er-relation-pill" data-rel-between="Product,ReceivingRecord">
-      <span>Product ||--o{ ReceivingRecord : receives</span>
-      <span class="er-rel-cardinality">[1 : N]</span>
-    </div>
-  ,
-    <div class="er-relation-pill" data-rel-between="Warehouse,ReceivingRecord">
-      <span>Warehouse ||--o{ ReceivingRecord : stores</span>
-      <span class="er-rel-cardinality">[1 : N]</span>
-    </div>
-  ,
-    <div class="er-relation-pill" data-rel-between="Product,StockLedger">
-      <span>Product ||--o{ StockLedger : tracks</span>
-      <span class="er-rel-cardinality">[1 : N]</span>
-    </div>
-  ,
-    <div class="er-relation-pill" data-rel-between="Warehouse,StockLedger">
-      <span>Warehouse ||--o{ StockLedger : maintains</span>
-      <span class="er-rel-cardinality">[1 : N]</span>
-    </div>
-  
-            </div>
-          </div>
+        <div class="diagram-telemetry-strip" data-telemetry-for="er-model">
+          <span class="telemetry-badge">SCHEMA TELEMETRY</span>
+          <span class="telemetry-status">ACID relational schema verified. Entity keys, attributes, and foreign keys active.</span>
         </div>
       </div>
 
@@ -642,94 +208,53 @@
       <div class="vis-view-panel" data-view-id="pr-workflow">
         <div class="vis-controls-strip">
           <div class="vis-hint">
-            <span>[PIPELINE] Interactive simulation of feature branch pull request, test gating, and automated deployment.</span>
+            <span>[PR WORKFLOW]</span>
+            <span>Exact sequence diagram from development to production deployment. Click to step through pipeline.</span>
           </div>
-          <button class="vis-action-btn" type="button" data-action="simulate-pr">RUN PR SIMULATION</button>
+          <div class="vis-btn-group">
+            <button class="vis-action-btn" type="button" data-action="play-sequence">PLAY PR SEQUENCE</button>
+            <button class="vis-action-btn" type="button" data-action="reset-sequence">RESET</button>
+          </div>
         </div>
 
-        <div class="pr-workflow-container">
-          <div class="pr-timeline-track">
-            
-    <div class="pr-stage-card" data-sim-command="git checkout -b feat/stored-procedure-crud" data-sim-output="Created branch for stored procedure integration across modules">
-      <div class="pr-stage-num">STAGE 01</div>
-      <div class="pr-stage-title">Module CRUD Scaffolding</div>
-      <div class="pr-stage-actor">Developer / Visual Studio</div>
-      <span class="pr-stage-status-badge">READY</span>
-    </div>
-  ,
-    <div class="pr-stage-card" data-sim-command="sqlcmd -S localhost -i create_procedures.sql" data-sim-output="Compiled sp_AddEmployee, sp_ReceiveProduct, sp_UpdateStock with zero errors">
-      <div class="pr-stage-num">STAGE 02</div>
-      <div class="pr-stage-title">T-SQL Procedure Compilation</div>
-      <div class="pr-stage-actor">SQL Server Data Tools</div>
-      <span class="pr-stage-status-badge">READY</span>
-    </div>
-  ,
-    <div class="pr-stage-card" data-sim-command="dotnet test POS.Tests" data-sim-output="Passed: Parameterized query enforcement verified across all endpoints">
-      <div class="pr-stage-num">STAGE 03</div>
-      <div class="pr-stage-title">SQL Injection Defense Test</div>
-      <div class="pr-stage-actor">Visual Studio Test Suite</div>
-      <span class="pr-stage-status-badge">READY</span>
-    </div>
-  ,
-    <div class="pr-stage-card" data-sim-command="gh pr create --title "feat: Stored Procedure DAL"" data-sim-output="Pull request reviewed and approved for data access layer consistency">
-      <div class="pr-stage-num">STAGE 04</div>
-      <div class="pr-stage-title">Git PR & Architecture Review</div>
-      <div class="pr-stage-actor">GitHub Pull Request</div>
-      <span class="pr-stage-status-badge">READY</span>
-    </div>
-  ,
-    <div class="pr-stage-card" data-sim-command="sqlcmd -S staging-server -i migrate.sql" data-sim-output="Executed stored procedures and validated database table constraints">
-      <div class="pr-stage-num">STAGE 05</div>
-      <div class="pr-stage-title">SQL Server Staging Migration</div>
-      <div class="pr-stage-actor">Database Migration Script</div>
-      <span class="pr-stage-status-badge">READY</span>
-    </div>
-  ,
-    <div class="pr-stage-card" data-sim-command="dotnet publish -c Release" data-sim-output="Production deployment verified. Centralized retail POS dashboard live">
-      <div class="pr-stage-num">STAGE 06</div>
-      <div class="pr-stage-title">Production Release Deployment</div>
-      <div class="pr-stage-actor">IIS / Azure Web App</div>
-      <span class="pr-stage-status-badge">READY</span>
-    </div>
-  
-          </div>
+        <div class="mermaid-diagram-stage">
+          <div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor Dev as Backend Engineer
+    participant VS as Visual Studio / SSDT
+    participant Git as Git Version Control
+    participant Review as GitHub Pull Request
+    participant Staging as SQL Server Staging
+    participant Prod as Production Retail Dashboard
 
-          <div class="pr-terminal-console">
-            <div class="terminal-header">
-              <div class="terminal-dots">
-                <span class="terminal-dot"></span>
-                <span class="terminal-dot"></span>
-                <span class="terminal-dot"></span>
-              </div>
-              <span class="terminal-title">PR CI/CD Execution Telemetry Log</span>
-            </div>
-            <div class="terminal-body">
-              <div class="terminal-line">
-                <span class="terminal-time">[READY]</span>
-                <span class="terminal-text info">Simulation idle. Click "RUN PR SIMULATION" to execute stage-by-stage automated pipeline.</span>
-              </div>
-            </div>
+    Dev->>VS: Author T-SQL stored procedures & MVC actions
+    VS->>VS: Parameterized SQL injection defense verification
+    Dev->>Git: git commit -m "feat: stored procedure DAL integration"
+    Git->>Review: Open PR for architecture review
+    Review-->>Dev: Code sign-off and schema approval
+    Dev->>Staging: Execute SQL migration scripts (migrate.sql)
+    Staging->>Prod: Deploy ASP.NET Core MVC application
+    Prod-->>Dev: Retail POS operations dashboard live
           </div>
+        </div>
+
+        <div class="diagram-telemetry-strip" data-telemetry-for="pr-workflow">
+          <span class="telemetry-badge">PIPELINE TELEMETRY</span>
+          <span class="telemetry-status">Click "PLAY PR SEQUENCE" to execute step-by-step automated verification trace.</span>
         </div>
       </div>
     </section>
 
-    <!-- COMPLETE README DOCUMENTATION SECTION -->
+    <!-- COMPLETE AUTHENTIC README DOCUMENTATION -->
     <article class="case-readme" id="documentation">
-      <div class="case-system-heading">
-        <div>
-          <p class="case-kicker">REPOSITORY DOCUMENTATION <span>/ AUTHENTIC README SOURCE</span></p>
-          <h2>Complete Technical Manual.<br><em>Full System Architecture &amp; Implementation.</em></h2>
-        </div>
-        <p>Verbatim technical documentation transcribed from the official GitHub repository README, structured for technical audit.</p>
-      </div>
-
-      <h2 class="readme-title">Point of Sale (POS) Management System</h2>
+      <h1 class="readme-title">Point of Sale (POS) Management System</h1>
 <p class="readme-text">A web-based <strong>Point of Sale (POS) Management System</strong> developed to manage essential retail business operations through a centralized and user-friendly interface. The system provides modules for employee management, product management, warehouse operations, product receiving, and inventory-related data management.</p>
 <h2 class="readme-section-title">Overview</h2>
 <p class="readme-text">This project is built using <strong>ASP.NET Core MVC, C#, JavaScript, Bootstrap, and Microsoft SQL Server</strong>. It follows a structured backend architecture where application operations communicate with the database through reusable API endpoints and SQL Server stored procedures.</p>
 <p class="readme-text">The system is designed to simplify day-to-day business data management while providing an interactive dashboard for managing products, employees, warehouse records, and receiving information.</p>
 <h2 class="readme-section-title">Key Features</h2>
+<ul class="readme-list">
 <li class="readme-list-item"><strong>User Authentication & Session Management</strong></li>
 <li class="readme-list-item"><strong>Employee Management</strong></li>
 <li class="readme-list-item">Add employees</li>
@@ -758,28 +283,35 @@
 <li class="readme-list-item"><strong>API Integration</strong></li>
 <li class="readme-list-item">REST API communication between frontend and backend</li>
 <li class="readme-list-item">Reusable database execution workflow</li>
+</ul>
 <h2 class="readme-section-title">Technology Stack</h2>
-<h3 class="readme-section-title">Backend</h3>
+<h3 class="readme-sub-title">Backend</h3>
+<ul class="readme-list">
 <li class="readme-list-item"><strong>C#</strong></li>
 <li class="readme-list-item"><strong>ASP.NET Core MVC</strong></li>
 <li class="readme-list-item"><strong>REST API</strong></li>
 <li class="readme-list-item"><strong>SQL Server</strong></li>
 <li class="readme-list-item"><strong>Stored Procedures</strong></li>
-<h3 class="readme-section-title">Frontend</h3>
+</ul>
+<h3 class="readme-sub-title">Frontend</h3>
+<ul class="readme-list">
 <li class="readme-list-item"><strong>HTML5</strong></li>
 <li class="readme-list-item"><strong>CSS3</strong></li>
 <li class="readme-list-item"><strong>JavaScript</strong></li>
 <li class="readme-list-item"><strong>Bootstrap</strong></li>
 <li class="readme-list-item"><strong>AJAX / Fetch API</strong></li>
 <li class="readme-list-item"><strong>Choices.js</strong></li>
-<h3 class="readme-section-title">Development Tools</h3>
+</ul>
+<h3 class="readme-sub-title">Development Tools</h3>
+<ul class="readme-list">
 <li class="readme-list-item"><strong>Visual Studio</strong></li>
 <li class="readme-list-item"><strong>Git</strong></li>
 <li class="readme-list-item"><strong>GitHub</strong></li>
+</ul>
 <h2 class="readme-section-title">Project Architecture</h2>
 <p class="readme-text">The application follows a modular approach where the frontend communicates with the ASP.NET Core backend through API requests. The backend processes the requests and executes the required SQL Server stored procedures to perform database operations.</p>
 <div class="readme-code-block">
-          <div class="readme-code-header"><span>TEXT</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+          <div class="readme-code-header"><span>TEXT</span><button class="copy-code-btn" type="button">Copy</button></div>
           <pre><code>Frontend
    │
    │ JavaScript / Fetch API
@@ -791,18 +323,19 @@ ASP.NET Core MVC / REST API
 Microsoft SQL Server</code></pre>
         </div>
 <h2 class="readme-section-title">Main Modules</h2>
-<h3 class="readme-section-title">Employee Management</h3>
+<h3 class="readme-sub-title">Employee Management</h3>
 <p class="readme-text">Provides functionality for managing employee information, branches, and employee records through CRUD operations.</p>
-<h3 class="readme-section-title">Product Management</h3>
+<h3 class="readme-sub-title">Product Management</h3>
 <p class="readme-text">Allows users to manage products along with product specifications, colors, and related product information.</p>
-<h3 class="readme-section-title">Warehouse & Receiving</h3>
+<h3 class="readme-sub-title">Warehouse & Receiving</h3>
 <p class="readme-text">Provides receiving records with product names, quantities, receiving numbers, and receiving dates, along with aggregated quantity information.</p>
-<h3 class="readme-section-title">Dashboard</h3>
+<h3 class="readme-sub-title">Dashboard</h3>
 <p class="readme-text">Provides an interactive interface for navigating between different POS modules and displaying business data dynamically.</p>
 <h2 class="readme-section-title">Database</h2>
 <p class="readme-text">The project uses <strong>Microsoft SQL Server</strong> as its relational database. Database operations are organized using stored procedures to handle application-specific operations and maintain a structured data-access workflow.</p>
 <h2 class="readme-section-title">Purpose</h2>
 <p class="readme-text">The main goal of this project is to develop a practical <strong>retail/POS management solution</strong> while applying real-world software development concepts such as:</p>
+<ul class="readme-list">
 <li class="readme-list-item">MVC architecture</li>
 <li class="readme-list-item">REST API integration</li>
 <li class="readme-list-item">Relational database design</li>
@@ -812,6 +345,7 @@ Microsoft SQL Server</code></pre>
 <li class="readme-list-item">Dynamic frontend data handling</li>
 <li class="readme-list-item">Modular JavaScript development</li>
 <li class="readme-list-item">Git-based version control</li>
+</ul>
 <h2 class="readme-section-title">Author</h2>
 <p class="readme-text"><strong>Rafiul Hasan Shafin</strong></p>
     </article>

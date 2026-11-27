@@ -1,0 +1,332 @@
+/* ==========================================================================
+   README DOCUMENTATION TYPOGRAPHY & DESIGN SYSTEM
+   Professional, ultra-legible, zero-dizziness technical documentation styling.
+   ========================================================================== */
+
+.case-readme {
+  max-width: 1050px;
+  margin: 48px auto 80px;
+  padding: 0 var(--page-gutter, 24px);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: #cbd5e1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Headings Hierarchy */
+.case-readme h1,
+.case-readme .readme-title {
+  font-family: 'Archivo', 'Inter', -apple-system, sans-serif;
+  font-size: clamp(2rem, 3.8vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #f8fafc;
+  margin: 54px 0 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.12);
+}
+
+.case-readme h2,
+.case-readme .readme-section-title {
+  font-family: 'Archivo', 'Inter', -apple-system, sans-serif;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #f1f5f9;
+  margin: 46px 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.case-readme h2:before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 1.1em;
+  background: var(--accent, #38bdf8);
+  border-radius: 2px;
+}
+
+.case-readme h3,
+.case-readme .readme-sub-title {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #38bdf8;
+  margin: 34px 0 14px;
+}
+
+.case-readme h4 {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #f59e0b;
+  margin: 26px 0 10px;
+}
+
+/* Paragraphs & Text */
+.case-readme p,
+.case-readme .readme-text {
+  margin: 0 0 20px;
+  font-size: 1.02rem;
+  line-height: 1.78;
+  color: #cbd5e1;
+  max-width: 880px;
+}
+
+.case-readme strong {
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.case-readme a {
+  color: #38bdf8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.case-readme a:hover {
+  color: #7dd3fc;
+}
+
+/* Lists */
+.case-readme ul,
+.case-readme ol {
+  margin: 0 0 24px;
+  padding-left: 28px;
+  max-width: 880px;
+}
+
+.case-readme li,
+.case-readme .readme-list-item {
+  margin-bottom: 10px;
+  line-height: 1.7;
+  color: #cbd5e1;
+  padding-left: 4px;
+}
+
+.case-readme li::marker {
+  color: #38bdf8;
+}
+
+.case-readme li strong {
+  color: #f1f5f9;
+}
+
+/* Blockquotes / Callout Cards */
+.case-readme blockquote,
+.case-readme .readme-blockquote {
+  margin: 26px 0 32px;
+  padding: 18px 24px;
+  background: rgba(56, 189, 248, 0.04);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-left: 4px solid #38bdf8;
+  border-radius: 0 4px 4px 0;
+  color: #e2e8f0;
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.case-readme blockquote p {
+  margin: 0;
+  color: inherit;
+}
+
+/* Tables */
+.case-readme .readme-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 28px 0 36px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  background: #0f1317;
+  -webkit-overflow-scrolling: touch;
+}
+
+.case-readme .readme-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+.case-readme .readme-table th {
+  background: #161b22;
+  color: #f8fafc;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.76rem;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  white-space: nowrap;
+}
+
+.case-readme .readme-table td {
+  padding: 13px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  vertical-align: middle;
+}
+
+.case-readme .readme-table tr:hover td {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.case-readme .readme-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Code Blocks & Inline Code */
+.case-readme code {
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  background: rgba(255, 255, 255, 0.08);
+  color: #38bdf8;
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.case-readme .readme-code-block {
+  margin: 24px 0 32px;
+  background: #090c0f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.case-readme .readme-code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  background: #14181c;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #94a3b8;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.case-readme .copy-code-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #94a3b8;
+  padding: 3px 10px;
+  border-radius: 2px;
+  font-size: 0.68rem;
+  font-family: inherit;
+  cursor: pointer !important;
+  transition: all 0.2s ease;
+}
+
+.case-readme .copy-code-btn:hover {
+  background: #38bdf8;
+  color: #030712;
+  border-color: #38bdf8;
+}
+
+.case-readme pre {
+  margin: 0;
+  padding: 18px 20px;
+  overflow-x: auto;
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #e2e8f0;
+}
+
+.case-readme pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* Horizontal Dividers */
+.case-readme .readme-divider,
+.case-readme hr {
+  margin: 48px 0;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Light Theme Support */
+html[data-theme="light"] .case-readme {
+  color: #334155;
+}
+
+html[data-theme="light"] .case-readme h1,
+html[data-theme="light"] .case-readme .readme-title,
+html[data-theme="light"] .case-readme h2,
+html[data-theme="light"] .case-readme .readme-section-title {
+  color: #0f172a;
+  border-bottom-color: #e2e8f0;
+}
+
+html[data-theme="light"] .case-readme h3,
+html[data-theme="light"] .case-readme .readme-sub-title {
+  color: #0284c7;
+}
+
+html[data-theme="light"] .case-readme h4 {
+  color: #d97706;
+}
+
+html[data-theme="light"] .case-readme p,
+html[data-theme="light"] .case-readme .readme-text,
+html[data-theme="light"] .case-readme li {
+  color: #334155;
+}
+
+html[data-theme="light"] .case-readme strong {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .case-readme blockquote,
+html[data-theme="light"] .case-readme .readme-blockquote {
+  background: #f0f9ff;
+  border-color: #bae6fd;
+  border-left-color: #0284c7;
+  color: #0369a1;
+}
+
+html[data-theme="light"] .case-readme .readme-table-wrap {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .case-readme .readme-table th {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-bottom-color: #cbd5e1;
+}
+
+html[data-theme="light"] .case-readme .readme-table td {
+  border-bottom-color: #f1f5f9;
+  color: #334155;
+}
+
+html[data-theme="light"] .case-readme code {
+  background: #f1f5f9;
+  color: #0369a1;
+  border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .case-readme .readme-code-block {
+  background: #0f172a;
+  border-color: #334155;
+}

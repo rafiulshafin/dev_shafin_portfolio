@@ -12,21 +12,24 @@
   <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
   <link rel="stylesheet" href="../assets/css/site-bundle.css">
   <link rel="stylesheet" href="../assets/css/case-study.css">
+  <link rel="stylesheet" href="../assets/css/readme-typography.css">
   <link rel="stylesheet" href="../assets/css/interactive-visualizations.css">
   <link rel="stylesheet" href="../assets/css/case-overlay-frame.css">
   <link rel="stylesheet" href="../assets/css/refined.css">
   <link rel="stylesheet" href="../assets/css/light-theme-overhaul.css">
   
+  <script src="../assets/vendor/mermaid.min.js"></script>
   <script src="../assets/js/main.js" defer></script>
   <script src="../assets/js/interactive-visualizations.js" defer></script>
   <script src="/assets/vendor/lenis.min.js" defer></script>
   <script src="/assets/js/smooth-scroll.js" defer></script>
 
   <meta name="author" content="Rafiul Hasan Shafin">
-  <meta name="description" content="Full production documentation and interactive engineering visualizations for Doomsday Ready: MCU Rewatch & Ticket Planner featuring custom 3-color DFS cycle detection, Kahn topological sort, and unbounded knapsack DP.">
+  <meta name="description" content="Full production documentation and interactive architecture diagrams for Doomsday Ready: MCU Rewatch & Ticket Planner featuring custom 3-color DFS cycle detection, Kahn topological sort, and unbounded knapsack DP.">
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -62,17 +65,17 @@
 <div class="case-stat"><strong>< 2ms</strong><span>Unbounded knapsack dynamic programming execution time for bundle optimization</span></div>
     </div>
 
-    <!-- COMPLETE INTERACTIVE VISUALIZATIONS SUITE -->
+    <!-- AUTHENTIC MERMAID ARCHITECTURE SUITE -->
     <section class="visualizer-suite" id="visualizer-suite">
       <div class="visualizer-header">
         <div class="visualizer-title">
           <i class="visualizer-pulse-dot"></i>
-          <span>SYSTEM SUITE // <strong>DOOMSDAY MCU ENGINE</strong></span>
+          <span>INTERACTIVE ARCHITECTURE SUITE // <strong>DOOMSDAY MCU ENGINE</strong></span>
         </div>
         <div class="visualizer-tabs">
           <button class="vis-tab-btn is-active" type="button" data-target-view="flowchart">[01. ARCHITECTURE FLOWCHART]</button>
           <button class="vis-tab-btn" type="button" data-target-view="er-model">[02. ER DATA MODEL]</button>
-          <button class="vis-tab-btn" type="button" data-target-view="pr-workflow">[03. PR &amp; CI/CD WORKFLOW]</button>
+          <button class="vis-tab-btn" type="button" data-target-view="pr-workflow">[03. PR &amp; LIFECYCLE WORKFLOW]</button>
         </div>
       </div>
 
@@ -80,208 +83,35 @@
       <div class="vis-view-panel is-active" data-view-id="flowchart">
         <div class="vis-controls-strip">
           <div class="vis-hint">
-            <span>[FLOW] Click any architecture node below to inspect protocol telemetry and contract parameters.</span>
+            <span>[FLOWCHART]</span>
+            <span>Exact system architecture &amp; workflow from repository. Hover or click nodes to inspect.</span>
           </div>
-          <button class="vis-action-btn" type="button" data-action="trigger-stream">TRIGGER DATA STREAM</button>
+          <div class="vis-btn-group">
+            <button class="vis-action-btn" type="button" data-action="animate-flow">ANIMATE DATA STREAM</button>
+          </div>
         </div>
 
-        <div class="flowchart-container">
-          
-    <div class="flow-layer layer-client">
-      <div class="flow-layer-header">
-        <span class="flow-layer-tag">Layer 01: Client Presentation Layer</span>
-        <span class="flow-layer-badge">PORT 5173 / RENDER</span>
-      </div>
-      <div class="flow-nodes-grid">
-        
-    <div class="flow-node-card" 
-         data-node-name="React 18.3 SPA" 
-         data-node-layer="Layer 01: Client Presentation Layer" 
-         data-node-protocol="React 18 / Tailwind CSS" 
-         data-node-latency="0.4ms" 
-         data-node-desc="Responsive single-page application rendering Movies, Rewatch Plan, and Watch-Party Booking views.">
-      <div class="node-label">
-        <span>React 18.3 SPA</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Client UI · Vite · Tailwind</div>
-    </div>
-  
+        <div class="mermaid-diagram-stage">
+          <div class="mermaid">
+flowchart TD
+    Client["React Frontend (Vite + Tailwind CSS)\nhttp://localhost:3000"]
+    Nginx["Nginx Reverse Proxy\n(Handles /api routes)"]
+    API["Express.js + TypeScript API\nhttp://localhost:5000"]
+    Algo1["Feature 1 Algorithm\nCustom Topological Sort & Cycle Detection"]
+    Algo2["Feature 2 Algorithm\nCustom Min-Bundle Dynamic Programming"]
+    DB[(PostgreSQL 16 Database\nPrisma ORM)]
 
-    <div class="flow-node-card" 
-         data-node-name="Interactive Graph Matrix" 
-         data-node-layer="Layer 01: Client Presentation Layer" 
-         data-node-protocol="Stateful React Hooks" 
-         data-node-latency="0.2ms" 
-         data-node-desc="Allows users to configure movie dependencies and observe real-time circular error feedback.">
-      <div class="node-label">
-        <span>Interactive Graph Matrix</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Prerequisite Graph · UI State</div>
-    </div>
-  
-
-    <div class="flow-node-card" 
-         data-node-name="Knapsack Optimizer UI" 
-         data-node-layer="Layer 01: Client Presentation Layer" 
-         data-node-protocol="Async Fetch Client" 
-         data-node-latency="0.6ms" 
-         data-node-desc="Group seat input calculator providing immediate bundle breakdown or "Not possible" indicators.">
-      <div class="node-label">
-        <span>Knapsack Optimizer UI</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Seat Calculator · Live Output</div>
-    </div>
-  
-      </div>
-    </div>
-    
-      <div class="flow-connector-graphic">
-        <div class="connector-stream-line">
-          <div class="stream-pulse"></div>
-        </div>
-        <span class="connector-badge">HTTP REST / API GATEWAY</span>
-      </div>
-    
-  
-
-    <div class="flow-layer layer-server">
-      <div class="flow-layer-header">
-        <span class="flow-layer-tag">Layer 02: API & Algorithmic Engine</span>
-        <span class="flow-layer-badge">EXPRESS + TYPESCRIPT 5.5</span>
-      </div>
-      <div class="flow-nodes-grid">
-        
-    <div class="flow-node-card" 
-         data-node-name="Express.js REST Router" 
-         data-node-layer="Layer 02: API & Algorithmic Engine" 
-         data-node-protocol="HTTP / JSON REST API" 
-         data-node-latency="0.9ms" 
-         data-node-desc="Exposes validated endpoints (/api/movies, /api/rewatch, /api/cinemas) with error contracts.">
-      <div class="node-label">
-        <span>Express.js REST Router</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Express Router · Port 5000</div>
-    </div>
-  
-
-    <div class="flow-node-card" 
-         data-node-name="3-Color DFS Cycle Detector" 
-         data-node-layer="Layer 02: API & Algorithmic Engine" 
-         data-node-protocol="Three-Color DFS Graph Traversal" 
-         data-node-latency="0.5ms" 
-         data-node-desc="Detects self-loops and transitive cycles on prerequisite mutations. Returns 409 CIRCULAR_DEPENDENCY.">
-      <div class="node-label">
-        <span>3-Color DFS Cycle Detector</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Feature 1 Algorithm · Zero Back-Edges</div>
-    </div>
-  
-
-    <div class="flow-node-card" 
-         data-node-name="Unbounded Knapsack DP Solver" 
-         data-node-layer="Layer 02: API & Algorithmic Engine" 
-         data-node-protocol="Dynamic Programming dp[w]" 
-         data-node-latency="1.1ms" 
-         data-node-desc="Computes minimum bundle count for target group size N across bundle sizes S in O(N * |S|) operations.">
-      <div class="node-label">
-        <span>Unbounded Knapsack DP Solver</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Feature 2 Algorithm · Min Coin-Change</div>
-    </div>
-  
-      </div>
-    </div>
-    
-      <div class="flow-connector-graphic">
-        <div class="connector-stream-line">
-          <div class="stream-pulse"></div>
-        </div>
-        <span class="connector-badge">PRISMA 5.22 / POSTGRESQL 16</span>
-      </div>
-    
-  
-
-    <div class="flow-layer layer-data">
-      <div class="flow-layer-header">
-        <span class="flow-layer-tag">Layer 03: Relational Persistence Layer</span>
-        <span class="flow-layer-badge">POSTGRESQL 16</span>
-      </div>
-      <div class="flow-nodes-grid">
-        
-    <div class="flow-node-card" 
-         data-node-name="Prisma ORM 5.22 Client" 
-         data-node-layer="Layer 03: Relational Persistence Layer" 
-         data-node-protocol="Type-Safe Prisma Client" 
-         data-node-latency="1.2ms" 
-         data-node-desc="Provides compile-time type safety, automated database migrations, and relational joins.">
-      <div class="node-label">
-        <span>Prisma ORM 5.22 Client</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Prisma Engine · Prepared Queries</div>
-    </div>
-  
-
-    <div class="flow-node-card" 
-         data-node-name="Self-Referencing Join Graph" 
-         data-node-layer="Layer 03: Relational Persistence Layer" 
-         data-node-protocol="MoviePrerequisite Join Table" 
-         data-node-latency="0.8ms" 
-         data-node-desc="Stores directed prerequisite graph edges with composite primary keys (movieId, prerequisiteId).">
-      <div class="node-label">
-        <span>Self-Referencing Join Graph</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Composite PK · Cascade Delete</div>
-    </div>
-  
-
-    <div class="flow-node-card" 
-         data-node-name="PostgreSQL 16 Database" 
-         data-node-layer="Layer 03: Relational Persistence Layer" 
-         data-node-protocol="PostgreSQL Relational DB" 
-         data-node-latency="1.5ms" 
-         data-node-desc="ACID relational database engine hosting movie records, prerequisites, and cinema bundle arrays.">
-      <div class="node-label">
-        <span>PostgreSQL 16 Database</span>
-        <i class="node-indicator"></i>
-      </div>
-      <div class="node-meta">Postgres 16 · Native int[]</div>
-    </div>
-  
-      </div>
-    </div>
-    
-  
+    Client -->|HTTP/REST| Nginx
+    Nginx -->|Proxy| API
+    API --> Algo1
+    API --> Algo2
+    API -->|Prisma Client| DB
+          </div>
         </div>
 
-        <div class="node-inspector-drawer">
-          <div class="inspector-field">
-            <h5>Component / Node</h5>
-            <p><strong>Topological Rewatch Sorter</strong></p>
-          </div>
-          <div class="inspector-field">
-            <h5>Subsystem Layer</h5>
-            <p>Algorithmic Engine & API Layer</p>
-          </div>
-          <div class="inspector-field">
-            <h5>Protocol / Interface</h5>
-            <p><code>TypeScript 5.5 / Kahn Priority Queue</code></p>
-          </div>
-          <div class="inspector-field">
-            <h5>Latency / Telemetry</h5>
-            <p style="color: #34d399;">0.7ms // NOMINAL</p>
-          </div>
-          <div class="inspector-field" style="grid-column: 1 / -1;">
-            <h5>Functional Specification</h5>
-            <p style="color: #94a3b8; line-height: 1.45;">Runs BFS prerequisite transitive reachability followed by Kahn algorithm with a min-heap priority queue sorted by release year and title for deterministic chronological ordering.</p>
-          </div>
+        <div class="diagram-telemetry-strip" data-telemetry-for="flowchart">
+          <span class="telemetry-badge">FLOW TELEMETRY</span>
+          <span class="telemetry-status">Data stream nominal. Click any component node to inspect operational parameters.</span>
         </div>
       </div>
 
@@ -289,381 +119,17 @@
       <div class="vis-view-panel" data-view-id="er-model">
         <div class="vis-controls-strip">
           <div class="vis-hint">
-            <span>[SCHEMA] Click any table or relation pill to highlight foreign key dependencies and schema constraints.</span>
+            <span>[ER MODEL]</span>
+            <span>Exact relational entity relationship schema &amp; key constraints. Hover to trace dependencies.</span>
+          </div>
+          <div class="vis-btn-group">
+            <button class="vis-action-btn" type="button" data-action="highlight-er">TRACE RELATIONS</button>
           </div>
         </div>
 
-        <div class="er-model-container">
-          <div class="er-tables-grid">
-            
-    <div class="er-table-card" data-table-name="MOVIE" data-related-tables="MOVIE_PREREQUISITE">
-      <div class="er-table-header">
-        <span class="er-table-name">MOVIE</span>
-        <span class="er-table-type">CORE ENTITY</span>
-      </div>
-      <div class="er-columns-list">
-        
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key pk">PK</span>
-        <span class="er-col-name">id</span>
-      </div>
-      <span class="er-col-type">UUID</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key uk">UK</span>
-        <span class="er-col-name">title</span>
-      </div>
-      <span class="er-col-type">varchar(255)</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">releaseYear</span>
-      </div>
-      <span class="er-col-type">int</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">runtime</span>
-      </div>
-      <span class="er-col-type">int (1-300 mins)</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">watched</span>
-      </div>
-      <span class="er-col-type">boolean (default false)</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">createdAt</span>
-      </div>
-      <span class="er-col-type">datetime</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">updatedAt</span>
-      </div>
-      <span class="er-col-type">datetime</span>
-    </div>
-  
-      </div>
-    </div>
-  ,
-    <div class="er-table-card" data-table-name="MOVIE_PREREQUISITE" data-related-tables="MOVIE">
-      <div class="er-table-header">
-        <span class="er-table-name">MOVIE_PREREQUISITE</span>
-        <span class="er-table-type">JUNCTION GRAPH</span>
-      </div>
-      <div class="er-columns-list">
-        
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key pk, fk">PK, FK</span>
-        <span class="er-col-name">movieId</span>
-      </div>
-      <span class="er-col-type">UUID</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key pk, fk">PK, FK</span>
-        <span class="er-col-name">prerequisiteId</span>
-      </div>
-      <span class="er-col-type">UUID</span>
-    </div>
-  
-      </div>
-    </div>
-  ,
-    <div class="er-table-card" data-table-name="CINEMA" data-related-tables="BUNDLE_QUOTE">
-      <div class="er-table-header">
-        <span class="er-table-name">CINEMA</span>
-        <span class="er-table-type">CORE ENTITY</span>
-      </div>
-      <div class="er-columns-list">
-        
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key pk">PK</span>
-        <span class="er-col-name">id</span>
-      </div>
-      <span class="er-col-type">UUID</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key uk">UK</span>
-        <span class="er-col-name">name</span>
-      </div>
-      <span class="er-col-type">varchar(255)</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">bundleSizes</span>
-      </div>
-      <span class="er-col-type">int[] (1-10 sizes)</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">createdAt</span>
-      </div>
-      <span class="er-col-type">datetime</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">updatedAt</span>
-      </div>
-      <span class="er-col-type">datetime</span>
-    </div>
-  
-      </div>
-    </div>
-  ,
-    <div class="er-table-card" data-table-name="BUNDLE_QUOTE" data-related-tables="CINEMA">
-      <div class="er-table-header">
-        <span class="er-table-name">BUNDLE_QUOTE</span>
-        <span class="er-table-type">CALCULATED VIEW</span>
-      </div>
-      <div class="er-columns-list">
-        
-    <div class="er-column-row">
-      <div class="er-col-left">
-        <span class="er-col-key fk">FK</span>
-        <span class="er-col-name">cinemaId</span>
-      </div>
-      <span class="er-col-type">UUID</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">groupSize</span>
-      </div>
-      <span class="er-col-type">int (1-10000)</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">optimalBundles</span>
-      </div>
-      <span class="er-col-type">varchar (e.g. 20x1, 9x2)</span>
-    </div>
-  
-
-    <div class="er-column-row">
-      <div class="er-col-left">
-        
-        <span class="er-col-name">isPossible</span>
-      </div>
-      <span class="er-col-type">boolean</span>
-    </div>
-  
-      </div>
-    </div>
-  
-          </div>
-
-          <div class="er-relations-bar">
-            <h4 class="er-relations-title">Relational Mappings &amp; Cardinality Constraints</h4>
-            <div class="er-relation-items">
-              
-    <div class="er-relation-pill" data-rel-between="MOVIE,MOVIE_PREREQUISITE">
-      <span>MOVIE ||--o{ MOVIE_PREREQUISITE : prerequisiteOf</span>
-      <span class="er-rel-cardinality">[1 : N]</span>
-    </div>
-  ,
-    <div class="er-relation-pill" data-rel-between="MOVIE,MOVIE_PREREQUISITE">
-      <span>MOVIE ||--o{ MOVIE_PREREQUISITE : requires</span>
-      <span class="er-rel-cardinality">[1 : N]</span>
-    </div>
-  ,
-    <div class="er-relation-pill" data-rel-between="CINEMA,BUNDLE_QUOTE">
-      <span>CINEMA ||--o{ BUNDLE_QUOTE : quotes</span>
-      <span class="er-rel-cardinality">[1 : N]</span>
-    </div>
-  
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- VIEW 3: PR & LIFECYCLE WORKFLOW -->
-      <div class="vis-view-panel" data-view-id="pr-workflow">
-        <div class="vis-controls-strip">
-          <div class="vis-hint">
-            <span>[PIPELINE] Interactive simulation of feature branch pull request, test gating, and automated deployment.</span>
-          </div>
-          <button class="vis-action-btn" type="button" data-action="simulate-pr">RUN PR SIMULATION</button>
-        </div>
-
-        <div class="pr-workflow-container">
-          <div class="pr-timeline-track">
-            
-    <div class="pr-stage-card" data-sim-command="git checkout -b feat/knapsack-optimization" data-sim-output="Branch feat/knapsack-optimization authored with unbounded knapsack DP solver">
-      <div class="pr-stage-num">STAGE 01</div>
-      <div class="pr-stage-title">Algorithmic Feature Development</div>
-      <div class="pr-stage-actor">Developer / TypeScript</div>
-      <span class="pr-stage-status-badge">READY</span>
-    </div>
-  ,
-    <div class="pr-stage-card" data-sim-command="npm test" data-sim-output="Passed: 16/16 test suites (Cycle detection, topological sort, knapsack DP)">
-      <div class="pr-stage-num">STAGE 02</div>
-      <div class="pr-stage-title">Vitest 16/16 Test Execution</div>
-      <div class="pr-stage-actor">Vitest Engine</div>
-      <span class="pr-stage-status-badge">READY</span>
-    </div>
-  ,
-    <div class="pr-stage-card" data-sim-command="npm run test:api" data-sim-output="Passed: All REST endpoint error contracts (409 CIRCULAR_DEPENDENCY) verified">
-      <div class="pr-stage-num">STAGE 03</div>
-      <div class="pr-stage-title">Supertest Contract Validation</div>
-      <div class="pr-stage-actor">Supertest / HTTP Runner</div>
-      <span class="pr-stage-status-badge">READY</span>
-    </div>
-  ,
-    <div class="pr-stage-card" data-sim-command="git push origin feat/knapsack-optimization" data-sim-output="Pushed feature branch to GitHub repository">
-      <div class="pr-stage-num">STAGE 04</div>
-      <div class="pr-stage-title">Git Commit & Remote Push</div>
-      <div class="pr-stage-actor">Git CLI / GitHub</div>
-      <span class="pr-stage-status-badge">READY</span>
-    </div>
-  ,
-    <div class="pr-stage-card" data-sim-command="Webhook received -> Container build initiated" data-sim-output="Render build completed: Vite static assets compiled, Node backend started">
-      <div class="pr-stage-num">STAGE 05</div>
-      <div class="pr-stage-title">Render CI/CD Webhook Trigger</div>
-      <div class="pr-stage-actor">Render Engine</div>
-      <span class="pr-stage-status-badge">READY</span>
-    </div>
-  ,
-    <div class="pr-stage-card" data-sim-command="curl -I https://doomsday-frontend.onrender.com" data-sim-output="Live cloud app verified: 200 OK, full test cases operational online">
-      <div class="pr-stage-num">STAGE 06</div>
-      <div class="pr-stage-title">Live Production Verification</div>
-      <div class="pr-stage-actor">Production Cloud URL</div>
-      <span class="pr-stage-status-badge">READY</span>
-    </div>
-  
-          </div>
-
-          <div class="pr-terminal-console">
-            <div class="terminal-header">
-              <div class="terminal-dots">
-                <span class="terminal-dot"></span>
-                <span class="terminal-dot"></span>
-                <span class="terminal-dot"></span>
-              </div>
-              <span class="terminal-title">PR CI/CD Execution Telemetry Log</span>
-            </div>
-            <div class="terminal-body">
-              <div class="terminal-line">
-                <span class="terminal-time">[READY]</span>
-                <span class="terminal-text info">Simulation idle. Click "RUN PR SIMULATION" to execute stage-by-stage automated pipeline.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- COMPLETE README DOCUMENTATION SECTION -->
-    <article class="case-readme" id="documentation">
-      <div class="case-system-heading">
-        <div>
-          <p class="case-kicker">REPOSITORY DOCUMENTATION <span>/ AUTHENTIC README SOURCE</span></p>
-          <h2>Complete Technical Manual.<br><em>Full System Architecture &amp; Implementation.</em></h2>
-        </div>
-        <p>Verbatim technical documentation transcribed from the official GitHub repository README, structured for technical audit.</p>
-      </div>
-
-      <h2 class="readme-title">Doomsday Ready</h2>
-<blockquote class="readme-blockquote"><p>**Blinto Talent Accelerator 2027 — Full-Stack Developer Internship Assessment**</p></blockquote>
-<blockquote class="readme-blockquote"><p>A full-stack web application designed for Marvel Cinematic Universe (MCU) fans to plan their rewatch ahead of *Avengers: Doomsday* and optimize opening-night watch-party seat bundles.</p></blockquote>
-<hr class="readme-divider">
-<h2 class="readme-section-title">Live Application & Access Links</h2>
-<div class="readme-table-wrap"><table class="readme-table">
-<thead><tr><th>Environment</th><th>Access Link</th><th>Description</th></tr></thead><tbody>
-<tr><td>**Live Cloud Demo (Render)**</td><td>**[https://doomsday-frontend.onrender.com](https://doomsday-frontend.onrender.com)**</td><td>**Hosted 24/7 online.** Anyone can open this link directly in their browser or mobile device with zero setup.</td></tr>
-<tr><td>**Local Docker (Frontend)**</td><td>**[http://localhost:5173](http://localhost:5173)** or **[http://127.0.0.1:5173](http://127.0.0.1:5173)**</td><td>Accessible on your computer after running <code>docker compose up</code>.</td></tr>
-<tr><td>**Local Docker (Backend API)**</td><td>**[http://localhost:5000/api](http://localhost:5000/api)**</td><td>REST API endpoints for movies, rewatch ordering, and cinemas.</td></tr>
-<tr><td>🩺 **Backend Healthcheck**</td><td>**[http://localhost:5000/health](http://localhost:5000/health)**</td><td>Instant API health verification (<code>{"status":"ok"}</code>).</td></tr>
-</tbody></table></div>
-<hr class="readme-divider">
-<h2 class="readme-section-title">Table of Contents</h2>
-<li class="readme-list-item">[Project Overview](#-project-overview)</li>
-<li class="readme-list-item">[Rules & AI Disclosure](#-rules--ai-disclosure)</li>
-<li class="readme-list-item">[Data Model & Architecture (Bonus)](#-data-model--architecture-bonus)</li>
-<li class="readme-list-item">[Custom Core Algorithms](#-custom-core-algorithms)</li>
-<li class="readme-list-item">[1. Cycle Detection & Rewatch Order (Feature 1)](#1-cycle-detection--rewatch-order-feature-1)</li>
-<li class="readme-list-item">[2. Minimum Seat Bundle Optimizer (Feature 2)](#2-minimum-seat-bundle-optimizer-feature-2)</li>
-<li class="readme-list-item">[API Reference](#-api-reference)</li>
-<li class="readme-list-item">[Frontend Views (Feature 3)](#-frontend-views-feature-3)</li>
-<li class="readme-list-item">[Quick Start Guide](#-quick-start-guide)</li>
-<li class="readme-list-item">[Option A: One-Command Start via Docker Compose (Bonus)](#option-a-one-command-start-via-docker-compose-bonus)</li>
-<li class="readme-list-item">[Option B: Local Development Setup](#option-b-local-development-setup)</li>
-<li class="readme-list-item">[Running Automated Tests](#-running-automated-tests)</li>
-<li class="readme-list-item">[Design Decisions & Assumptions](#-design-decisions--assumptions)</li>
-<hr class="readme-divider">
-<h2 class="readme-section-title">Project Overview</h2>
-<p class="readme-text">MCU movies frequently build on previous installments, creating a complex dependency graph. As *Avengers: Doomsday* approaches, fans need an exact roadmap of which movies to rewatch and in what order. Simultaneously, cinemas sell opening-night tickets only in fixed bundle sizes (e.g., bundles of 2, 5, or 6, 9, 20 seats). Fans need to determine the fewest bundles to purchase so that everyone in their group gets a seat without paying for empty chairs.</p>
-<h3 class="readme-section-title">What was built:</h3>
-<p class="readme-text">1. <strong>Feature 1: Movies & Rewatch Order</strong></p>
-<li class="readme-list-item">CRUD operations for movies with runtime (1–300 mins), release year, and watch status.</li>
-<li class="readme-list-item">Self-dependency and transitive circular dependency prevention returning HTTP <code>409 CIRCULAR_DEPENDENCY</code>.</li>
-<li class="readme-list-item">Custom topological sort computing the exact prerequisite watch order, watched count, and unwatched runtime in minutes.</li>
-<p class="readme-text">2. <strong>Feature 2: Cinemas & Watch-Party Booking</strong></p>
-<li class="readme-list-item">CRUD operations for cinemas with customizable opening-night seat bundle sizes (1–10 bundles, 1–500 seats each).</li>
-<li class="readme-list-item">Custom minimum coin-change (unbounded knapsack) dynamic programming algorithm returning the optimal bundle breakdown or <code>"Not possible"</code> if no exact match exists.</li>
-<p class="readme-text">3. <strong>Feature 3: React Frontend</strong></p>
-<li class="readme-list-item">Three dedicated interactive views: *Movies*, *Rewatch Plan*, and *Watch-Party Booking*.</li>
-<p class="readme-text">4. <strong>DevOps & Bonuses</strong>:</p>
-<li class="readme-list-item">Single-command startup with Docker Compose (<code>docker compose up</code>).</li>
-<li class="readme-list-item">PostgreSQL 16 database with Prisma ORM.</li>
-<li class="readme-list-item">Comprehensive test suite covering all cases from the challenge specification.</li>
-<hr class="readme-divider">
-<h2 class="readme-section-title">Rules & AI Disclosure</h2>
-<p class="readme-text">As required by the assessment guidelines:</p>
-<p class="readme-text">1. <strong>Rule Compliance</strong>: The logic for <strong>Feature 1 (Cycle Detection & Topological Sort)</strong> and <strong>Feature 2 (Unbounded Knapsack / Minimum Bundle Solver)</strong> was authored entirely from scratch without using third-party graph solvers, topological sort libraries, or knapsack/linear programming packages.</p>
-<p class="readme-text">2. <strong>AI Tool Transparency</strong>:</p>
-<li class="readme-list-item"><strong>Tool Used</strong>: Google Antigravity / Gemini assistant.</li>
-<li class="readme-list-item"><strong>How it was used</strong>: Assisted in project structure scaffolding, drafting TypeScript types, generating Tailwind styling components, setting up multi-stage Dockerfiles, and reviewing edge case unit tests.</li>
-<li class="readme-list-item"><strong>Verification</strong>: Every algorithmic routine, database transaction, and API endpoint was verified against the challenge specification test cases.</li>
-<hr class="readme-divider">
-<h2 class="readme-section-title">Data Model & Architecture (Bonus)</h2>
-<h3 class="readme-section-title">Entity-Relationship Diagram (ERD)</h3>
-<div class="readme-code-block">
-          <div class="readme-code-header"><span>MERMAID</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
-          <pre><code>erDiagram
+        <div class="mermaid-diagram-stage">
+          <div class="mermaid">
+erDiagram
     MOVIE ||--o{ MOVIE_PREREQUISITE : "is required by (prerequisiteOf)"
     MOVIE ||--o{ MOVIE_PREREQUISITE : "requires (prerequisites)"
     
@@ -688,43 +154,151 @@
         int[] bundleSizes "Available bundle sizes (1-10 sizes, 1-500 seats)"
         datetime createdAt
         datetime updatedAt
-    }</code></pre>
+    }
+          </div>
         </div>
-<h3 class="readme-section-title">System Architecture</h3>
-<div class="readme-code-block">
-          <div class="readme-code-header"><span>MERMAID</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
-          <pre><code>flowchart TD
-    Client["React Frontend (Vite + Tailwind CSS)\nhttp://localhost:3000"]
-    Nginx["Nginx Reverse Proxy\n(Handles /api routes)"]
-    API["Express.js + TypeScript API\nhttp://localhost:5000"]
-    Algo1["Feature 1 Algorithm\nCustom Topological Sort & Cycle Detection"]
-    Algo2["Feature 2 Algorithm\nCustom Min-Bundle Dynamic Programming"]
-    DB[(PostgreSQL 16 Database\nPrisma ORM)]
 
-    Client --&gt;|HTTP/REST| Nginx
-    Nginx --&gt;|Proxy| API
-    API --&gt; Algo1
-    API --&gt; Algo2
-    API --&gt;|Prisma Client| DB</code></pre>
+        <div class="diagram-telemetry-strip" data-telemetry-for="er-model">
+          <span class="telemetry-badge">SCHEMA TELEMETRY</span>
+          <span class="telemetry-status">ACID relational schema verified. Entity keys, attributes, and foreign keys active.</span>
         </div>
+      </div>
+
+      <!-- VIEW 3: PR & LIFECYCLE WORKFLOW -->
+      <div class="vis-view-panel" data-view-id="pr-workflow">
+        <div class="vis-controls-strip">
+          <div class="vis-hint">
+            <span>[PR WORKFLOW]</span>
+            <span>Exact sequence diagram from development to production deployment. Click to step through pipeline.</span>
+          </div>
+          <div class="vis-btn-group">
+            <button class="vis-action-btn" type="button" data-action="play-sequence">PLAY PR SEQUENCE</button>
+            <button class="vis-action-btn" type="button" data-action="reset-sequence">RESET</button>
+          </div>
+        </div>
+
+        <div class="mermaid-diagram-stage">
+          <div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor Dev as Developer
+    participant Test as Vitest Runner (16/16)
+    participant Git as Git Version Control
+    participant GitHub as Remote GitHub Repo
+    participant Render as Render CI/CD
+    participant Live as Live Cloud Demo
+
+    Dev->>Test: Author algorithms & run Vitest
+    Test-->>Dev: 16/16 test suites passing
+    Dev->>Git: git commit -m "feat: knapsack & cycle detection"
+    Git->>GitHub: git push origin feat/knapsack
+    GitHub->>Render: Webhook Auto-Deploy Event
+    Render->>Render: Multi-stage Docker Container Build
+    Render->>Live: Deploy to https://doomsday-frontend.onrender.com
+    Live-->>Dev: Live cloud verification confirmed
+          </div>
+        </div>
+
+        <div class="diagram-telemetry-strip" data-telemetry-for="pr-workflow">
+          <span class="telemetry-badge">PIPELINE TELEMETRY</span>
+          <span class="telemetry-status">Click "PLAY PR SEQUENCE" to execute step-by-step automated verification trace.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLETE AUTHENTIC README DOCUMENTATION -->
+    <article class="case-readme" id="documentation">
+      <h1 class="readme-title">Doomsday Ready</h1>
+<blockquote class="readme-blockquote"><p><strong>Blinto Talent Accelerator 2027 — Full-Stack Developer Internship Assessment</strong></p></blockquote>
+<blockquote class="readme-blockquote"><p>A full-stack web application designed for Marvel Cinematic Universe (MCU) fans to plan their rewatch ahead of *Avengers: Doomsday* and optimize opening-night watch-party seat bundles.</p></blockquote>
+<hr class="readme-divider">
+<h2 class="readme-section-title">Live Application & Access Links</h2>
+<div class="readme-table-wrap"><table class="readme-table">
+<thead><tr><th>Environment</th><th>Access Link</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>Live Cloud Demo (Render)</strong></td><td><strong><a href="https://doomsday-frontend.onrender.com" target="_blank" rel="noopener">https://doomsday-frontend.onrender.com</a></strong></td><td><strong>Hosted 24/7 online.</strong> Anyone can open this link directly in their browser or mobile device with zero setup.</td></tr>
+<tr><td><strong>Local Docker (Frontend)</strong></td><td><strong><a href="http://localhost:5173" target="_blank" rel="noopener">http://localhost:5173</a></strong> or <strong><a href="http://127.0.0.1:5173" target="_blank" rel="noopener">http://127.0.0.1:5173</a></strong></td><td>Accessible on your computer after running <code>docker compose up</code>.</td></tr>
+<tr><td><strong>Local Docker (Backend API)</strong></td><td><strong><a href="http://localhost:5000/api" target="_blank" rel="noopener">http://localhost:5000/api</a></strong></td><td>REST API endpoints for movies, rewatch ordering, and cinemas.</td></tr>
+<tr><td>🩺 <strong>Backend Healthcheck</strong></td><td><strong><a href="http://localhost:5000/health" target="_blank" rel="noopener">http://localhost:5000/health</a></strong></td><td>Instant API health verification (<code>{"status":"ok"}</code>).</td></tr>
+</tbody></table></div>
+<hr class="readme-divider">
+<h2 class="readme-section-title">Table of Contents</h2>
+<ul class="readme-list">
+<li class="readme-list-item"><a href="#-project-overview" target="_blank" rel="noopener">Project Overview</a></li>
+<li class="readme-list-item"><a href="#-rules--ai-disclosure" target="_blank" rel="noopener">Rules & AI Disclosure</a></li>
+<li class="readme-list-item"><a href="#-data-model--architecture-bonus" target="_blank" rel="noopener">Data Model & Architecture (Bonus)</a></li>
+<li class="readme-list-item"><a href="#-custom-core-algorithms" target="_blank" rel="noopener">Custom Core Algorithms</a></li>
+<li class="readme-list-item"><a href="#1-cycle-detection--rewatch-order-feature-1" target="_blank" rel="noopener">1. Cycle Detection & Rewatch Order (Feature 1)</a></li>
+<li class="readme-list-item"><a href="#2-minimum-seat-bundle-optimizer-feature-2" target="_blank" rel="noopener">2. Minimum Seat Bundle Optimizer (Feature 2)</a></li>
+<li class="readme-list-item"><a href="#-api-reference" target="_blank" rel="noopener">API Reference</a></li>
+<li class="readme-list-item"><a href="#-frontend-views-feature-3" target="_blank" rel="noopener">Frontend Views (Feature 3)</a></li>
+<li class="readme-list-item"><a href="#-quick-start-guide" target="_blank" rel="noopener">Quick Start Guide</a></li>
+<li class="readme-list-item"><a href="#option-a-one-command-start-via-docker-compose-bonus" target="_blank" rel="noopener">Option A: One-Command Start via Docker Compose (Bonus)</a></li>
+<li class="readme-list-item"><a href="#option-b-local-development-setup" target="_blank" rel="noopener">Option B: Local Development Setup</a></li>
+<li class="readme-list-item"><a href="#-running-automated-tests" target="_blank" rel="noopener">Running Automated Tests</a></li>
+<li class="readme-list-item"><a href="#-design-decisions--assumptions" target="_blank" rel="noopener">Design Decisions & Assumptions</a></li>
+</ul>
+<hr class="readme-divider">
+<h2 class="readme-section-title">Project Overview</h2>
+<p class="readme-text">MCU movies frequently build on previous installments, creating a complex dependency graph. As *Avengers: Doomsday* approaches, fans need an exact roadmap of which movies to rewatch and in what order. Simultaneously, cinemas sell opening-night tickets only in fixed bundle sizes (e.g., bundles of 2, 5, or 6, 9, 20 seats). Fans need to determine the fewest bundles to purchase so that everyone in their group gets a seat without paying for empty chairs.</p>
+<h3 class="readme-sub-title">What was built:</h3>
+<p class="readme-text">1. <strong>Feature 1: Movies & Rewatch Order</strong></p>
+<ul class="readme-list">
+<li class="readme-list-item">CRUD operations for movies with runtime (1–300 mins), release year, and watch status.</li>
+<li class="readme-list-item">Self-dependency and transitive circular dependency prevention returning HTTP <code>409 CIRCULAR_DEPENDENCY</code>.</li>
+<li class="readme-list-item">Custom topological sort computing the exact prerequisite watch order, watched count, and unwatched runtime in minutes.</li>
+</ul>
+<p class="readme-text">2. <strong>Feature 2: Cinemas & Watch-Party Booking</strong></p>
+<ul class="readme-list">
+<li class="readme-list-item">CRUD operations for cinemas with customizable opening-night seat bundle sizes (1–10 bundles, 1–500 seats each).</li>
+<li class="readme-list-item">Custom minimum coin-change (unbounded knapsack) dynamic programming algorithm returning the optimal bundle breakdown or <code>"Not possible"</code> if no exact match exists.</li>
+</ul>
+<p class="readme-text">3. <strong>Feature 3: React Frontend</strong></p>
+<ul class="readme-list">
+<li class="readme-list-item">Three dedicated interactive views: *Movies*, *Rewatch Plan*, and *Watch-Party Booking*.</li>
+</ul>
+<p class="readme-text">4. <strong>DevOps & Bonuses</strong>:</p>
+<ul class="readme-list">
+<li class="readme-list-item">Single-command startup with Docker Compose (<code>docker compose up</code>).</li>
+<li class="readme-list-item">PostgreSQL 16 database with Prisma ORM.</li>
+<li class="readme-list-item">Comprehensive test suite covering all cases from the challenge specification.</li>
+</ul>
+<hr class="readme-divider">
+<h2 class="readme-section-title">Rules & AI Disclosure</h2>
+<p class="readme-text">As required by the assessment guidelines:</p>
+<p class="readme-text">1. <strong>Rule Compliance</strong>: The logic for <strong>Feature 1 (Cycle Detection & Topological Sort)</strong> and <strong>Feature 2 (Unbounded Knapsack / Minimum Bundle Solver)</strong> was authored entirely from scratch without using third-party graph solvers, topological sort libraries, or knapsack/linear programming packages.</p>
+<p class="readme-text">2. <strong>AI Tool Transparency</strong>:</p>
+<ul class="readme-list">
+<li class="readme-list-item"><strong>Tool Used</strong>: Google Antigravity / Gemini assistant.</li>
+<li class="readme-list-item"><strong>How it was used</strong>: Assisted in project structure scaffolding, drafting TypeScript types, generating Tailwind styling components, setting up multi-stage Dockerfiles, and reviewing edge case unit tests.</li>
+<li class="readme-list-item"><strong>Verification</strong>: Every algorithmic routine, database transaction, and API endpoint was verified against the challenge specification test cases.</li>
+</ul>
+<hr class="readme-divider">
+<h2 class="readme-section-title">Data Model & Architecture (Bonus)</h2>
+<h3 class="readme-sub-title">Entity-Relationship Diagram (ERD)</h3>
+<h3 class="readme-sub-title">System Architecture</h3>
 <hr class="readme-divider">
 <h2 class="readme-section-title">Custom Core Algorithms</h2>
-<h3 class="readme-section-title">1. Cycle Detection & Rewatch Order (Feature 1)</h3>
+<h3 class="readme-sub-title">1. Cycle Detection & Rewatch Order (Feature 1)</h3>
 <p class="readme-text">Located in <a href="backend/src/algorithms/rewatchOrder.ts" target="_blank" rel="noopener"><code>backend/src/algorithms/rewatchOrder.ts</code></a>.</p>
+<ul class="readme-list">
 <li class="readme-list-item"><strong>Circular Dependency Detection</strong>:</li>
 <li class="readme-list-item">When creating or updating a movie's prerequisites:</li>
+</ul>
 <p class="readme-text">1. Checks for immediate self-dependencies (<code>movieId === prereqId</code>).</p>
 <p class="readme-text">2. Performs directed graph reachability via BFS from each proposed prerequisite to detect transitive cycles back to <code>movieId</code>.</p>
 <p class="readme-text">3. Runs a three-color depth-first search (<code>0: unvisited</code>, <code>1: visiting</code>, <code>2: visited</code>) across the temporary proposed graph to ensure no back-edges exist.</p>
 <p class="readme-text">4. Rejects any violation with HTTP <code>409 CIRCULAR_DEPENDENCY</code>.</p>
+<ul class="readme-list">
 <li class="readme-list-item"><strong>Topological Rewatch Order</strong>:</li>
 <li class="readme-list-item">Given target movie <code>T</code>:</li>
+</ul>
 <p class="readme-text">1. Transitive traversal via BFS collects all prerequisite dependencies, excluding <code>T</code>.</p>
 <p class="readme-text">2. Constructs the prerequisite subgraph and computes in-degrees for each movie within the subgraph (where in-degree represents unmet prerequisites in the watch order).</p>
 <p class="readme-text">3. Executes <strong>Kahn's Algorithm</strong> with a priority queue (sorted by release year and title for deterministic chronological order) to yield the exact sequence where every movie appears strictly after all its prerequisites.</p>
 <p class="readme-text">4. Calculates total watched movies and remaining unwatched runtime in minutes.</p>
-<h3 class="readme-section-title">2. Minimum Seat Bundle Optimizer (Feature 2)</h3>
+<h3 class="readme-sub-title">2. Minimum Seat Bundle Optimizer (Feature 2)</h3>
 <p class="readme-text">Located in <a href="backend/src/algorithms/bookingQuote.ts" target="_blank" rel="noopener"><code>backend/src/algorithms/bookingQuote.ts</code></a>.</p>
+<ul class="readme-list">
 <li class="readme-list-item"><strong>Unbounded Knapsack / Minimum Coin Change DP</strong>:</li>
 <li class="readme-list-item">Given cinema bundle sizes $S = \{s_1, s_2, \dots, s_k\}$ and group size $N \in [1, 10000]$:</li>
 <li class="readme-list-item">Maintains <code>dp[w]</code> representing the minimum number of bundles needed for exact seat count $w$.</li>
@@ -733,6 +307,7 @@
 <li class="readme-list-item">Time Complexity: $O(N \cdot |S|) \le 10,000 \times 10 = 100,000$ operations (executes in $< 2$ milliseconds).</li>
 <li class="readme-list-item">If <code>dp[N] == INF</code>, returns <code>{ possible: false, formatted: "Not possible" }</code>.</li>
 <li class="readme-list-item">Otherwise, backtracks through <code>parent</code> to reconstruct the exact count of each bundle size in descending order (e.g., <code>4 bundles: 20 × 1, 9 × 2, 6 × 1</code>).</li>
+</ul>
 <hr class="readme-divider">
 <h2 class="readme-section-title">API Reference</h2>
 <p class="readme-text">Base URL: <code>http://localhost:5000/api</code></p>
@@ -746,10 +321,10 @@
 <tr><td><code>GET</code></td><td><code>/api/cinemas</code></td><td>List all available cinemas</td></tr>
 <tr><td><code>GET</code></td><td><code>/api/cinemas/:id/booking?groupSize=N</code></td><td>Calculate minimum bundle booking quote</td></tr>
 </tbody></table></div>
-<h3 class="readme-section-title">Example Responses</h3>
-<h4 class="readme-sub-title">Rewatch Order (`GET /api/movies/:id/rewatch-order`):</h4>
+<h3 class="readme-sub-title">Example Responses</h3>
+<h4 class="readme-h4">Rewatch Order (`GET /api/movies/:id/rewatch-order`):</h4>
 <div class="readme-code-block">
-          <div class="readme-code-header"><span>JSON</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+          <div class="readme-code-header"><span>JSON</span><button class="copy-code-btn" type="button">Copy</button></div>
           <pre><code>{
   "targetMovie": {
     "id": "e4b2d...",
@@ -771,9 +346,9 @@
   "unwatchedRuntime": 607
 }</code></pre>
         </div>
-<h4 class="readme-sub-title">Booking Quote (`GET /api/cinemas/:id/booking?groupSize=44`):</h4>
+<h4 class="readme-h4">Booking Quote (`GET /api/cinemas/:id/booking?groupSize=44`):</h4>
 <div class="readme-code-block">
-          <div class="readme-code-header"><span>JSON</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+          <div class="readme-code-header"><span>JSON</span><button class="copy-code-btn" type="button">Copy</button></div>
           <pre><code>{
   "cinemaId": "c1...",
   "cinemaName": "Avengers Campus Theater",
@@ -791,48 +366,58 @@
 <hr class="readme-divider">
 <h2 class="readme-section-title">Frontend Views (Feature 3)</h2>
 <p class="readme-text">1. <strong>Movies View</strong>:</p>
+<ul class="readme-list">
 <li class="readme-list-item">Browse the full catalog of MCU films.</li>
 <li class="readme-list-item">Interactive watched checkboxes with instant optimistic updates.</li>
 <li class="readme-list-item">Modal to add new movies and edit existing prerequisites with real-time cycle detection warnings.</li>
+</ul>
 <p class="readme-text">2. <strong>Rewatch Plan View</strong>:</p>
+<ul class="readme-list">
 <li class="readme-list-item">Select any target movie (defaults to *Avengers: Doomsday*).</li>
 <li class="readme-list-item">Summary stat cards displaying prerequisite count, watched count, and remaining unwatched runtime in hours and minutes.</li>
 <li class="readme-list-item">Animated visual progress bar (e.g. <code>4 of 7 watched (57%)</code>).</li>
 <li class="readme-list-item">Chronological and topologically ordered list of movies with step badges (<code>#1</code>, <code>#2</code>, <code>#3</code>...).</li>
+</ul>
 <p class="readme-text">3. <strong>Watch-Party Booking View</strong>:</p>
+<ul class="readme-list">
 <li class="readme-list-item">Pick a cinema and enter any party size from 1 to 10,000.</li>
 <li class="readme-list-item">One-click presets for sample test cases (6, 11, 44, 7, etc.).</li>
 <li class="readme-list-item">Visual breakdown cards showing bundle counts and verification of exact seat counts.</li>
+</ul>
 <hr class="readme-divider">
 <h2 class="readme-section-title">Quick Start Guide</h2>
-<h3 class="readme-section-title">Option A: One-Command Start via Docker Compose (Bonus)</h3>
+<h3 class="readme-sub-title">Option A: One-Command Start via Docker Compose (Bonus)</h3>
 <p class="readme-text">Ensure Docker Desktop is running on your machine, then run:</p>
 <div class="readme-code-block">
-          <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+          <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn" type="button">Copy</button></div>
           <pre><code>docker compose up --build</code></pre>
         </div>
 <p class="readme-text">This single command will:</p>
 <p class="readme-text">1. Spin up a <strong>PostgreSQL 16</strong> database container with health checks.</p>
 <p class="readme-text">2. Build and start the <strong>Express backend API</strong> on port <code>5000</code> (automatically runs database migrations and seeds initial MCU movies and cinemas).</p>
 <p class="readme-text">3. Build and serve the <strong>React frontend</strong> via Nginx on port <code>5173</code>.</p>
-<h4 class="readme-sub-title">How to Open in Your Browser (Local Machine):</h4>
+<h4 class="readme-h4">How to Open in Your Browser (Local Machine):</h4>
 <p class="readme-text">Once the command finishes starting the containers, copy and paste either of these links into your web browser:</p>
-<li class="readme-list-item"><strong>[http://localhost:5173](http://localhost:5173)</strong></li>
-<li class="readme-list-item"><strong>[http://127.0.0.1:5173](http://127.0.0.1:5173)</strong></li>
+<ul class="readme-list">
+<li class="readme-list-item"><strong><a href="http://localhost:5173" target="_blank" rel="noopener">http://localhost:5173</a></strong></li>
+<li class="readme-list-item"><strong><a href="http://127.0.0.1:5173" target="_blank" rel="noopener">http://127.0.0.1:5173</a></strong></li>
+</ul>
 <p class="readme-text">*(Alternatively, in the <strong>Docker Desktop</strong> application under the "Containers" list, click the blue <strong><code>5173:80</code></strong> port link next to <code>doomsday_frontend</code> to launch it immediately).*</p>
 <p class="readme-text">To stop all local containers:</p>
 <div class="readme-code-block">
-          <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+          <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn" type="button">Copy</button></div>
           <pre><code>docker compose down</code></pre>
         </div>
 <hr class="readme-divider">
-<h3 class="readme-section-title">Option B: Local Development Setup</h3>
-<h4 class="readme-sub-title">1. Prerequisites</h4>
+<h3 class="readme-sub-title">Option B: Local Development Setup</h3>
+<h4 class="readme-h4">1. Prerequisites</h4>
+<ul class="readme-list">
 <li class="readme-list-item">Node.js v20+</li>
 <li class="readme-list-item">PostgreSQL running locally on port 5432</li>
-<h4 class="readme-sub-title">2. Backend Setup</h4>
+</ul>
+<h4 class="readme-h4">2. Backend Setup</h4>
 <div class="readme-code-block">
-          <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+          <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn" type="button">Copy</button></div>
           <pre><code>cd backend
 npm install
 
@@ -847,9 +432,9 @@ npx tsx prisma/seed.ts
 npm run dev</code></pre>
         </div>
 <p class="readme-text">Backend will be live at <code>http://localhost:5000</code>.</p>
-<h4 class="readme-sub-title">3. Frontend Setup</h4>
+<h4 class="readme-h4">3. Frontend Setup</h4>
 <div class="readme-code-block">
-          <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+          <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn" type="button">Copy</button></div>
           <pre><code>cd frontend
 npm install
 
@@ -860,12 +445,14 @@ npm run dev</code></pre>
 <hr class="readme-divider">
 <h2 class="readme-section-title">Running Automated Tests</h2>
 <p class="readme-text">A comprehensive test suite is included in <code>backend/src/tests/</code> using Vitest and Supertest:</p>
+<ul class="readme-list">
 <li class="readme-list-item"><code>rewatchOrder.test.ts</code>: Validates self-dependency prevention, transitive cycle detection (<code>409 CIRCULAR_DEPENDENCY</code>), and topological watch ordering across all sample cases.</li>
 <li class="readme-list-item"><code>bookingQuote.test.ts</code>: Validates the minimum bundle knapsack solver across all sample bundle combinations (<code>[1, 3, 4] -> 6</code>, <code>[2, 5] -> 11</code>, <code>[6, 9, 20] -> 44</code>, <code>[4, 6] -> 7 (Not possible)</code>), plus large group sizes up to 10,000.</li>
 <li class="readme-list-item"><code>api.test.ts</code>: Integration contract tests for all REST endpoints.</li>
+</ul>
 <p class="readme-text">To run the tests:</p>
 <div class="readme-code-block">
-          <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+          <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn" type="button">Copy</button></div>
           <pre><code>cd backend
 npm test</code></pre>
         </div>
