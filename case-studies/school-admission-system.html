@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script id="shafin-motion-mode-init">(function(){try{var m=localStorage.getItem('shafin-motion-mode')||localStorage.getItem('promit-motion-mode');if(m==='full'&&window.matchMedia('(min-width: 701px) and (hover: hover) and (pointer: fine)').matches)document.documentElement.dataset.motionMode='full';}catch(e){}})();</script>
+  <script src="/assets/js/motion-preference.js" defer></script>
+  <meta name="theme-color" content="#0b0c0d">
+  <script id="shafin-light-theme-init">(function(){try{var t=localStorage.getItem('shafin-theme')||localStorage.getItem('promit-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m&&document.documentElement.dataset.theme==='light')m.setAttribute('content','#f5f4ed');}catch(e){}})();</script>
+  <script>if (new URLSearchParams(location.search).has("overlay")) document.documentElement.classList.add("case-in-overlay");</script>
+  <title>Concurrency-Safe School Admission System | Rafiul Hasan Shafin</title>
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/case-study.css">
+  <link rel="stylesheet" href="../assets/css/refined.css">
+  <link rel="stylesheet" href="../assets/css/quality-fixes.css">
+  <link rel="stylesheet" href="../assets/css/case-overlay-frame.css">
+  <link rel="stylesheet" href="../assets/css/smooth-parallax.css">
+  <link rel="stylesheet" href="../assets/css/light-theme-overhaul.css">
+  <link rel="stylesheet" href="../assets/css/lenis.css">
+  <link rel="stylesheet" href="../assets/css/motion-preference.css">
+  <link rel="stylesheet" href="../assets/css/target-cursor.css">
+  
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/smooth-parallax.js" defer></script>
+  <script src="/assets/vendor/lenis.min.js" defer></script>
+  <script src="/assets/js/smooth-scroll.js" defer></script>
+  <script src="../assets/js/target-cursor.js" defer></script>
+
+  <meta name="author" content="Rafiul Hasan Shafin">
+  <meta name="description" content="A high-concurrency admission platform engineered with ASP.NET Core Web API, React, and PostgreSQL, preventing double-bookings with row-level locks and transactional integrity.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://shafin.dev/case-studies/school-admission-system.html">
+  <meta property="og:site_name" content="Rafiul Hasan Shafin Portfolio">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Concurrency-Safe School Admission System | Rafiul Hasan Shafin">
+  <meta property="og:description" content="A high-concurrency admission platform engineered with ASP.NET Core Web API, React, and PostgreSQL, preventing double-bookings with row-level locks and transactional integrity.">
+  <meta property="og:url" content="https://shafin.dev/case-studies/school-admission-system.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Concurrency-Safe School Admission System | Rafiul Hasan Shafin">
+  <meta name="twitter:description" content="A high-concurrency admission platform engineered with ASP.NET Core Web API, React, and PostgreSQL, preventing double-bookings with row-level locks and transactional integrity.">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="case-nav">
+    <a class="wordmark" href="../" aria-label="Rafiul Hasan Shafin home"><span class="mark">S</span><span>shafin<span class="dot">.</span></span></a>
+    <nav class="case-nav-links" aria-label="Case study navigation">
+      <a href="../#work">Selected work</a>
+      <a href="../#about">Profile</a>
+      <a href="mailto:rafiulshafin007@gmail.com">Contact ↗</a>
+    </nav>
+  </header>
+  <aside class="scroll-rail" aria-hidden="true">
+    <div class="rail-percent"><span id="rail-percent">000</span><small>%</small></div>
+    <div class="rail-chapter" data-chapter="overview">OVERVIEW</div>
+    <div class="rail-chapter" data-chapter="architecture">ARCHITECTURE</div>
+    <div class="rail-chapter" data-chapter="concurrency">CONCURRENCY</div>
+    <div class="rail-chapter" data-chapter="outcomes">VERIFICATION</div>
+    <div class="rail-scale">
+      <span class="rail-tick tick-0"><i></i><b>0</b></span>
+      <span class="rail-tick tick-20"><i></i><b>20</b></span>
+      <span class="rail-tick tick-40"><i></i><b>40</b></span>
+      <span class="rail-tick tick-60"><i></i><b>60</b></span>
+      <span class="rail-tick tick-80"><i></i><b>80</b></span>
+      <span class="rail-tick tick-100"><i></i><b>100</b></span>
+      <div class="rail-track"><div class="rail-fill"></div><span class="rail-thumb"></span></div>
+    </div>
+  </aside>
+  <main id="main" class="case-shell">
+    <section class="case-hero" id="overview" data-section="overview">
+      <p class="case-kicker">CASE 01 / CONCURRENCY &amp; BACKEND ARCHITECTURE <span>/ FULL TECHNICAL SPEC</span></p>
+      <div class="case-hero-grid">
+        <div>
+          <h1>Eliminate race conditions in <em>high-demand reservations.</em></h1>
+          <div class="case-meta">
+            <span>MY ROLE <b>Lead Full-Stack Engineer</b></span>
+            <span>STACK <b>ASP.NET Core · React · PostgreSQL · Docker</b></span>
+            <span>REPO <b><a href="https://github.com/rafiulshafin" target="_blank" rel="noopener" style="color:var(--accent);">GitHub Source ↗</a></b></span>
+          </div>
+        </div>
+        <p class="case-deck">During student enrollment peaks, concurrent users compete for limited seats. This platform maintains transactional consistency across multiple backend instances using pessimistic row locking, automated expiration workers, and dual-layer test suites.</p>
+      </div>
+    </section>
+
+    <div class="case-stats">
+      <div class="case-stat"><strong>0% Double Booking</strong><span>PostgreSQL row-level locking (SELECT ... FOR UPDATE) eliminated race conditions under high concurrent simulation.</span></div>
+      <div class="case-stat"><strong>2 Backend Replicas</strong><span>Load-balanced with Nginx over one centralized PostgreSQL cluster with complete seat count synchronization.</span></div>
+      <div class="case-stat"><strong>Automated Expiry</strong><span>Temporary seat reservation holds auto-release unconfirmed seats when checkout timer lapses.</span></div>
+    </div>
+
+    <section class="case-system" id="system-map" data-section="architecture">
+      <div class="case-system-heading" data-reveal>
+        <div>
+          <p class="case-kicker">SYSTEM ARCHITECTURE / DISTRIBUTED FLOW</p>
+          <h2>High-concurrency reservation lifecycle.<br><em>Guaranteed ACID consistency.</em></h2>
+        </div>
+        <p>A multi-stage pipeline: student holds seat, database issues row-lock in transaction, simulated payment gateway processes hold, and automated expiration worker frees stale allocations.</p>
+      </div>
+      <div class="system-map-frame">
+        <div class="system-map-topline"><span>01 / TRANSACTION PIPELINE → ISOLATION → CONFIRMATION</span><span><i></i> PRODUCTION DOCKER ARCHITECTURE</span></div>
+        <div class="system-main-route">
+          <article class="system-stage" data-reveal>
+            <div class="system-stage-head"><span>01</span><small>REQUEST</small></div>
+            <h3>Client Selection</h3>
+            <p>Student selects course/seat on React (Vite) interface. Sends idempotent hold reservation payload.</p>
+            <div class="system-stage-foot">REACT · AXIOS</div>
+          </article>
+          <div class="system-link" aria-hidden="true"><i></i><b>→</b></div>
+          <article class="system-stage" data-reveal>
+            <div class="system-stage-head"><span>02</span><small>GATEWAY</small></div>
+            <h3>Nginx Reverse Proxy</h3>
+            <p>Handles SSL termination, rate-limiting, and distributes traffic between two ASP.NET Core API instances.</p>
+            <div class="system-stage-foot">NGINX CONTAINER</div>
+          </article>
+          <div class="system-link" aria-hidden="true"><i></i><b>→</b></div>
+          <article class="system-stage stage-decision" data-reveal>
+            <div class="system-stage-head"><span>03</span><small>LOCKING</small></div>
+            <h3>Pessimistic Row Lock</h3>
+            <p>Database transaction opens: queries row with SELECT FOR UPDATE, checks capacity, decrements available count, creates temporary hold with TTL.</p>
+            <div class="system-stage-foot">POSTGRESQL · ACID</div>
+          </article>
+          <div class="system-link" aria-hidden="true"><i></i><b>→</b></div>
+          <article class="system-stage" data-reveal>
+            <div class="system-stage-head"><span>04</span><small>CONFIRM</small></div>
+            <h3>Payment &amp; Final Commit</h3>
+            <p>Student confirms via simulated payment. If confirmed within window, hold transforms into permanent student enrollment.</p>
+            <div class="system-stage-foot">ASP.NET CORE WEB API</div>
+          </article>
+        </div>
+        <div class="system-route-break" data-reveal><span></span><b>ACTIVE RECOVERY WORKER FREES EXPIRED ALLOCATIONS</b><span></span></div>
+        <div class="system-outcome-route">
+          <article class="system-outcome" data-reveal>
+            <span>05 / HOLD EXPIRED</span>
+            <div class="outcome-number">01</div>
+            <h3>Timeout Sweep</h3>
+            <p>Hosted Background Worker polls expired holds every 15s and returns unconfirmed seats to the available pool.</p>
+          </article>
+          <div class="system-link" aria-hidden="true"><i></i><b>→</b></div>
+          <article class="system-outcome outcome-active" data-reveal>
+            <span>06 / TESTING</span>
+            <div class="outcome-number">02</div>
+            <h3>Integration Tests</h3>
+            <p>xUnit and Testcontainers spin up clean ephemeral PostgreSQL Docker instances for realistic stress tests.</p>
+          </article>
+          <div class="system-link" aria-hidden="true"><i></i><b>→</b></div>
+          <article class="system-outcome" data-reveal>
+            <span>07 / FRONTEND</span>
+            <div class="outcome-number">03</div>
+            <h3>Vitest UI Coverage</h3>
+            <p>Component rendering, countdown timers, and optimistic UI transitions tested in Vitest.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-content-section" id="concurrency" data-section="concurrency">
+      <div class="case-section-label">01 / DEEP DIVE<small>CONCURRENCY &amp; LOCKS</small></div>
+      <div class="case-section-body">
+        <h2>Handling race conditions when 100 students click one seat.</h2>
+        <p>In standard web architectures, simple SELECT queries followed by UPDATE commands suffer from race conditions: two requests read remaining capacity as 1 at the exact same millisecond, and both write admissions, resulting in overbooking.</p>
+        <p>To eliminate this, the platform utilizes PostgreSQL row-level locks inside serializable transaction blocks. The incoming request acquires exclusive lock over the seat inventory record, evaluates conditions atomically, and either assigns a reservation token or fails immediately with a polite retry response.</p>
+        <div class="case-note"><strong>Engineering Principle:</strong> Concurrency issues cannot be resolved purely at application level in distributed multi-instance environments; the database engine must enforce physical row-level isolation guarantees.</div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a class="wordmark" href="../#home"><span class="mark">S</span><span>shafin<span class="dot">.</span></span></a>
+    <span>SOFTWARE ENGINEER · DHAKA, BANGLADESH</span>
+    <span>© 2026 RAFIUL HASAN SHAFIN</span>
+    <a href="#overview" class="back-top">BACK TO TOP ↑</a>
+  </footer>
+</body>
+</html>
