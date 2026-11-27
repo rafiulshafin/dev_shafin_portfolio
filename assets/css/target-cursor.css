@@ -42,6 +42,39 @@
 }
 
 
-body.case-overlay-pointer-inside > .target-cursor {
+body.case-overlay-pointer-inside > .target-cursor,
+body.case-overlay-open > .target-cursor,
+body.reader-open > .target-cursor {
+  display: none !important;
   visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+body.case-overlay-open,
+body.case-overlay-open *,
+body.case-overlay-pointer-inside,
+body.case-overlay-pointer-inside *,
+.case-overlay,
+.case-overlay *,
+#case-overlay-frame,
+#case-overlay-frame * {
+  cursor: auto !important;
+}
+
+body.case-overlay-open a,
+body.case-overlay-open button,
+body.case-overlay-open [role="button"],
+body.case-overlay-open select,
+body.case-overlay-open summary,
+body.case-overlay-pointer-inside a,
+body.case-overlay-pointer-inside button,
+body.case-overlay-pointer-inside [role="button"],
+body.case-overlay-pointer-inside select,
+body.case-overlay-pointer-inside summary,
+.case-overlay a,
+.case-overlay button,
+.case-overlay [role="button"],
+.case-overlay select,
+.case-overlay summary {
+  cursor: pointer !important;
 }

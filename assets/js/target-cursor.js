@@ -1,6 +1,7 @@
 (() => {
   'use strict';
 
+  if (window !== window.top) return;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (!finePointer.matches || reducedMotion.matches) return;
@@ -81,7 +82,10 @@
   };
 
   const hideCursor = () => {
-    const rule = settings.hideDefaultCursor && pointer.inside ? 'html, html * { cursor: none !important; }' : '';
+    const inOverlay = document.body.classList.contains('case-overlay-open') || 
+                      document.body.classList.contains('case-overlay-pointer-inside') ||
+                      document.body.classList.contains('reader-open');
+    const rule = settings.hideDefaultCursor && pointer.inside && !inOverlay ? 'html, html * { cursor: none !important; }' : '';
     if (style.textContent !== rule) style.textContent = rule;
   };
 
@@ -198,6 +202,13 @@
       root.style.setProperty('--target-cursor-color', color);
       lastColor = color;
     }
+    const inOverlay = document.body.classList.contains('case-overlay-open') || 
+                      document.body.classList.contains('case-overlay-pointer-inside') ||
+                      document.body.classList.contains('reader-open');
+    if (inOverlay) {
+      root.style.opacity = '0';
+      return;
+    }
     root.style.opacity = Math.max(0, Math.min(1, presence.x)).toFixed(3);
 
     const resting = !pointer.inside && presence.x < 0.002 && Math.abs(presence.v) < 0.002 && Math.abs(lock.x) < 0.002 && Math.abs(press.x) < 0.002;
@@ -253,6 +264,18 @@
     lockOn(findTarget(pointer.x, pointer.y));
     wake();
   };
+
+  const bodyObserver = new MutationObserver(() => {
+    hideCursor();
+    const inOverlay = document.body.classList.contains('case-overlay-open') || 
+                      document.body.classList.contains('case-overlay-pointer-inside') ||
+                      document.body.classList.contains('reader-open');
+    if (inOverlay) {
+      root.style.opacity = '0';
+      lockOn(null);
+    }
+  });
+  bodyObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
   window.addEventListener('pointermove', onPointerMove, { passive: true, capture: true });
   window.addEventListener('pointerdown', onPointerDown, { passive: true, capture: true });

@@ -1,6 +1,24 @@
 /* Styles active only while a case study is embedded in the Selected Work overlay. */
 html.case-in-overlay { zoom: 1 !important; overflow-x: hidden !important; }
-html.case-in-overlay, html.case-in-overlay body { min-width: 0 !important; background: var(--bg, #0b0c0d) !important; }
+html.case-in-overlay, html.case-in-overlay body { min-width: 0 !important; background: var(--bg, #0b0c0d) !important; cursor: default !important; }
+html.case-in-overlay * { cursor: inherit; }
+html.case-in-overlay a, 
+html.case-in-overlay button, 
+html.case-in-overlay [role="button"], 
+html.case-in-overlay select, 
+html.case-in-overlay summary,
+html.case-in-overlay .interactive-flow-node,
+html.case-in-overlay .er-card,
+html.case-in-overlay .btn-lifecycle,
+html.case-in-overlay .interactive-tab-btn { 
+  cursor: pointer !important; 
+}
+html.case-in-overlay pre,
+html.case-in-overlay code,
+html.case-in-overlay input,
+html.case-in-overlay textarea {
+  cursor: text !important;
+}
 html.case-in-overlay body { overflow-x: hidden !important; }
 html.case-in-overlay .scroll-progress,
 html.case-in-overlay .scroll-rail,

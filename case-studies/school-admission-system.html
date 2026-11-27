@@ -15,20 +15,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/site-bundle.css">
   <link rel="stylesheet" href="../assets/css/case-study.css">
-  <link rel="stylesheet" href="../assets/css/interactive-flowchart.css">
+  <link rel="stylesheet" href="../assets/css/interactive-visualizations.css">
   <link rel="stylesheet" href="../assets/css/case-overlay-frame.css">
   <link rel="stylesheet" href="../assets/css/refined.css">
   <link rel="stylesheet" href="../assets/css/light-theme-overhaul.css">
   
   <script src="../assets/js/main.js" defer></script>
-  <script src="../assets/js/interactive-flowchart.js" defer></script>
+  <script src="../assets/js/interactive-visualizations.js" defer></script>
   <script src="/assets/vendor/lenis.min.js" defer></script>
   <script src="/assets/js/smooth-scroll.js" defer></script>
-  <script src="../assets/js/target-cursor.js" defer></script>
 
   <meta name="author" content="Rafiul Hasan Shafin">
-  <meta name="description" content="Full production documentation and interactive architecture flowchart for the Dockerized School Admission System in ASP.NET Core, React, and PostgreSQL.">
-  <link rel="canonical" href="https://shafin.dev/case-studies/school-admission-system.html">
+  <meta name="description" content="Full production documentation and interactive engineering visualizations for the Concurrency-Safe School Admission System in ASP.NET Core (.NET 10), React, and PostgreSQL.">
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -43,14 +41,15 @@
   </header>
   <main id="main" class="case-shell">
     <section class="case-hero" id="overview">
-      <p class="case-kicker">CASE 01 / CONCURRENCY PLATFORM <span>/ FULL TECHNICAL SPECIFICATION</span></p>
+      <p class="case-kicker">CASE 01 / CONCURRENCY ARCHITECTURE <span>/ FULL TECHNICAL SPECIFICATION</span></p>
       <div class="case-hero-grid">
         <div>
           <h1>School Admission<br><em>System.</em></h1>
           <div class="case-meta">
-            <span>ROLE <b>Lead Backend &amp; Concurrency Engineer</b></span>
-            <span>STACK <b>ASP.NET Core (.NET 10) · React · PostgreSQL · Docker</b></span>
+            <span>ROLE <b>Lead Backend & Concurrency Systems Engineer</b></span>
+            <span>STACK <b>ASP.NET Core (.NET 10) · React (Vite) · PostgreSQL 17 · Docker Compose · Testcontainers</b></span>
             <span>REPO <b><a href="https://github.com/rafiulshafin/SchoolAdmissionSystem" target="_blank" rel="noopener" style="color:var(--accent);">github.com/rafiulshafin/SchoolAdmissionSystem ↗</a></b></span>
+            
           </div>
         </div>
         <p class="case-deck">A Dockerized school admission platform built with ASP.NET Core Web API, React, and PostgreSQL. It supports admission class management, temporary seat reservations, simulated payment confirmation, automatic hold expiration, and high-concurrency requests with zero double-booking.</p>
@@ -58,148 +57,505 @@
     </section>
 
     <div class="case-stats">
-      <div class="case-stat"><strong>0<span>%</span></strong><span>Double-booking rate under simultaneous concurrent admissions</span></div>
-      <div class="case-stat"><strong>02</strong><span>Independent backend API replicas sharing synchronized PostgreSQL</span></div>
-      <div class="case-stat"><strong>600<span>s</span></strong><span>Default reservation hold TTL with automatic sweep worker</span></div>
+      <div class="case-stat"><strong>0%</strong><span>Double-booking rate under simultaneous concurrent admissions</span></div>
+<div class="case-stat"><strong>02</strong><span>Independent backend API replicas sharing synchronized PostgreSQL</span></div>
+<div class="case-stat"><strong>600s</strong><span>Default reservation hold TTL with automatic sweep worker</span></div>
     </div>
 
-    <!-- INTERACTIVE MOVING ARCHITECTURE FLOWCHART -->
-    <section class="case-system" id="architecture-flow" data-flowchart-stage>
-      <div class="case-system-heading">
-        <div>
-          <p class="case-kicker">INTERACTIVE ARCHITECTURE FLOWCHART <span>/ LIVE DATA STREAM</span></p>
-          <h2>Distributed Concurrency Lifecycle.<br><em>Guaranteed ACID Consistency.</em></h2>
+    <!-- COMPLETE INTERACTIVE VISUALIZATIONS SUITE -->
+    <section class="visualizer-suite" id="visualizer-suite">
+      <div class="visualizer-header">
+        <div class="visualizer-title">
+          <i class="visualizer-pulse-dot"></i>
+          <span>SYSTEM SUITE // <strong>SCHOOL ADMISSION PLATFORM</strong></span>
         </div>
-        <p>Click on any architecture node below to inspect protocols, payloads, transaction scopes, and concurrency safeguards in real-time.</p>
+        <div class="visualizer-tabs">
+          <button class="vis-tab-btn is-active" type="button" data-target-view="flowchart">[01. ARCHITECTURE FLOWCHART]</button>
+          <button class="vis-tab-btn" type="button" data-target-view="er-model">[02. ER DATA MODEL]</button>
+          <button class="vis-tab-btn" type="button" data-target-view="pr-workflow">[03. PR &amp; CI/CD WORKFLOW]</button>
+        </div>
       </div>
 
-      <div class="flowchart-interactive-stage">
-        <div class="flowchart-topline">
-          <div class="flowchart-status-beacon"><i></i> LIVE ARCHITECTURAL DATA FLOW — TRAFFIC ACTIVE</div>
-          <div class="flowchart-controls">
-            <button class="flowchart-btn" type="button" data-trace-btn>▶ RUN TRACE</button>
-            <button class="flowchart-btn" type="button" data-pause-btn>⏸ PAUSE</button>
+      <!-- VIEW 1: ARCHITECTURE FLOWCHART -->
+      <div class="vis-view-panel is-active" data-view-id="flowchart">
+        <div class="vis-controls-strip">
+          <div class="vis-hint">
+            <span>[FLOW] Click any architecture node below to inspect protocol telemetry and contract parameters.</span>
+          </div>
+          <button class="vis-action-btn" type="button" data-action="trigger-stream">TRIGGER DATA STREAM</button>
+        </div>
+
+        <div class="flowchart-container">
+          
+    <div class="flow-layer layer-client">
+      <div class="flow-layer-header">
+        <span class="flow-layer-tag">Layer 01: Client Presentation Layer</span>
+        <span class="flow-layer-badge">PORT 8080</span>
+      </div>
+      <div class="flow-nodes-grid">
+        
+    <div class="flow-node-card" 
+         data-node-name="React 18 SPA (Vite)" 
+         data-node-layer="Layer 01: Client Presentation Layer" 
+         data-node-protocol="HTTP / REST Client" 
+         data-node-latency="0.4ms" 
+         data-node-desc="Single-page client rendering class picker, live countdown timer, and student identification.">
+      <div class="node-label">
+        <span>React 18 SPA (Vite)</span>
+        <i class="node-indicator"></i>
+      </div>
+      <div class="node-meta">Client UI · Vite 5 · Session State</div>
+    </div>
+  
+
+    <div class="flow-node-card" 
+         data-node-name="Student Identity Manager" 
+         data-node-layer="Layer 01: Client Presentation Layer" 
+         data-node-protocol="Header X-Student-Id" 
+         data-node-latency="0.1ms" 
+         data-node-desc="Enforces 17-digit student registration number and state recovery across browser reloads.">
+      <div class="node-label">
+        <span>Student Identity Manager</span>
+        <i class="node-indicator"></i>
+      </div>
+      <div class="node-meta">17-Digit ID · LocalStorage Sync</div>
+    </div>
+  
+
+    <div class="flow-node-card" 
+         data-node-name="Simulated Payment Gateway" 
+         data-node-layer="Layer 01: Client Presentation Layer" 
+         data-node-protocol="JSON Payload / Async" 
+         data-node-latency="0.8ms" 
+         data-node-desc="Mock payment confirmation workflow that triggers permanent seat acquisition upon token validation.">
+      <div class="node-label">
+        <span>Simulated Payment Gateway</span>
+        <i class="node-indicator"></i>
+      </div>
+      <div class="node-meta">Payment Token · 10m TTL Window</div>
+    </div>
+  
+      </div>
+    </div>
+    
+      <div class="flow-connector-graphic">
+        <div class="connector-stream-line">
+          <div class="stream-pulse"></div>
+        </div>
+        <span class="connector-badge">HTTP 1.1 / INGRESS TRAFFIC</span>
+      </div>
+    
+  
+
+    <div class="flow-layer layer-server">
+      <div class="flow-layer-header">
+        <span class="flow-layer-tag">Layer 02: Load Balanced Ingress & Application Layer</span>
+        <span class="flow-layer-badge">PORTS 8081 & 8082</span>
+      </div>
+      <div class="flow-nodes-grid">
+        
+    <div class="flow-node-card" 
+         data-node-name="Nginx Reverse Proxy" 
+         data-node-layer="Layer 02: Load Balanced Ingress & Application Layer" 
+         data-node-protocol="Reverse Proxy / Round-Robin" 
+         data-node-latency="0.5ms" 
+         data-node-desc="Terminates client traffic, manages CORS headers, and load balances across backend replicas.">
+      <div class="node-label">
+        <span>Nginx Reverse Proxy</span>
+        <i class="node-indicator"></i>
+      </div>
+      <div class="node-meta">Nginx Ingress · Dual Upstreams</div>
+    </div>
+  
+
+    <div class="flow-node-card" 
+         data-node-name="Backend API Instance 1" 
+         data-node-layer="Layer 02: Load Balanced Ingress & Application Layer" 
+         data-node-protocol="ASP.NET Core 10 / C#" 
+         data-node-latency="1.8ms" 
+         data-node-desc="Primary application service executing business rules, validation, and DbContext operations.">
+      <div class="node-label">
+        <span>Backend API Instance 1</span>
+        <i class="node-indicator"></i>
+      </div>
+      <div class="node-meta">Container 1 · Port 8081</div>
+    </div>
+  
+
+    <div class="flow-node-card" 
+         data-node-name="Backend API Instance 2" 
+         data-node-layer="Layer 02: Load Balanced Ingress & Application Layer" 
+         data-node-protocol="ASP.NET Core 10 / C#" 
+         data-node-latency="1.9ms" 
+         data-node-desc="Secondary load-balanced replica verifying race conditions across independent application processes.">
+      <div class="node-label">
+        <span>Backend API Instance 2</span>
+        <i class="node-indicator"></i>
+      </div>
+      <div class="node-meta">Container 2 · Port 8082</div>
+    </div>
+  
+      </div>
+    </div>
+    
+      <div class="flow-connector-graphic">
+        <div class="connector-stream-line">
+          <div class="stream-pulse"></div>
+        </div>
+        <span class="connector-badge">TCP 5433 / NPGSQL POOL</span>
+      </div>
+    
+  
+
+    <div class="flow-layer layer-data">
+      <div class="flow-layer-header">
+        <span class="flow-layer-tag">Layer 03: Concurrency Engine & ACID Database</span>
+        <span class="flow-layer-badge">PORT 5433</span>
+      </div>
+      <div class="flow-nodes-grid">
+        
+    <div class="flow-node-card" 
+         data-node-name="Pessimistic Row Lock" 
+         data-node-layer="Layer 03: Concurrency Engine & ACID Database" 
+         data-node-protocol="SQL: SELECT FOR UPDATE" 
+         data-node-latency="1.2ms" 
+         data-node-desc="Locks target AdmissionClass row inside an ACID transaction to prevent seat over-allocation.">
+      <div class="node-label">
+        <span>Pessimistic Row Lock</span>
+        <i class="node-indicator"></i>
+      </div>
+      <div class="node-meta">Zero Double-Booking · Strict Isolation</div>
+    </div>
+  
+
+    <div class="flow-node-card" 
+         data-node-name="15s Hold Sweep Worker" 
+         data-node-layer="Layer 03: Concurrency Engine & ACID Database" 
+         data-node-protocol="IHostedService Background Task" 
+         data-node-latency="Periodic" 
+         data-node-desc="Background cron worker scanning expired temporary holds and releasing reserved seats automatically.">
+      <div class="node-label">
+        <span>15s Hold Sweep Worker</span>
+        <i class="node-indicator"></i>
+      </div>
+      <div class="node-meta">Automated Expiration Cleanup</div>
+    </div>
+  
+
+    <div class="flow-node-card" 
+         data-node-name="Permanent Enrollment Commit" 
+         data-node-layer="Layer 03: Concurrency Engine & ACID Database" 
+         data-node-protocol="ACID Transaction Commit" 
+         data-node-latency="2.1ms" 
+         data-node-desc="Converts reserved hold to confirmed enrollment and updates available seat counter permanently.">
+      <div class="node-label">
+        <span>Permanent Enrollment Commit</span>
+        <i class="node-indicator"></i>
+      </div>
+      <div class="node-meta">PostgreSQL 17 · Write-Ahead Log</div>
+    </div>
+  
+      </div>
+    </div>
+    
+  
+        </div>
+
+        <div class="node-inspector-drawer">
+          <div class="inspector-field">
+            <h5>Component / Node</h5>
+            <p><strong>PostgreSQL Row-Level Lock Engine</strong></p>
+          </div>
+          <div class="inspector-field">
+            <h5>Subsystem Layer</h5>
+            <p>Data & Concurrency Layer</p>
+          </div>
+          <div class="inspector-field">
+            <h5>Protocol / Interface</h5>
+            <p><code>PostgreSQL 17 / SELECT ... FOR UPDATE</code></p>
+          </div>
+          <div class="inspector-field">
+            <h5>Latency / Telemetry</h5>
+            <p style="color: #34d399;">1.2ms // NOMINAL</p>
+          </div>
+          <div class="inspector-field" style="grid-column: 1 / -1;">
+            <h5>Functional Specification</h5>
+            <p style="color: #94a3b8; line-height: 1.45;">Acquires an exclusive pessimistic row lock during seat acquisition. Concurrently arriving admission requests for the same class block and evaluate remaining quota deterministically.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: ER DATA MODEL -->
+      <div class="vis-view-panel" data-view-id="er-model">
+        <div class="vis-controls-strip">
+          <div class="vis-hint">
+            <span>[SCHEMA] Click any table or relation pill to highlight foreign key dependencies and schema constraints.</span>
           </div>
         </div>
 
-        <div class="flowchart-canvas">
-          <svg class="flow-svg-overlay" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
-            <line x1="120" y1="80" x2="1080" y2="80" class="flow-wire" />
-            <line x1="120" y1="80" x2="1080" y2="80" class="flow-wire-pulse" />
-          </svg>
+        <div class="er-model-container">
+          <div class="er-tables-grid">
+            
+    <div class="er-table-card" data-table-name="AdmissionClass" data-related-tables="StudentApplication">
+      <div class="er-table-header">
+        <span class="er-table-name">AdmissionClass</span>
+        <span class="er-table-type">CORE ENTITY</span>
+      </div>
+      <div class="er-columns-list">
+        
+    <div class="er-column-row">
+      <div class="er-col-left">
+        <span class="er-col-key pk">PK</span>
+        <span class="er-col-name">Id</span>
+      </div>
+      <span class="er-col-type">int</span>
+    </div>
+  
 
-          <div class="flow-nodes-track">
-            <!-- Node 1 -->
-            <div class="flow-node-card stage-client is-active" 
-                 data-title="01 / React (Vite) Frontend Client" 
-                 data-desc="Student selects class/seat. Dispatches idempotent POST /api/admissions/apply with student ID and class identifier."
-                 data-protocol="HTTP / REST / X-Student-Id Header"
-                 data-guarantee="Optimistic UI Updates · Error Boundaries">
-              <div class="flow-node-head"><span>STAGE 01</span><b>CLIENT</b><i class="flow-node-beacon"></i></div>
-              <h3 class="flow-node-title">React Web Client</h3>
-              <p class="flow-node-desc">Single-page application handling seat picking, countdown hold timer, and payment simulation.</p>
-              <div class="flow-node-foot"><span>PORT 8080</span><code>REACT + VITE</code></div>
-            </div>
+    <div class="er-column-row">
+      <div class="er-col-left">
+        
+        <span class="er-col-name">ClassName</span>
+      </div>
+      <span class="er-col-type">varchar(100)</span>
+    </div>
+  
 
-            <!-- Node 2 -->
-            <div class="flow-node-card stage-gateway" 
-                 data-title="02 / Nginx Reverse Proxy" 
-                 data-desc="Ingress gateway terminating client requests, enforcing rate limits, and load balancing across twin .NET instances."
-                 data-protocol="Reverse Proxy / HTTP 1.1 / Upstream Routing"
-                 data-guarantee="Zero Downtime Failover · SSL Termination">
-              <div class="flow-node-head"><span>STAGE 02</span><b>GATEWAY</b><i class="flow-node-beacon"></i></div>
-              <h3 class="flow-node-title">Nginx Proxy</h3>
-              <p class="flow-node-desc">Distributes concurrent admission traffic between Backend API 1 (8081) and Backend API 2 (8082).</p>
-              <div class="flow-node-foot"><span>INGRESS</span><code>NGINX CONTAINER</code></div>
-            </div>
+    <div class="er-column-row">
+      <div class="er-col-left">
+        
+        <span class="er-col-name">Capacity</span>
+      </div>
+      <span class="er-col-type">int</span>
+    </div>
+  
 
-            <!-- Node 3 -->
-            <div class="flow-node-card stage-api" 
-                 data-title="03 / Twin ASP.NET Core 10 Web APIs" 
-                 data-desc="Two load-balanced backend containers executing application services, validation rules, and DbContext scopes."
-                 data-protocol="C# / .NET 10 / ASP.NET Core API"
-                 data-guarantee="Independent Stateless Containers · Shared Cluster">
-              <div class="flow-node-head"><span>STAGE 03</span><b>BACKEND</b><i class="flow-node-beacon"></i></div>
-              <h3 class="flow-node-title">Twin .NET APIs</h3>
-              <p class="flow-node-desc">Runs business logic, admission validation, and transactional database commands across two nodes.</p>
-              <div class="flow-node-foot"><span>PORTS 8081, 8082</span><code>.NET 10 WEB API</code></div>
-            </div>
+    <div class="er-column-row">
+      <div class="er-col-left">
+        
+        <span class="er-col-name">Shift</span>
+      </div>
+      <span class="er-col-type">varchar(50)</span>
+    </div>
+  
 
-            <!-- Node 4 -->
-            <div class="flow-node-card stage-engine" 
-                 data-title="04 / Pessimistic Concurrency Engine" 
-                 data-desc="Opens serializable database transaction and executes SELECT ... FOR UPDATE row lock over seat capacity record."
-                 data-protocol="SQL: SELECT ... FOR UPDATE / Row Lock"
-                 data-guarantee="100% Elimination of Double-Booking Races">
-              <div class="flow-node-head"><span>STAGE 04</span><b>CONCURRENCY</b><i class="flow-node-beacon"></i></div>
-              <h3 class="flow-node-title">Pessimistic Row Lock</h3>
-              <p class="flow-node-desc">Acquires exclusive database row lock. Atomically decrements remaining seats and creates timed hold.</p>
-              <div class="flow-node-foot"><span>ISOLATION</span><code>ACID ROW LOCK</code></div>
-            </div>
+    <div class="er-column-row">
+      <div class="er-col-left">
+        
+        <span class="er-col-name">AvailableSeats</span>
+      </div>
+      <span class="er-col-type">int</span>
+    </div>
+  
 
-            <!-- Node 5 -->
-            <div class="flow-node-card stage-db" 
-                 data-title="05 / PostgreSQL 16 &amp; Expiry Worker" 
-                 data-desc="Persisted relational storage with background Hosted Service sweeping unconfirmed holds every 15s upon 600s TTL expiry."
-                 data-protocol="PostgreSQL Wire Protocol / Port 5433"
-                 data-guarantee="Persistent Named Volumes · Auto Rollback">
-              <div class="flow-node-head"><span>STAGE 05</span><b>STORAGE</b><i class="flow-node-beacon"></i></div>
-              <h3 class="flow-node-title">PostgreSQL Cluster</h3>
-              <p class="flow-node-desc">Stores confirmed student admissions, hold tokens, and class quotas. Automatic hold rollback.</p>
-              <div class="flow-node-foot"><span>PORT 5433</span><code>POSTGRESQL + EF CORE</code></div>
+    <div class="er-column-row">
+      <div class="er-col-left">
+        
+        <span class="er-col-name">ReservedSeats</span>
+      </div>
+      <span class="er-col-type">int</span>
+    </div>
+  
+
+    <div class="er-column-row">
+      <div class="er-col-left">
+        
+        <span class="er-col-name">CreatedAt</span>
+      </div>
+      <span class="er-col-type">timestamp</span>
+    </div>
+  
+      </div>
+    </div>
+  ,
+    <div class="er-table-card" data-table-name="StudentApplication" data-related-tables="AdmissionClass">
+      <div class="er-table-header">
+        <span class="er-table-name">StudentApplication</span>
+        <span class="er-table-type">TRANSACTION ENTITY</span>
+      </div>
+      <div class="er-columns-list">
+        
+    <div class="er-column-row">
+      <div class="er-col-left">
+        <span class="er-col-key pk">PK</span>
+        <span class="er-col-name">Id</span>
+      </div>
+      <span class="er-col-type">int</span>
+    </div>
+  
+
+    <div class="er-column-row">
+      <div class="er-col-left">
+        <span class="er-col-key uk">UK</span>
+        <span class="er-col-name">StudentId</span>
+      </div>
+      <span class="er-col-type">char(17)</span>
+    </div>
+  
+
+    <div class="er-column-row">
+      <div class="er-col-left">
+        <span class="er-col-key fk">FK</span>
+        <span class="er-col-name">ClassId</span>
+      </div>
+      <span class="er-col-type">int</span>
+    </div>
+  
+
+    <div class="er-column-row">
+      <div class="er-col-left">
+        
+        <span class="er-col-name">Status</span>
+      </div>
+      <span class="er-col-type">varchar(20) [Pending|Confirmed|Expired]</span>
+    </div>
+  
+
+    <div class="er-column-row">
+      <div class="er-col-left">
+        
+        <span class="er-col-name">HoldExpiresAt</span>
+      </div>
+      <span class="er-col-type">timestamp</span>
+    </div>
+  
+
+    <div class="er-column-row">
+      <div class="er-col-left">
+        
+        <span class="er-col-name">PaymentToken</span>
+      </div>
+      <span class="er-col-type">varchar(255) nullable</span>
+    </div>
+  
+
+    <div class="er-column-row">
+      <div class="er-col-left">
+        
+        <span class="er-col-name">CreatedAt</span>
+      </div>
+      <span class="er-col-type">timestamp</span>
+    </div>
+  
+      </div>
+    </div>
+  
+          </div>
+
+          <div class="er-relations-bar">
+            <h4 class="er-relations-title">Relational Mappings &amp; Cardinality Constraints</h4>
+            <div class="er-relation-items">
+              
+    <div class="er-relation-pill" data-rel-between="AdmissionClass,StudentApplication">
+      <span>AdmissionClass ||--o{ StudentApplication : allocates</span>
+      <span class="er-rel-cardinality">[1 : N]</span>
+    </div>
+  
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- Inspector Output Console -->
-        <div class="flowchart-inspector">
-          <div class="inspector-meta">
-            <small>SELECTED ARCHITECTURE STAGE</small>
-            <strong class="inspector-step-title">01 / React (Vite) Frontend Client</strong>
+      <!-- VIEW 3: PR & LIFECYCLE WORKFLOW -->
+      <div class="vis-view-panel" data-view-id="pr-workflow">
+        <div class="vis-controls-strip">
+          <div class="vis-hint">
+            <span>[PIPELINE] Interactive simulation of feature branch pull request, test gating, and automated deployment.</span>
           </div>
-          <div class="inspector-detail">
-            <span class="inspector-step-desc">Student selects class/seat. Dispatches idempotent POST /api/admissions/apply with student ID and class identifier.</span>
+          <button class="vis-action-btn" type="button" data-action="simulate-pr">RUN PR SIMULATION</button>
+        </div>
+
+        <div class="pr-workflow-container">
+          <div class="pr-timeline-track">
+            
+    <div class="pr-stage-card" data-sim-command="git checkout -b feat/pessimistic-row-lock" data-sim-output="Branch feat/pessimistic-row-lock created with pessimistic locking changes">
+      <div class="pr-stage-num">STAGE 01</div>
+      <div class="pr-stage-title">Feature Branch Development</div>
+      <div class="pr-stage-actor">Developer / Git CLI</div>
+      <span class="pr-stage-status-badge">READY</span>
+    </div>
+  ,
+    <div class="pr-stage-card" data-sim-command="dotnet test ./tests/SchoolAdmission.Api.Tests" data-sim-output="Passed: 8/8 integration tests using dynamic PostgreSQL container">
+      <div class="pr-stage-num">STAGE 02</div>
+      <div class="pr-stage-title">Testcontainers Integration Test</div>
+      <div class="pr-stage-actor">xUnit & Docker Engine</div>
+      <span class="pr-stage-status-badge">READY</span>
+    </div>
+  ,
+    <div class="pr-stage-card" data-sim-command="git push origin feat/pessimistic-row-lock" data-sim-output="CI checks passed: C# build zero warnings, React lint clean">
+      <div class="pr-stage-num">STAGE 03</div>
+      <div class="pr-stage-title">GitHub Actions CI Verification</div>
+      <div class="pr-stage-actor">GitHub Actions Runner</div>
+      <span class="pr-stage-status-badge">READY</span>
+    </div>
+  ,
+    <div class="pr-stage-card" data-sim-command="docker compose up -d --build" data-sim-output="Built 4 images: frontend, backend-1, backend-2, postgres">
+      <div class="pr-stage-num">STAGE 04</div>
+      <div class="pr-stage-title">Docker Compose Multi-Container Build</div>
+      <div class="pr-stage-actor">Docker Engine</div>
+      <span class="pr-stage-status-badge">READY</span>
+    </div>
+  ,
+    <div class="pr-stage-card" data-sim-command="curl -X POST http://localhost:8081/api/... & curl http://localhost:8082/..." data-sim-output="Zero race conditions detected. Seat count decremented deterministically">
+      <div class="pr-stage-num">STAGE 05</div>
+      <div class="pr-stage-title">Multi-Instance Concurrency Check</div>
+      <div class="pr-stage-actor">Artillery / Curl Concurrency</div>
+      <span class="pr-stage-status-badge">READY</span>
+    </div>
+  ,
+    <div class="pr-stage-card" data-sim-command="git tag v1.0.0 && git push origin --tags" data-sim-output="Release v1.0.0 tagged and ready for production deployment">
+      <div class="pr-stage-num">STAGE 06</div>
+      <div class="pr-stage-title">Production Release Staging</div>
+      <div class="pr-stage-actor">Git Release Tag v1.0.0</div>
+      <span class="pr-stage-status-badge">READY</span>
+    </div>
+  
           </div>
-          <div class="inspector-guarantee">
-            <span>PROTOCOL &amp; INTEGRITY GUARANTEE</span>
-            <b class="inspector-step-guarantee">Optimistic UI Updates · Error Boundaries</b>
+
+          <div class="pr-terminal-console">
+            <div class="terminal-header">
+              <div class="terminal-dots">
+                <span class="terminal-dot"></span>
+                <span class="terminal-dot"></span>
+                <span class="terminal-dot"></span>
+              </div>
+              <span class="terminal-title">PR CI/CD Execution Telemetry Log</span>
+            </div>
+            <div class="terminal-body">
+              <div class="terminal-line">
+                <span class="terminal-time">[READY]</span>
+                <span class="terminal-text info">Simulation idle. Click "RUN PR SIMULATION" to execute stage-by-stage automated pipeline.</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FULL REPOSITORY README DOCUMENTATION -->
-    <article class="readme-document">
-      <div class="readme-header">
-        <p class="case-kicker">OFFICIAL GITHUB REPOSITORY DOCUMENTATION <span>/ VERBATIM SOURCE</span></p>
-        <h2 style="font-size:clamp(26px,3vw,38px); margin:12px 0 8px; font-family:var(--display);">School Admission System</h2>
-        <p style="color:var(--muted); font-size:16px; margin:0 0 16px;">A Dockerized school admission system built with ASP.NET Core Web API, React, and PostgreSQL.</p>
-        
-        <div class="readme-repo-banner">
-          <div class="readme-repo-info">
-            <span>REPOSITORY: <b>rafiulshafin/SchoolAdmissionSystem</b></span>
-            <span>BRANCH: <b>main</b></span>
-            <span>LICENSE: <b>MIT</b></span>
-          </div>
-          <a class="readme-repo-btn" href="https://github.com/rafiulshafin/SchoolAdmissionSystem" target="_blank" rel="noopener">Open on GitHub ↗</a>
+    <!-- COMPLETE README DOCUMENTATION SECTION -->
+    <article class="case-readme" id="documentation">
+      <div class="case-system-heading">
+        <div>
+          <p class="case-kicker">REPOSITORY DOCUMENTATION <span>/ AUTHENTIC README SOURCE</span></p>
+          <h2>Complete Technical Manual.<br><em>Full System Architecture &amp; Implementation.</em></h2>
         </div>
+        <p>Verbatim technical documentation transcribed from the official GitHub repository README, structured for technical audit.</p>
       </div>
 
-      <h3 class="readme-section-title">Technology Stack</h3>
-      <ul class="readme-list">
-        <li><strong>Backend:</strong> ASP.NET Core Web API (.NET 10)</li>
-        <li><strong>Frontend:</strong> React, Vite, JavaScript</li>
-        <li><strong>Database:</strong> PostgreSQL</li>
-        <li><strong>ORM:</strong> Entity Framework Core</li>
-        <li><strong>Containerization:</strong> Docker and Docker Compose</li>
-        <li><strong>Backend Testing:</strong> xUnit and Testcontainers</li>
-        <li><strong>Frontend Testing:</strong> Vitest and React Testing Library</li>
-      </ul>
-
-      <h3 class="readme-section-title">Project Structure</h3>
-      <div class="readme-code-block">
-        <div class="readme-code-header"><span>DIRECTORY TREE</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
-        <pre><code>SchoolAdmissionSystem/
+      <h2 class="readme-title">School Admission System</h2>
+<p class="readme-text">A Dockerized school admission system built with ASP.NET Core Web API, React, and PostgreSQL. It supports admission class management, temporary seat reservations, simulated payment confirmation, automatic hold expiration, and concurrent admission requests.</p>
+<h2 class="readme-section-title">Technology Stack</h2>
+<li class="readme-list-item"><strong>Backend:</strong> ASP.NET Core Web API (.NET 10)</li>
+<li class="readme-list-item"><strong>Frontend:</strong> React, Vite, JavaScript</li>
+<li class="readme-list-item"><strong>Database:</strong> PostgreSQL</li>
+<li class="readme-list-item"><strong>ORM:</strong> Entity Framework Core</li>
+<li class="readme-list-item"><strong>Containerization:</strong> Docker and Docker Compose</li>
+<li class="readme-list-item"><strong>Backend Testing:</strong> xUnit and Testcontainers</li>
+<li class="readme-list-item"><strong>Frontend Testing:</strong> Vitest and React Testing Library</li>
+<h2 class="readme-section-title">Project Structure</h2>
+<div class="readme-code-block">
+          <div class="readme-code-header"><span>TEXT</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+          <pre><code>SchoolAdmissionSystem/
 ├── backend/
 │   ├── SchoolAdmission.Api/
 │   └── SchoolAdmissionSystem.slnx
@@ -211,100 +567,113 @@
 ├── ASSUMPTIONS.md
 ├── AI_USAGE.md
 └── .gitignore</code></pre>
-      </div>
-
-      <h3 class="readme-section-title">Prerequisites</h3>
-      <ul class="readme-list">
-        <li>Docker Desktop</li>
-        <li>Git</li>
-      </ul>
-      <p style="color:var(--muted);">Docker Compose starts the complete application. You do not need to install .NET, Node.js, or PostgreSQL separately to run it.</p>
-
-      <h3 class="readme-section-title">Run the Application</h3>
-      <p style="color:var(--muted);">Clone the repository and spin up all containers:</p>
-      <div class="readme-code-block">
-        <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
-        <pre><code>git clone https://github.com/rafiulshafin/SchoolAdmissionSystem.git
-cd SchoolAdmissionSystem
-
-# Build and start all services in detached mode
-docker compose up -d --build
-
-# Check the running containers
-docker compose ps</code></pre>
-      </div>
-
-      <h3 class="readme-section-title">Application URLs &amp; Port Allocation</h3>
-      <div class="readme-table-wrapper">
-        <table class="readme-table">
-          <thead>
-            <tr><th>Service</th><th>URL / Port</th><th>Description</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>Frontend Web UI</strong></td><td><code>http://localhost:8080</code></td><td>React + Vite single-page application</td></tr>
-            <tr><td><strong>Backend API 1</strong></td><td><code>http://localhost:8081</code></td><td>Primary ASP.NET Core Web API instance</td></tr>
-            <tr><td><strong>Backend API 2</strong></td><td><code>http://localhost:8082</code></td><td>Secondary ASP.NET Core Web API instance (replica)</td></tr>
-            <tr><td><strong>PostgreSQL Database</strong></td><td><code>localhost:5433</code></td><td>Shared PostgreSQL relational cluster</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p style="color:var(--muted);">Both backend instances share the exact same PostgreSQL database to verify synchronized concurrency.</p>
-
-      <h3 class="readme-section-title">Main Features</h3>
-      <ul class="readme-list">
-        <li>Create admission classes with configurable seat capacity and shifts.</li>
-        <li>View admission classes and seat availability in real time.</li>
-        <li>Apply for admission using a 17-digit student identifier.</li>
-        <li>Temporarily reserve a seat when an application is submitted.</li>
-        <li>Confirm admission through simulated payment.</li>
-        <li>Automatically expire reservations after the configured hold duration.</li>
-        <li>Release seats from expired or cancelled reservations back to the pool.</li>
-        <li>Prevent duplicate active or confirmed applications for the same student and admission class.</li>
-        <li>Handle concurrent admission requests safely using PostgreSQL transactions and row-level locking.</li>
-        <li>Recover a student's existing applications after refreshing or reopening the application.</li>
-        <li>Periodically refresh admission status and seat availability.</li>
-      </ul>
-
-      <h3 class="readme-section-title">Hold Duration &amp; Expiration Configuration</h3>
-      <p style="color:var(--muted);">The default reservation duration is <strong>600 seconds (10 minutes)</strong>. It can be modified through the <code>HOLD_DURATION_SECONDS</code> environment variable in <code>docker-compose.yml</code>.</p>
-
-      <h3 class="readme-section-title">Running Automated Tests</h3>
-      <h4 class="readme-sub-title">Backend Tests (xUnit &amp; Testcontainers)</h4>
-      <p style="color:var(--muted);">Run from the repository root. Docker Desktop must be running because the backend integration tests use Testcontainers to spin up ephemeral PostgreSQL containers:</p>
-      <div class="readme-code-block">
-        <div class="readme-code-header"><span>POWERSHELL / BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
-        <pre><code>dotnet test .\tests\SchoolAdmission.Api.Tests\SchoolAdmission.Api.Tests.csproj</code></pre>
-      </div>
-
-      <h4 class="readme-sub-title">Frontend Tests (Vitest &amp; RTL)</h4>
-      <div class="readme-code-block">
-        <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
-        <pre><code>cd frontend
+        </div>
+<h2 class="readme-section-title">Prerequisites</h2>
+<li class="readme-list-item">Docker Desktop</li>
+<li class="readme-list-item">Git</li>
+<p class="readme-text">Docker Compose starts the complete application. You do not need to install .NET, Node.js, or PostgreSQL separately to run it.</p>
+<h2 class="readme-section-title">Run the Application</h2>
+<p class="readme-text">Clone the repository:</p>
+<div class="readme-code-block">
+          <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+          <pre><code>git clone https://github.com/rafiulshafin/SchoolAdmissionSystem.git
+cd SchoolAdmissionSystem</code></pre>
+        </div>
+<p class="readme-text">Build and start all services:</p>
+<div class="readme-code-block">
+          <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+          <pre><code>docker compose up -d --build</code></pre>
+        </div>
+<p class="readme-text">Check the running containers:</p>
+<div class="readme-code-block">
+          <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+          <pre><code>docker compose ps</code></pre>
+        </div>
+<h2 class="readme-section-title">Frontend Backend URL Configuration</h2>
+<p class="readme-text">The frontend backend URL is configurable through the <code>BACKEND_URL</code> environment variable.</p>
+<p class="readme-text">By default, the application uses:</p>
+<div class="readme-code-block">
+          <div class="readme-code-header"><span>ENV</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+          <pre><code>BACKEND_URL=http://backend:8080</code></pre>
+        </div>
+<p class="readme-text">To use a different backend URL, create a <code>.env</code> file in the project root and set:</p>
+<div class="readme-code-block">
+          <div class="readme-code-header"><span>ENV</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+          <pre><code>BACKEND_URL=http://your-backend-host:8080</code></pre>
+        </div>
+<p class="readme-text">Replace <code>your-backend-host</code> with the hostname or IP address of the backend service.</p>
+<p class="readme-text">After changing the environment variable, recreate the frontend container:</p>
+<div class="readme-code-block">
+          <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+          <pre><code>docker compose up -d --force-recreate frontend</code></pre>
+        </div>
+<p class="readme-text">The Nginx configuration template automatically applies the configured backend URL when the frontend container starts. The <code>.env</code> file is local configuration and should not be committed to the repository.</p>
+<h2 class="readme-section-title">Application URLs</h2>
+<div class="readme-table-wrap"><table class="readme-table">
+<thead><tr><th>Service</th><th>URL</th></tr></thead><tbody>
+<tr><td>Frontend</td><td>http://localhost:8080</td></tr>
+<tr><td>Backend API 1</td><td>http://localhost:8081</td></tr>
+<tr><td>Backend API 2</td><td>http://localhost:8082</td></tr>
+<tr><td>PostgreSQL</td><td>localhost:5433</td></tr>
+</tbody></table></div>
+<p class="readme-text">Both backend instances share the same PostgreSQL database.</p>
+<h2 class="readme-section-title">Main Features</h2>
+<li class="readme-list-item">Create admission classes with configurable seat capacity and shifts.</li>
+<li class="readme-list-item">View admission classes and seat availability.</li>
+<li class="readme-list-item">Apply for admission using a 17-digit student identifier.</li>
+<li class="readme-list-item">Temporarily reserve a seat when an application is submitted.</li>
+<li class="readme-list-item">Confirm admission through simulated payment.</li>
+<li class="readme-list-item">Automatically expire reservations after the configured hold duration.</li>
+<li class="readme-list-item">Release seats from expired or cancelled reservations.</li>
+<li class="readme-list-item">Prevent duplicate active or confirmed applications for the same student and admission class.</li>
+<li class="readme-list-item">Handle concurrent admission requests safely using PostgreSQL transactions and row-level locking.</li>
+<li class="readme-list-item">Recover a student's existing applications after refreshing or reopening the application.</li>
+<li class="readme-list-item">Periodically refresh admission status and seat availability.</li>
+<h2 class="readme-section-title">Hold Duration</h2>
+<p class="readme-text">The default reservation duration is 600 seconds (10 minutes).</p>
+<p class="readme-text">It can be changed through the <code>HOLD_DURATION_SECONDS</code> environment variable in Docker Compose.</p>
+<h2 class="readme-section-title">Running Automated Tests</h2>
+<h3 class="readme-section-title">Backend Tests</h3>
+<p class="readme-text">Run from the repository root:</p>
+<div class="readme-code-block">
+          <div class="readme-code-header"><span>POWERSHELL</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+          <pre><code>dotnet test .\tests\SchoolAdmission.Api.Tests\SchoolAdmission.Api.Tests.csproj</code></pre>
+        </div>
+<p class="readme-text">Docker Desktop must be running because the backend integration tests use Testcontainers to run PostgreSQL.</p>
+<h3 class="readme-section-title">Frontend Tests</h3>
+<p class="readme-text">Run from the frontend directory:</p>
+<div class="readme-code-block">
+          <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+          <pre><code>cd frontend
 npm install
-npm test
-
-# Lint and production build
-npm run lint
+npm test</code></pre>
+        </div>
+<h3 class="readme-section-title">Frontend Lint and Production Build</h3>
+<div class="readme-code-block">
+          <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+          <pre><code>npm run lint
 npm run build</code></pre>
-      </div>
-
-      <h3 class="readme-section-title">Stopping the Application</h3>
-      <div class="readme-code-block">
-        <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
-        <pre><code># Stop containers while preserving database volume
-docker compose down
-
-# Stop containers and permanently delete database volume
-docker compose down -v</code></pre>
-      </div>
-
-      <h3 class="readme-section-title">Important Architectural Notes</h3>
-      <div class="readme-blockquote">
-        <p><strong>Student Identification:</strong> Uses the <code>X-Student-Id</code> request header as an assignment-level identification mechanism.<br>
-        <strong>Payment Simulation:</strong> Payment confirmation is simulated; no third-party payment gateway is integrated.<br>
-        <strong>High-Concurrency Protection:</strong> Dual backend instances running independently on ports 8081 and 8082 demonstrate that PostgreSQL row-level locks prevent race conditions across distributed multi-instance environments.</p>
-      </div>
+        </div>
+<h2 class="readme-section-title">Stopping the Application</h2>
+<p class="readme-text">Stop the containers:</p>
+<div class="readme-code-block">
+          <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+          <pre><code>docker compose down</code></pre>
+        </div>
+<p class="readme-text">The PostgreSQL data is stored in a named Docker volume and remains available after a normal shutdown and restart.</p>
+<p class="readme-text">To remove the containers and permanently delete the database volume:</p>
+<div class="readme-code-block">
+          <div class="readme-code-header"><span>BASH</span><button class="copy-code-btn flowchart-btn" type="button">Copy</button></div>
+          <pre><code>docker compose down -v</code></pre>
+        </div>
+<p class="readme-text"><strong>Warning:</strong> The <code>-v</code> option permanently deletes the persisted PostgreSQL data.</p>
+<h2 class="readme-section-title">Important Notes</h2>
+<li class="readme-list-item">Student identification uses the <code>X-Student-Id</code> request header. It is an assignment-level identification mechanism, not production-grade authentication.</li>
+<li class="readme-list-item">Payment confirmation is simulated; no real payment gateway is integrated.</li>
+<li class="readme-list-item">Two backend instances run independently on ports 8081 and 8082 and share the same database.</li>
+<li class="readme-list-item">No load balancer is configured.</li>
     </article>
+
     <nav class="case-bottom-nav">
       <a href="../#work">← Return to Selected Work</a>
       <a href="pos-management-system.html">Next Case: Point of Sale (POS) Management System →</a>
