@@ -372,6 +372,65 @@ body { font-size: 16px; line-height: 1.72; }
   transform: scale(1.03);
   filter: brightness(1) contrast(1.05);
 }
+
+.project-video-thumb {
+  position: relative;
+  width: 100%;
+  height: 270px;
+  overflow: hidden;
+  background: #06090c;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.project-preview-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  pointer-events: none;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+  filter: brightness(0.94) contrast(1.04);
+}
+.project-card:hover .project-preview-video {
+  transform: scale(1.025);
+  filter: brightness(1) contrast(1.05);
+}
+.video-status-tag {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  background: rgba(8, 12, 16, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+  color: var(--accent, #d9f36b);
+  font: 8px var(--mono, monospace);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.video-status-tag::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 6px #10b981;
+  animation: videoPulse 1.8s infinite ease-in-out;
+}
+@keyframes videoPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.85); }
+}
 .project-card-foot .case-link { display:inline-flex; align-items:center; gap:14px; color:var(--ink); font:600 9px var(--mono); letter-spacing:.09em; }
 .project-card-foot .case-link:hover { color:var(--accent); }
 .project-card-foot .case-link .round-arrow { margin-left:0; }
@@ -404,6 +463,6 @@ body { font-size: 16px; line-height: 1.72; }
 }
 @media (max-width: 640px) {
   .project-demand,.project-whitepaper,.project-rfp,.project-automation,.project-brand,.project-posm,.project-nlp,.project-ml { grid-column: 1 / -1; }
-  .project-brand .project-art,.project-posm .project-art,.project-media-thumb { min-height:220px; height:220px; }
+  .project-brand .project-art,.project-posm .project-art,.project-media-thumb,.project-video-thumb { min-height:220px; height:220px; }
   .brand-poster b { font-size:clamp(20px,8vw,35px); }
 }

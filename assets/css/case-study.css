@@ -97,3 +97,22 @@
   background: #06080a;
 }
 
+/* Video Showcase in Case Studies */
+.case-video-showcase {
+  margin: 36px 0 44px;
+  background: #06090c;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  max-height: 560px;
+}
+.case-video-showcase video,
+.case-showcase-video {
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+  object-fit: cover;
+  display: block;
+}
+

@@ -404,4 +404,49 @@
 
   const year = document.querySelector("#year");
   if (year) year.textContent = new Date().getFullYear();
+
+  // Project preview videos: auto-play / auto-cycle seamlessly on scroll
+  const setupPreviewVideos = () => {
+    const videos = [...document.querySelectorAll(".project-preview-video, .case-showcase-video")];
+    if (!videos.length) return;
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const video = entry.target;
+          if (entry.isIntersecting) {
+            const playPromise = video.play();
+            if (playPromise !== undefined) {
+              playPromise.catch(() => {});
+            }
+          } else {
+            video.pause();
+          }
+        });
+      }, {
+        threshold: 0.15,
+        rootMargin: "80px 0px 80px 0px"
+      });
+
+      videos.forEach(video => {
+        video.muted = true;
+        video.loop = true;
+        video.setAttribute("playsinline", "");
+        video.setAttribute("webkit-playsinline", "");
+        observer.observe(video);
+      });
+    } else {
+      videos.forEach(v => {
+        v.muted = true;
+        v.loop = true;
+        v.play().catch(() => {});
+      });
+    }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupPreviewVideos);
+  } else {
+    setupPreviewVideos();
+  }
 })();
