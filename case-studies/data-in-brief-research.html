@@ -70,6 +70,7 @@
       <img src="../assets/images/data-in-brief-infographic.png" alt="ELSEVIER DATA IN BRIEF // BANGLA CORPUS Infographic &amp; Architecture" loading="lazy">
     </div>
 
+    
     <!-- AUTHENTIC MERMAID ARCHITECTURE SUITE -->
     <section class="visualizer-suite" id="visualizer-suite">
       <div class="visualizer-header">
@@ -79,8 +80,8 @@
         </div>
         <div class="visualizer-tabs">
           <button class="vis-tab-btn is-active" type="button" data-target-view="flowchart">[01. ARCHITECTURE FLOWCHART]</button>
-          <button class="vis-tab-btn" type="button" data-target-view="er-model">[02. ER DATA MODEL]</button>
-          <button class="vis-tab-btn" type="button" data-target-view="pr-workflow">[03. PR &amp; LIFECYCLE WORKFLOW]</button>
+          
+          <button class="vis-tab-btn" type="button" data-target-view="pr-workflow">[02. PR &amp; LIFECYCLE WORKFLOW]</button>
         </div>
       </div>
 
@@ -141,46 +142,7 @@ flowchart TD
         </div>
       </div>
 
-      <!-- VIEW 2: ER DATA MODEL -->
-      <div class="vis-view-panel" data-view-id="er-model">
-        <div class="vis-controls-strip">
-          <div class="vis-hint">
-            <span>[ER MODEL]</span>
-            <span>Exact relational entity relationship schema &amp; key constraints. Hover to trace dependencies.</span>
-          </div>
-          <div class="vis-btn-group">
-            <button class="vis-action-btn" type="button" data-action="highlight-er">TRACE RELATIONS</button>
-          </div>
-        </div>
-
-        <div class="mermaid-diagram-stage">
-          <div class="mermaid">
-erDiagram
-    COMMON_EVENT ||--o{ OUTLET_ARTICLE : published_by
-
-    COMMON_EVENT {
-        int SL PK "Unique Event Serial (1 to 1056)"
-        string Title "Common Event Headline in Bangla"
-        date Date "Publication Date (YYYY-MM-DD)"
-    }
-
-    OUTLET_ARTICLE {
-        int ArticleId PK
-        int EventSL FK "References COMMON_EVENT.SL"
-        string NewspaperName "Prothom Alo | Inqilab | Ittefaq | Pratidin | Kantho"
-        string ArticleURL "Source Permalink"
-        string Headline "Newspaper Specific Headline"
-        text Description "Full Article Description / Excerpt"
-        int WordCount "Article Body Word Count"
-    }
-          </div>
-        </div>
-
-        <div class="diagram-telemetry-strip" data-telemetry-for="er-model">
-          <span class="telemetry-badge">SCHEMA TELEMETRY</span>
-          <span class="telemetry-status">ACID relational schema verified. Entity keys, attributes, and foreign keys active.</span>
-        </div>
-      </div>
+      
 
       <!-- VIEW 3: PR & LIFECYCLE WORKFLOW -->
       <div class="vis-view-panel" data-view-id="pr-workflow">

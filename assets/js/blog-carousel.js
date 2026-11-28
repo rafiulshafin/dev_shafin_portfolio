@@ -393,7 +393,7 @@
             <h2 id="blog-reader-title" data-reader-title>Field note</h2>
           </div>
           <div class="blog-reader-actions">
-            <a class="blog-reader-source" data-reader-source href="#" target="_blank" rel="noopener">OPEN ARTICLE ↗</a>
+            <a class="blog-reader-source" data-reader-source href="#" target="_blank" rel="noopener">OPEN FULL PAGE ↗</a>
             <button class="blog-reader-close" type="button" aria-label="Close article" title="Close article"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button>
           </div>
         </header>

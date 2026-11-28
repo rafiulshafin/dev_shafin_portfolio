@@ -76,5 +76,5 @@ Live Repository: [https://github.com/rafiulshafin/dev_shafin_portfolio](https://
 * **Email**: [rafiulshafin007@gmail.com](mailto:rafiulshafin007@gmail.com)
 * **Phone**: [+880 1737701127](tel:+8801737701127)
 * **GitHub**: [@rafiulshafin](https://github.com/rafiulshafin)
-* **LinkedIn**: [Rafiul Hasan Shafin](https://www.linkedin.com/in/rafiulshafin)
+* **LinkedIn**: [Rafiul Hasan Shafin](https://www.linkedin.com/in/rafiulhasanshafin/)
 * **Location**: Dhaka, Bangladesh

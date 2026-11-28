@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0d">
+  <title>The Illusion of 'Eventual Consistency': When Business Reality Demands Hard ACID Locks — Rafiul Hasan Shafin</title>
+  <meta name="description" content="Modern tech culture worships microservices and eventual consistency, but in high-stakes domains like school seat allocations and ticket bookings, 'eventually consistent' is just a polite euphemism for double-booking. Why pessimistic row locks are often the most mature architecture.">
+  <meta name="author" content="Rafiul Hasan Shafin">
+  <link rel="canonical" href="https://shafin.dev/blogs/1/">
+  <meta property="og:site_name" content="Rafiul Hasan Shafin">
+  <meta property="og:title" content="The Illusion of 'Eventual Consistency': When Business Reality Demands Hard ACID Locks">
+  <meta property="og:description" content="Modern tech culture worships microservices and eventual consistency, but in high-stakes domains like school seat allocations and ticket bookings, 'eventually consistent' is just a polite euphemism for double-booking. Why pessimistic row locks are often the most mature architecture.">
+  <meta property="og:image" content="/blogs/Blog_Thunbnails/BT1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Illusion of 'Eventual Consistency': When Business Reality Demands Hard ACID Locks">
+  <meta name="twitter:description" content="Modern tech culture worships microservices and eventual consistency, but in high-stakes domains like school seat allocations and ticket bookings, 'eventually consistent' is just a polite euphemism for double-booking. Why pessimistic row locks are often the most mature architecture.">
+  <meta name="twitter:image" content="/blogs/Blog_Thunbnails/BT1.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site-bundle.css">
+  <link rel="stylesheet" href="/assets/css/blog-index.css">
+  <link rel="stylesheet" href="/assets/css/readme-typography.css">
+  <link rel="stylesheet" href="/assets/css/case-overlay-frame.css">
+  <link rel="stylesheet" href="/assets/css/target-cursor.css">
+  <style>
+    .article-shell { max-width: 900px; margin: 0 auto; padding: 48px var(--page-gutter, 24px) 100px; }
+    .article-kicker { display: flex; align-items: center; gap: 10px; color: var(--accent, #d9f36b); font: 10px var(--mono, monospace); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 20px; }
+    .article-kicker span { color: var(--muted, #8b949e); }
+    .article-title { font: 700 clamp(32px, 5vw, 54px)/1.1 var(--display, sans-serif); letter-spacing: -0.05em; color: var(--ink, #f0f6fc); margin: 0 0 20px; }
+    .article-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--faint, #6e7681); font: 11px var(--mono, monospace); margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid var(--line, rgba(255,255,255,0.1)); }
+    .article-meta b { color: var(--ink, #f0f6fc); font-weight: 500; }
+    .article-hero-media { width: 100%; border-radius: 6px; overflow: hidden; margin-bottom: 44px; border: 1px solid var(--line, rgba(255,255,255,0.12)); box-shadow: 0 12px 36px rgba(0,0,0,0.5); }
+    .article-hero-media img { width: 100%; height: auto; max-height: 520px; object-fit: cover; display: block; }
+    .article-nav-row { display: flex; justify-content: space-between; align-items: center; padding: 32px 0; margin-top: 64px; border-top: 1px solid var(--line, rgba(255,255,255,0.12)); font: 11px var(--mono, monospace); text-transform: uppercase; }
+    .article-nav-row a { color: var(--muted, #8b949e); display: inline-flex; align-items: center; gap: 8px; }
+    .article-nav-row a:hover { color: var(--accent, #d9f36b); }
+  </style>
+</head>
+<body>
+  <header class="index-nav">
+    <a class="wordmark" href="/">shafin<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="/#about">About</a>
+      <a href="/#work">Selected work</a>
+      <a class="current" href="/blogs/">Writing</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <a class="nav-back" href="/blogs/">All Articles ↗</a>
+  </header>
+
+  <main>
+    <article class="article-shell">
+      <div class="article-kicker">
+        <span class="live-dot" style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#10b981;"></span>
+        FIELD NOTE / 01 <span>—</span> Distributed Systems & Databases <span>—</span> 2026-11-20
+      </div>
+      <h1 class="article-title">The Illusion of 'Eventual Consistency': When Business Reality Demands Hard ACID Locks</h1>
+      <div class="article-meta">
+        <span>AUTHOR: <b>Rafiul Hasan Shafin</b></span>
+        <span>READ TIME: <b>6 min read</b></span>
+        <span>DATE: <b>2026-11-20</b></span>
+      </div>
+
+      <div class="article-hero-media">
+        <img src="/blogs/Blog_Thunbnails/BT1.png" alt="Architectural visualization representing pessimistic row-level locking versus distributed race conditions." loading="eager">
+      </div>
+
+      <div class="readme-body" style="font-size:16px;line-height:1.9;">
+        <p class="readme-text">*If you ask ten software architects about handling scale, eight of them will reflexively pitch message queues, asynchronous reconciliation, and eventual consistency. But if you are holding the last available seat in an admission class or an opening-night IMAX screening, 'eventually consistent' is just a polite engineering euphemism for: we just sold your seat to someone else.*</p>
+<p class="readme-text">In distributed systems design, there is an unspoken peer pressure to treat relational database locks as relics of the past. The industry spent a decade preaching that every application must decouple its persistence layer into event streams, saga orchestrators, and multi-region asynchronous replicas. And for social media feeds or product view counts, that trade-off is obviously correct: nobody cares if a like counter lags behind by four hundred milliseconds.</p>
+<p class="readme-text">But the moment digital transactions map directly to finite, physical resources—whether that is a school admission seat, an operating theatre schedule, or a limited merchandise drop—the physics of consistency change completely.</p>
+<h2 class="readme-section-title">The Cost of the "Happy Path" Assumption</h2>
+<p class="readme-text">When engineers design systems using optimistic concurrency or asynchronous event queues, they are making a quiet bet on the "happy path." They assume that conflict rates will remain statistically negligible.</p>
+<p class="readme-text">In low-traffic testing, optimistic concurrency looks brilliant. You check the available seat count, you verify the student's eligibility, and you return a successful response in three milliseconds. But high-stakes systems do not fail during low traffic. They fail at 10:00:00 AM on registration morning, when four hundred parents and students concurrently click "Confirm Admission" for twelve remaining seats.</p>
+<p class="readme-text">In that millisecond window, forty independent application threads read <code>AvailableSeats = 12</code>. All forty threads pass validation. All forty dispatch asynchronous confirmation events to a message bus. And ten seconds later, your background reconciler wakes up and discovers that you have accepted forty students into a room with twelve desks.</p>
+<p class="readme-text">At that point, your architectural purity has created a real-world human crisis. Someone has to write an apologetic email explaining why a confirmed admission was suddenly cancelled.</p>
+<h2 class="readme-section-title">Why We Chose SELECT ... FOR UPDATE</h2>
+<p class="readme-text">While architecting the backend for our Concurrency-Safe School Admission System, we tested this exact scenario across two independent API containers (running on separate ports) firing simultaneous admission payloads against a shared PostgreSQL engine.</p>
+<p class="readme-text">Instead of hiding behind optimistic retries or distributed lock managers (like Redis Redlock, which introduces its own clock-drift failure modes and network partition vulnerabilities), we embraced PostgreSQL's native transactional engine:</p>
+<div class="readme-code-block">
+          <div class="readme-code-header"><span>SQL</span><button class="copy-code-btn" type="button">Copy</button></div>
+          <pre><code>BEGIN TRANSACTION ISOLATION LEVEL READ COMMITTED;
+
+-- Acquire an exclusive pessimistic row-level lock on the specific admission class
+SELECT "Id", "Capacity", "ReservedSeats", "AvailableSeats"
+FROM "AdmissionClasses"
+WHERE "Id" = @ClassId
+FOR UPDATE;
+
+-- Evaluate remaining quota under strict serial execution
+IF ("AvailableSeats" &gt; 0) THEN
+    UPDATE "AdmissionClasses"
+    SET "AvailableSeats" = "AvailableSeats" - 1,
+        "ReservedSeats" = "ReservedSeats" + 1
+    WHERE "Id" = @ClassId;
+
+    INSERT INTO "StudentApplications" ("StudentId", "ClassId", "Status", "HoldExpiresAt")
+    VALUES (@StudentId, @ClassId, 'Pending', NOW() + INTERVAL '600 seconds');
+    
+    COMMIT;
+ELSE
+    ROLLBACK;
+    -- Return deterministic 409 Conflict immediately to the client
+END IF;</code></pre>
+        </div>
+<p class="readme-text">Notice what happens here. The row-level lock is scoped to *only* the single class being registered. Other classes remain completely unblocked and process in parallel. Because the lock duration is tightly bounded—it only guards the numeric counter decrement and application insertion, lasting less than two milliseconds—throughput remains exceptionally high.</p>
+<p class="readme-text">Most importantly: the double-booking rate is mathematically zero. Not 0.01%. Exactly zero.</p>
+<h2 class="readme-section-title">The Graceful Hold and the Sweep Worker</h2>
+<p class="readme-text">Pessimistic locking solves the collision problem, but it introduces a secondary challenge: what happens if a user claims a seat and walks away without paying?</p>
+<p class="readme-text">If you permanently allocate the seat immediately, malicious or indecisive users can exhaust an entire school's capacity in two minutes. If you don't allocate it, you risk race conditions during checkout.</p>
+<p class="readme-text">The elegant resolution is a two-phase temporal hold pattern:</p>
+<p class="readme-text">1. <strong>Acquire Temporary Hold</strong>: Under the row-level lock, increment <code>ReservedSeats</code>, decrement <code>AvailableSeats</code>, and stamp a <code>HoldExpiresAt</code> timestamp with a 10-minute TTL.</p>
+<p class="readme-text">2. <strong>Asynchronous Sweeper</strong>: A background <code>IHostedService</code> cron worker sweeps the database every fifteen seconds. Any application whose status is still <code>Pending</code> and whose <code>HoldExpiresAt < NOW()</code> is released back to the general pool within an atomic transaction.</p>
+<p class="readme-text">3. <strong>Simulated Payment Gate</strong>: If payment confirms within the 10-minute window, the status changes to <code>Confirmed</code> and the reservation becomes permanent.</p>
+<h2 class="readme-section-title">Architecture Is About Choosing Your Pain</h2>
+<p class="readme-text">Every architectural choice is a trade-off. Eventual consistency trades transactional correctness for raw write availability. Strong ACID locking trades infinite horizontal write scalability for deterministic correctness.</p>
+<p class="readme-text">As software engineers, our responsibility is to recognize which failure mode our users can tolerate. If a tweet arrives out of order, nobody is harmed. But if a student is promised an education and then denied at the door because an asynchronous queue dropped an event, our engineering has failed where it mattered most.</p>
+<p class="readme-text">Sometimes, the most sophisticated design is not the one with the most moving cloud parts—it is the one that lets the database do what it was built to do best.</p>
+      </div>
+
+      <div class="article-nav-row">
+        <span></span>
+        <a href="/blogs/">View Archive Index ↗</a>
+        <a href="/blogs/2/">Next: Field Note 02 →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="index-footer">
+    <a class="wordmark" href="/">shafin<span>.</span></a>
+    <p>Research, systems architecture, and the work behind them.</p>
+    <a href="/#contact">Have a conversation ↗</a>
+  </footer>
+</body>
+</html>

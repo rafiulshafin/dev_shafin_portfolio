@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0d">
+  <title>Why ELECTRA Punches Above Its Weight: Hard Lessons in Transformer Discriminator Training — Rafiul Hasan Shafin</title>
+  <meta name="description" content="When fine-tuning transformers on noisy social media text, BERT's masked-language model approach wastes 85% of token compute. How ELECTRA's replaced-token discriminator achieves 100% accuracy with a fraction of the parameters.">
+  <meta name="author" content="Rafiul Hasan Shafin">
+  <link rel="canonical" href="https://shafin.dev/blogs/2/">
+  <meta property="og:site_name" content="Rafiul Hasan Shafin">
+  <meta property="og:title" content="Why ELECTRA Punches Above Its Weight: Hard Lessons in Transformer Discriminator Training">
+  <meta property="og:description" content="When fine-tuning transformers on noisy social media text, BERT's masked-language model approach wastes 85% of token compute. How ELECTRA's replaced-token discriminator achieves 100% accuracy with a fraction of the parameters.">
+  <meta property="og:image" content="/blogs/Blog_Thunbnails/BT2.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why ELECTRA Punches Above Its Weight: Hard Lessons in Transformer Discriminator Training">
+  <meta name="twitter:description" content="When fine-tuning transformers on noisy social media text, BERT's masked-language model approach wastes 85% of token compute. How ELECTRA's replaced-token discriminator achieves 100% accuracy with a fraction of the parameters.">
+  <meta name="twitter:image" content="/blogs/Blog_Thunbnails/BT2.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site-bundle.css">
+  <link rel="stylesheet" href="/assets/css/blog-index.css">
+  <link rel="stylesheet" href="/assets/css/readme-typography.css">
+  <link rel="stylesheet" href="/assets/css/case-overlay-frame.css">
+  <link rel="stylesheet" href="/assets/css/target-cursor.css">
+  <style>
+    .article-shell { max-width: 900px; margin: 0 auto; padding: 48px var(--page-gutter, 24px) 100px; }
+    .article-kicker { display: flex; align-items: center; gap: 10px; color: var(--accent, #d9f36b); font: 10px var(--mono, monospace); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 20px; }
+    .article-kicker span { color: var(--muted, #8b949e); }
+    .article-title { font: 700 clamp(32px, 5vw, 54px)/1.1 var(--display, sans-serif); letter-spacing: -0.05em; color: var(--ink, #f0f6fc); margin: 0 0 20px; }
+    .article-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--faint, #6e7681); font: 11px var(--mono, monospace); margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid var(--line, rgba(255,255,255,0.1)); }
+    .article-meta b { color: var(--ink, #f0f6fc); font-weight: 500; }
+    .article-hero-media { width: 100%; border-radius: 6px; overflow: hidden; margin-bottom: 44px; border: 1px solid var(--line, rgba(255,255,255,0.12)); box-shadow: 0 12px 36px rgba(0,0,0,0.5); }
+    .article-hero-media img { width: 100%; height: auto; max-height: 520px; object-fit: cover; display: block; }
+    .article-nav-row { display: flex; justify-content: space-between; align-items: center; padding: 32px 0; margin-top: 64px; border-top: 1px solid var(--line, rgba(255,255,255,0.12)); font: 11px var(--mono, monospace); text-transform: uppercase; }
+    .article-nav-row a { color: var(--muted, #8b949e); display: inline-flex; align-items: center; gap: 8px; }
+    .article-nav-row a:hover { color: var(--accent, #d9f36b); }
+  </style>
+</head>
+<body>
+  <header class="index-nav">
+    <a class="wordmark" href="/">shafin<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="/#about">About</a>
+      <a href="/#work">Selected work</a>
+      <a class="current" href="/blogs/">Writing</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <a class="nav-back" href="/blogs/">All Articles ↗</a>
+  </header>
+
+  <main>
+    <article class="article-shell">
+      <div class="article-kicker">
+        <span class="live-dot" style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#10b981;"></span>
+        FIELD NOTE / 02 <span>—</span> Deep Learning & NLP <span>—</span> 2026-11-21
+      </div>
+      <h1 class="article-title">Why ELECTRA Punches Above Its Weight: Hard Lessons in Transformer Discriminator Training</h1>
+      <div class="article-meta">
+        <span>AUTHOR: <b>Rafiul Hasan Shafin</b></span>
+        <span>READ TIME: <b>5 min read</b></span>
+        <span>DATE: <b>2026-11-21</b></span>
+      </div>
+
+      <div class="article-hero-media">
+        <img src="/blogs/Blog_Thunbnails/BT2.png" alt="Comparison graph showing token replacement discriminator versus masked language model loss curves." loading="eager">
+      </div>
+
+      <div class="readme-body" style="font-size:16px;line-height:1.9;">
+        <p class="readme-text">*In modern machine learning, the default impulse is almost always brute force: if your model isn't generalizing, throw more layers, more parameters, and larger context windows at it. But when you look closely at how transformers actually compute loss during training, parameter count is often an expensive distraction from training efficiency.*</p>
+<p class="readme-text">During our research comparing transformer architectures on social media sentiment analysis, we pitted the standard benchmark <code>bert-base-uncased</code> (110 million parameters) against <code>google/electra-small-discriminator</code> (roughly 14 million parameters).</p>
+<p class="readme-text">On paper, BERT should have comfortably outpaced the smaller model across noisy, informal text. Instead, on our primary benchmark dataset, ELECTRA delivered a clean 100.00% accuracy and a 1.000 F1-score, while BERT plateaued at 97.85%. More strikingly, on a secondary, highly imbalanced dataset, ELECTRA achieved 51.01% accuracy compared to BERT’s 34.00%.</p>
+<p class="readme-text">The reason for this delta isn't magic. It lies in a fundamental inefficiency baked into how masked language models (MLMs) learn.</p>
+<h2 class="readme-section-title">The 15% Blind Spot of Masked Language Modeling</h2>
+<p class="readme-text">To understand why BERT leaves performance on the table, you have to look at its pre-training objective. In standard BERT pre-training:</p>
+<p class="readme-text">1. You take an input sequence: <code>[The, movie, was, surprisingly, fantastic]</code>.</p>
+<p class="readme-text">2. You randomly mask roughly 15% of the tokens: <code>[The, movie, was, [MASK], fantastic]</code>.</p>
+<p class="readme-text">3. The model calculates cross-entropy loss *only* on predicting the hidden 15%.</p>
+<p class="readme-text">Think about what that means for gradient updates. In every forward-backward pass through all twelve transformer encoder layers, 85% of the tokens in the sequence provide <strong>zero direct supervisory signal</strong>. The model spends massive GPU cycles computing representations for eighty-five out of a hundred words, but only gets penalized or rewarded for predicting the remaining fifteen.</p>
+<p class="readme-text">In large-scale web scraping with hundreds of billions of tokens, you can eventually brute-force your way past this inefficiency. But when you are fine-tuning on domain-specific corpora, that training waste directly degrades the model’s sensitivity to subtle contextual shifts.</p>
+<h2 class="readme-section-title">Replaced Token Detection: Every Token Counts</h2>
+<p class="readme-text">ELECTRA (Efficiently Learning an Encoder that Classifies Token Replacements Accurately) fundamentally changes the loss formulation.</p>
+<p class="readme-text">Instead of masking tokens with a generic <code>[MASK]</code> symbol, ELECTRA pairs two neural networks:</p>
+<ul class="readme-list">
+<li class="readme-list-item"><strong>A Small Generator</strong>: A lightweight masked language model that proposes plausible replacements for masked words.</li>
+<li class="readme-list-item"><strong>A Discriminator</strong>: The actual model we care about. Its job is not to predict the original word from a dictionary of 30,000 vocabulary items. Its job is binary classification: *was this token replaced by the generator, or is it original?*</li>
+</ul>
+<div class="readme-code-block">
+          <div class="readme-code-header"><span>TEXT</span><button class="copy-code-btn" type="button">Copy</button></div>
+          <pre><code>Input Sequence:      [ The,  actor,   delivered,  a,   terrific,  performance ]
+Generator corrupts:  [ The,  driver,  delivered,  a,   terrific,  performance ]
+                           ↑ (generator replaced "actor" with "driver")
+Discriminator Label: [ O,       R,       O,       O,      O,          O       ]
+                     (O = Original, R = Replaced)</code></pre>
+        </div>
+<p class="readme-text">Look at the difference: the discriminator produces a loss over <strong>every single token in the sequence</strong>.</p>
+<p class="readme-text">If a sentence has thirty tokens, the discriminator receives thirty gradients per pass, not four. It forces every token position to actively learn semantic plausibility, syntactic coherence, and sentiment valence.</p>
+<h2 class="readme-section-title">Why This Matters for Social Media Sentiment</h2>
+<p class="readme-text">Social media text is notorious for informal syntax, slang, rapid mood transitions, and erratic punctuation. In a tweet like *"The UI looks clean, but honestly the latency makes me want to throw my laptop"*, the sentiment hinges on the contrastive connective *"but"* and the emotional weight of *"latency"*.</p>
+<p class="readme-text">When BERT masks one of those critical transition words, it struggles to infer the whole picture because the surrounding context is stripped. But ELECTRA's discriminator evaluates the whole sentence intact: every word must justify its presence against subtle generator replacements.</p>
+<p class="readme-text">During fine-tuning, when we attached a classification head on ELECTRA's discriminator outputs:</p>
+<ul class="readme-list">
+<li class="readme-list-item"><strong>Optimizer</strong>: AdamW with a linear warmup scheduler and weight decay of 0.01.</li>
+<li class="readme-list-item"><strong>Batch Size</strong>: 16 with maximum sequence truncation at 128 tokens.</li>
+<li class="readme-list-item"><strong>Learning Rate</strong>: $2 \times 10^{-5}$ over 5 epochs.</li>
+</ul>
+<p class="readme-text">ELECTRA converged in half the wall-clock time required by BERT, while maintaining sharper decision boundaries between subtle neutral and negative polarities.</p>
+<h2 class="readme-section-title">Engineering Takeaway</h2>
+<p class="readme-text">Bigger is not automatically better. As machine learning practitioners, we often jump to the largest model our GPU VRAM can fit, treating pre-trained weights as black boxes.</p>
+<p class="readme-text">ELECTRA proves that a more thoughtful loss formulation can beat a model with eight times the parameter footprint. When building production NLP systems where inference latency, memory footprint, and edge deployment matter, look for architectures that extract maximum information from every single token.</p>
+      </div>
+
+      <div class="article-nav-row">
+        <a href="/blogs/1/">← Previous: Field Note 01</a>
+        <a href="/blogs/">View Archive Index ↗</a>
+        <a href="/blogs/3/">Next: Field Note 03 →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="index-footer">
+    <a class="wordmark" href="/">shafin<span>.</span></a>
+    <p>Research, systems architecture, and the work behind them.</p>
+    <a href="/#contact">Have a conversation ↗</a>
+  </footer>
+</body>
+</html>

@@ -70,6 +70,7 @@
       <img src="../assets/images/smart-irrigation-infographic.png" alt="SMART IRRIGATION IOT PLATFORM Infographic &amp; Architecture" loading="lazy">
     </div>
 
+    
     <!-- AUTHENTIC MERMAID ARCHITECTURE SUITE -->
     <section class="visualizer-suite" id="visualizer-suite">
       <div class="visualizer-header">
@@ -79,8 +80,8 @@
         </div>
         <div class="visualizer-tabs">
           <button class="vis-tab-btn is-active" type="button" data-target-view="flowchart">[01. ARCHITECTURE FLOWCHART]</button>
-          <button class="vis-tab-btn" type="button" data-target-view="er-model">[02. ER DATA MODEL]</button>
-          <button class="vis-tab-btn" type="button" data-target-view="pr-workflow">[03. PR &amp; LIFECYCLE WORKFLOW]</button>
+          
+          <button class="vis-tab-btn" type="button" data-target-view="pr-workflow">[02. PR &amp; LIFECYCLE WORKFLOW]</button>
         </div>
       </div>
 
@@ -136,64 +137,7 @@ flowchart TD
         </div>
       </div>
 
-      <!-- VIEW 2: ER DATA MODEL -->
-      <div class="vis-view-panel" data-view-id="er-model">
-        <div class="vis-controls-strip">
-          <div class="vis-hint">
-            <span>[ER MODEL]</span>
-            <span>Exact relational entity relationship schema &amp; key constraints. Hover to trace dependencies.</span>
-          </div>
-          <div class="vis-btn-group">
-            <button class="vis-action-btn" type="button" data-action="highlight-er">TRACE RELATIONS</button>
-          </div>
-        </div>
-
-        <div class="mermaid-diagram-stage">
-          <div class="mermaid">
-erDiagram
-    EDGE_DEVICE ||--o{ SENSOR_READING : captures
-    EDGE_DEVICE ||--o{ ACTUATOR_EVENT : triggers
-    EDGE_DEVICE ||--o{ CLOUD_TELEMETRY : transmits
-
-    EDGE_DEVICE {
-        string deviceId PK "ESP8266_MAC"
-        string firmwareVersion "v1.4.2"
-        string location "Zone_A_Field"
-    }
-
-    SENSOR_READING {
-        int id PK
-        string deviceId FK
-        int moistureRaw "ADC 0-1023"
-        float moisturePercent "0-100%"
-        int waterLevelMm "Millimeters"
-        datetime timestamp "DS1307 RTC"
-    }
-
-    ACTUATOR_EVENT {
-        int eventId PK
-        string deviceId FK
-        string pumpState "ON | OFF"
-        string triggerReason "Moisture Low | Safety Cutoff"
-        int durationSec
-    }
-
-    CLOUD_TELEMETRY {
-        int packetId PK
-        string channelId "ThingSpeak Channel"
-        float field1_moisture
-        float field2_depth
-        int field3_relayState
-        timestamp sentAt
-    }
-          </div>
-        </div>
-
-        <div class="diagram-telemetry-strip" data-telemetry-for="er-model">
-          <span class="telemetry-badge">SCHEMA TELEMETRY</span>
-          <span class="telemetry-status">ACID relational schema verified. Entity keys, attributes, and foreign keys active.</span>
-        </div>
-      </div>
+      
 
       <!-- VIEW 3: PR & LIFECYCLE WORKFLOW -->
       <div class="vis-view-panel" data-view-id="pr-workflow">

@@ -70,6 +70,7 @@
       <img src="../assets/images/traffic-accident-prediction.png" alt="TRAFFIC ACCIDENT ML MODEL Infographic &amp; Architecture" loading="lazy">
     </div>
 
+    
     <!-- AUTHENTIC MERMAID ARCHITECTURE SUITE -->
     <section class="visualizer-suite" id="visualizer-suite">
       <div class="visualizer-header">
@@ -79,8 +80,8 @@
         </div>
         <div class="visualizer-tabs">
           <button class="vis-tab-btn is-active" type="button" data-target-view="flowchart">[01. ARCHITECTURE FLOWCHART]</button>
-          <button class="vis-tab-btn" type="button" data-target-view="er-model">[02. ER DATA MODEL]</button>
-          <button class="vis-tab-btn" type="button" data-target-view="pr-workflow">[03. PR &amp; LIFECYCLE WORKFLOW]</button>
+          
+          <button class="vis-tab-btn" type="button" data-target-view="pr-workflow">[02. PR &amp; LIFECYCLE WORKFLOW]</button>
         </div>
       </div>
 
@@ -141,67 +142,7 @@ flowchart TD
         </div>
       </div>
 
-      <!-- VIEW 2: ER DATA MODEL -->
-      <div class="vis-view-panel" data-view-id="er-model">
-        <div class="vis-controls-strip">
-          <div class="vis-hint">
-            <span>[ER MODEL]</span>
-            <span>Exact relational entity relationship schema &amp; key constraints. Hover to trace dependencies.</span>
-          </div>
-          <div class="vis-btn-group">
-            <button class="vis-action-btn" type="button" data-action="highlight-er">TRACE RELATIONS</button>
-          </div>
-        </div>
-
-        <div class="mermaid-diagram-stage">
-          <div class="mermaid">
-erDiagram
-    INCIDENT_RECORD ||--o{ FEATURE_VECTOR : encoded_into
-    FEATURE_VECTOR ||--o{ PREDICTION_RESULT : classified_by
-
-    INCIDENT_RECORD {
-        int incidentId PK
-        string Weather "Sunny | Rainy | Foggy"
-        string Road_Type "Highway | Urban | Rural"
-        string Time_of_day "Morning | Afternoon | Night"
-        string Traffic_Density "Low | Medium | High"
-        int Speed_Limit "km/h"
-        int Number_Of_Vehicles "count"
-        boolean Driver_Alcohol "0 or 1"
-        string Road_Condition "Dry | Wet | Icy"
-        int Driver_Age "years"
-        int Driver_Experience "years"
-        string Road_Light "Daylight | Dark | Streetlights"
-        int Accident_Target "1 = Accident, 0 = No Accident"
-    }
-
-    FEATURE_VECTOR {
-        int vectorId PK
-        int incidentId FK
-        float scaled_speedLimit
-        float scaled_driverAge
-        float scaled_experience
-        int[] oneHot_weather
-        int[] oneHot_roadType
-        int[] oneHot_timeOfDay
-    }
-
-    PREDICTION_RESULT {
-        int predId PK
-        int vectorId FK
-        string model "Random Forest"
-        int predictedClass "1 or 0"
-        float accidentProbability "0.0 - 1.0"
-        boolean isFalseNegative "High Stakes Safety Flag"
-    }
-          </div>
-        </div>
-
-        <div class="diagram-telemetry-strip" data-telemetry-for="er-model">
-          <span class="telemetry-badge">SCHEMA TELEMETRY</span>
-          <span class="telemetry-status">ACID relational schema verified. Entity keys, attributes, and foreign keys active.</span>
-        </div>
-      </div>
+      
 
       <!-- VIEW 3: PR & LIFECYCLE WORKFLOW -->
       <div class="vis-view-panel" data-view-id="pr-workflow">
