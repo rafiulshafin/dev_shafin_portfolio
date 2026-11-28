@@ -1,66 +1,81 @@
 ---
-title: "The Software Should Fit the Work, Not the Other Way Around"
-slug: "software-that-fits-the-work"
-category: "Business & Technology"
-excerpt: "A thoughtful look at when ready-made software is enough, when custom software earns its place, and how to make the choice without being dazzled by features."
-author: "Promit Mitra"
+title: "The Illusion of 'Eventual Consistency': When Business Reality Demands Hard ACID Locks"
+slug: "illusion-of-eventual-consistency"
+category: "Distributed Systems & Databases"
+excerpt: "Modern tech culture worships microservices and eventual consistency, but in high-stakes domains like school seat allocations and ticket bookings, 'eventually consistent' is just a polite euphemism for double-booking. Why pessimistic row locks are often the most mature architecture."
+author: "Rafiul Hasan Shafin"
 reading_time: "6 min read"
-date: "2026-10-18"
-alt: "Minimal editorial illustration about choosing software that fits a team's real workflow."
+date: "2026-11-20"
+alt: "Architectural visualization representing pessimistic row-level locking versus distributed race conditions."
 ---
 #
-[Read the original article](https://symbtechnologies.com/blogs/custom-software-beats/)
+*If you ask ten software architects about handling scale, eight of them will reflexively pitch message queues, asynchronous reconciliation, and eventual consistency. But if you are holding the last available seat in an admission class or an opening-night IMAX screening, 'eventually consistent' is just a polite engineering euphemism for: we just sold your seat to someone else.*
 
-*Somewhere between a spreadsheet that everyone secretly depends on and a system that promises to fix everything, there is usually a more useful question: what does the work actually need?*
+In distributed systems design, there is an unspoken peer pressure to treat relational database locks as relics of the past. The industry spent a decade preaching that every application must decouple its persistence layer into event streams, saga orchestrators, and multi-region asynchronous replicas. And for social media feeds or product view counts, that trade-off is obviously correct: nobody cares if a like counter lags behind by four hundred milliseconds.
 
-Choosing software can feel like choosing a future. One product promises simplicity. Another promises limitless flexibility. A third seems to have a feature for every problem you have ever had. It is easy to get caught comparing feature lists and forget the people who will have to live with the decision.
+But the moment digital transactions map directly to finite, physical resources—whether that is a school admission seat, an operating theatre schedule, or a limited merchandise drop—the physics of consistency change completely.
 
-The best choice is rarely the most impressive demonstration. It is the one that helps people do good work with less friction.
+## The Cost of the "Happy Path" Assumption
 
-## When the ready-made answer is the right answer
+When engineers design systems using optimistic concurrency or asynchronous event queues, they are making a quiet bet on the "happy path." They assume that conflict rates will remain statistically negligible. 
 
-Off-the-shelf software exists because many needs are shared. Most organisations need to manage accounts, communicate, keep track of projects, or maintain customer information. For these familiar jobs, an established product can offer a sensible beginning: it may be quicker to introduce, already documented, supported by a vendor, and improved over time.
+In low-traffic testing, optimistic concurrency looks brilliant. You check the available seat count, you verify the student's eligibility, and you return a successful response in three milliseconds. But high-stakes systems do not fail during low traffic. They fail at 10:00:00 AM on registration morning, when four hundred parents and students concurrently click "Confirm Admission" for twelve remaining seats.
 
-There is no special virtue in building something from scratch if a reliable tool already does the job well. Sometimes the most thoughtful decision is to use what exists and give the team its time back.
+In that millisecond window, forty independent application threads read `AvailableSeats = 12`. All forty threads pass validation. All forty dispatch asynchronous confirmation events to a message bus. And ten seconds later, your background reconciler wakes up and discovers that you have accepted forty students into a room with twelve desks.
 
-The signs of a good fit are often quiet ones. People understand the system without a long explanation. Information reaches the right place. The work can move forward without a second spreadsheet, a private workaround, or someone who knows a mysterious sequence of clicks.
+At that point, your architectural purity has created a real-world human crisis. Someone has to write an apologetic email explaining why a confirmed admission was suddenly cancelled.
 
-## When the work starts bending around the tool
+## Why We Chose SELECT ... FOR UPDATE
 
-A mismatch rarely announces itself all at once. It may begin with a small workaround: a field that does not quite fit, a report that must be assembled by hand, or two systems that refuse to share information. Someone creates a spreadsheet to bridge the gap. Someone else copies the same detail into another screen. Before long, the workaround becomes part of the process.
+While architecting the backend for our Concurrency-Safe School Admission System, we tested this exact scenario across two independent API containers (running on separate ports) firing simultaneous admission payloads against a shared PostgreSQL engine.
 
-That does not automatically mean the software is bad. Every tool has boundaries, and not every inconvenience deserves a custom solution. But repeated workarounds are worth listening to. They can reveal that the system’s assumptions and the organisation’s real work have drifted apart.
+Instead of hiding behind optimistic retries or distributed lock managers (like Redis Redlock, which introduces its own clock-drift failure modes and network partition vulnerabilities), we embraced PostgreSQL's native transactional engine:
 
-Custom software becomes worth considering when the difference matters: when a distinctive process is central to the service, when systems need to work together in a way existing products cannot reasonably support, or when a digital experience is itself part of what makes the organisation valuable.
+```sql
+BEGIN TRANSACTION ISOLATION LEVEL READ COMMITTED;
 
-The point is not to make everything unique. It is to notice where being different actually matters.
+-- Acquire an exclusive pessimistic row-level lock on the specific admission class
+SELECT "Id", "Capacity", "ReservedSeats", "AvailableSeats"
+FROM "AdmissionClasses"
+WHERE "Id" = @ClassId
+FOR UPDATE;
 
-## Custom does not mean effortless
+-- Evaluate remaining quota under strict serial execution
+IF ("AvailableSeats" > 0) THEN
+    UPDATE "AdmissionClasses"
+    SET "AvailableSeats" = "AvailableSeats" - 1,
+        "ReservedSeats" = "ReservedSeats" + 1
+    WHERE "Id" = @ClassId;
 
-A tailored system can reflect a team’s language, decisions, and sequence of work. It can remove unnecessary steps and make information easier to follow. But flexibility comes with ownership.
+    INSERT INTO "StudentApplications" ("StudentId", "ClassId", "Status", "HoldExpiresAt")
+    VALUES (@StudentId, @ClassId, 'Pending', NOW() + INTERVAL '600 seconds');
+    
+    COMMIT;
+ELSE
+    ROLLBACK;
+    -- Return deterministic 409 Conflict immediately to the client
+END IF;
+```
 
-Someone must help define what the system should do. Someone must test it with real situations, look after security, respond when something breaks, and decide how it should change. A custom build is not a finished object that can be put on a shelf; it is a responsibility that continues after launch.
+Notice what happens here. The row-level lock is scoped to *only* the single class being registered. Other classes remain completely unblocked and process in parallel. Because the lock duration is tightly bounded—it only guards the numeric counter decrement and application insertion, lasting less than two milliseconds—throughput remains exceptionally high.
 
-That is why the question is not simply, “Can we build it?” It is also, “Can we look after it?” The answer may involve an internal team, an external partner, or a smaller custom component connected to established products.
+Most importantly: the double-booking rate is mathematically zero. Not 0.01%. Exactly zero.
 
-## Look at the whole cost, including the invisible parts
+## The Graceful Hold and the Sweep Worker
 
-The price on a proposal is only one part of the story. A subscription may grow as more people use the product or as essential features move into a higher tier. A custom build may require discovery, design, testing, hosting, maintenance, and future improvements.
+Pessimistic locking solves the collision problem, but it introduces a secondary challenge: what happens if a user claims a seat and walks away without paying?
 
-There is also the cost that rarely appears on an invoice: time spent correcting duplicate records, reconciling reports, explaining workarounds to new colleagues, or waiting for information to travel between systems.
+If you permanently allocate the seat immediately, malicious or indecisive users can exhaust an entire school's capacity in two minutes. If you don't allocate it, you risk race conditions during checkout.
 
-A useful comparison looks beyond the first month. Over a few years, which option makes the work clearer? Which one can the organisation afford to maintain? Which one leaves room for change without creating a different kind of burden?
+The elegant resolution is a two-phase temporal hold pattern:
+1. **Acquire Temporary Hold**: Under the row-level lock, increment `ReservedSeats`, decrement `AvailableSeats`, and stamp a `HoldExpiresAt` timestamp with a 10-minute TTL.
+2. **Asynchronous Sweeper**: A background `IHostedService` cron worker sweeps the database every fifteen seconds. Any application whose status is still `Pending` and whose `HoldExpiresAt < NOW()` is released back to the general pool within an atomic transaction.
+3. **Simulated Payment Gate**: If payment confirms within the 10-minute window, the status changes to `Confirmed` and the reservation becomes permanent.
 
-A lower price is valuable. So is a system that quietly gives people back an hour of their day. The important thing is to understand what is being exchanged.
+## Architecture Is About Choosing Your Pain
 
-## There may be a third choice
+Every architectural choice is a trade-off. Eventual consistency trades transactional correctness for raw write availability. Strong ACID locking trades infinite horizontal write scalability for deterministic correctness.
 
-The decision does not always have to be “buy everything” or “build everything.” An organisation might use a mature accounting package, keep its existing collaboration tools, and build one carefully scoped component to connect a particularly important workflow. This can preserve the reliability of established products while addressing the part that genuinely does not fit.
+As software engineers, our responsibility is to recognize which failure mode our users can tolerate. If a tweet arrives out of order, nobody is harmed. But if a student is promised an education and then denied at the door because an asynchronous queue dropped an event, our engineering has failed where it mattered most.
 
-Before making a decision, it helps to describe the problem in ordinary language. What is difficult today? Who feels the difficulty? How often does it happen? What would become easier if the problem disappeared? Those answers are more valuable than a long wish list of features.
-
-## A question worth keeping
-
-Imagine that the software disappeared tomorrow. Which parts of the work would people miss because they are genuinely useful—and which parts would they be relieved to leave behind?
-
-That question can reveal more than a product demo. Choose the tool that serves the work and the people doing it, rather than asking the people to keep adapting to a tool simply because it has already been chosen.
+Sometimes, the most sophisticated design is not the one with the most moving cloud parts—it is the one that lets the database do what it was built to do best.

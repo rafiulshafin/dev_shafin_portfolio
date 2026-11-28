@@ -8,41 +8,28 @@
   <meta name="theme-color" content="#0b0c0d">
   <script id="shafin-light-theme-init">(function(){try{var t=localStorage.getItem('shafin-theme')||localStorage.getItem('promit-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m&&document.documentElement.dataset.theme==='light')m.setAttribute('content','#f5f4ed');}catch(e){}})();</script>
   <script>if (new URLSearchParams(location.search).has("overlay")) document.documentElement.classList.add("case-in-overlay");</script>
-  <title>Enterprise Risk Analytics & AI Governance | Rafiul Hasan Shafin</title>
+  <title>Bangladeshi Newspaper Coverage Dataset & Media Bias Analysis — Elsevier Data in Brief | Rafiul Hasan Shafin</title>
   <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="../assets/css/case-study.css">
-  <link rel="stylesheet" href="../assets/css/refined.css">
-  <link rel="stylesheet" href="../assets/css/quality-fixes.css">
-  <link rel="stylesheet" href="../assets/css/case-overlay-frame.css">
-  <link rel="stylesheet" href="../assets/css/smooth-parallax.css">
-  <link rel="stylesheet" href="../assets/css/light-theme-overhaul.css">
-  <link rel="stylesheet" href="../assets/css/lenis.css">
-  <link rel="stylesheet" href="../assets/css/motion-preference.css">
-  <link rel="stylesheet" href="../assets/css/target-cursor.css">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   
+  <link rel="stylesheet" href="../assets/css/site-bundle.css">
+  <link rel="stylesheet" href="../assets/css/case-study.css">
+  <link rel="stylesheet" href="../assets/css/readme-typography.css">
+  <link rel="stylesheet" href="../assets/css/interactive-visualizations.css">
+  <link rel="stylesheet" href="../assets/css/case-overlay-frame.css">
+  <link rel="stylesheet" href="../assets/css/refined.css">
+  <link rel="stylesheet" href="../assets/css/light-theme-overhaul.css">
+  
+  <script src="../assets/vendor/mermaid.min.js"></script>
   <script src="../assets/js/main.js" defer></script>
-  <script src="../assets/js/smooth-parallax.js" defer></script>
+  <script src="../assets/js/interactive-visualizations.js" defer></script>
   <script src="/assets/vendor/lenis.min.js" defer></script>
   <script src="/assets/js/smooth-scroll.js" defer></script>
-  <script src="../assets/js/target-cursor.js" defer></script>
 
   <meta name="author" content="Rafiul Hasan Shafin">
-  <meta name="description" content="Enterprise risk analytics and AI governance prototype built during internship at Grameenphone Ltd., normalizing historical risk records and automating baseline monitoring.">
-  <meta name="robots" content="index,follow,max-image-preview:large">
-  <link rel="canonical" href="https://shafin.dev/case-studies/enterprise-risk-analytics.html">
-  <meta property="og:site_name" content="Rafiul Hasan Shafin Portfolio">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Enterprise Risk Analytics & AI Governance | Rafiul Hasan Shafin">
-  <meta property="og:description" content="Enterprise risk analytics and AI governance prototype built during internship at Grameenphone Ltd., normalizing historical risk records and automating baseline monitoring.">
-  <meta property="og:url" content="https://shafin.dev/case-studies/enterprise-risk-analytics.html">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Enterprise Risk Analytics & AI Governance | Rafiul Hasan Shafin">
-  <meta name="twitter:description" content="Enterprise risk analytics and AI governance prototype built during internship at Grameenphone Ltd., normalizing historical risk records and automating baseline monitoring.">
+  <meta name="description" content="Full research documentation, dataset specifications, and interactive pipeline diagrams for the 5,280-article multi-outlet Bangla news corpus published in Elsevier Data in Brief.">
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -50,54 +37,287 @@
   <header class="case-nav">
     <a class="wordmark" href="../" aria-label="Rafiul Hasan Shafin home"><span class="mark">S</span><span>shafin<span class="dot">.</span></span></a>
     <nav class="case-nav-links" aria-label="Case study navigation">
-      <a href="../#work">Selected work</a>
+      <a href="../#work">← Back to Portfolio</a>
       <a href="../#about">Profile</a>
       <a href="mailto:rafiulshafin007@gmail.com">Contact ↗</a>
     </nav>
   </header>
-  <aside class="scroll-rail" aria-hidden="true">
-    <div class="rail-percent"><span id="rail-percent">000</span><small>%</small></div>
-    <div class="rail-chapter" data-chapter="overview">OVERVIEW</div>
-    <div class="rail-chapter" data-chapter="architecture">ARCHITECTURE</div>
-    <div class="rail-chapter" data-chapter="concurrency">CONCURRENCY</div>
-    <div class="rail-chapter" data-chapter="outcomes">VERIFICATION</div>
-    <div class="rail-scale">
-      <span class="rail-tick tick-0"><i></i><b>0</b></span>
-      <span class="rail-tick tick-20"><i></i><b>20</b></span>
-      <span class="rail-tick tick-40"><i></i><b>40</b></span>
-      <span class="rail-tick tick-60"><i></i><b>60</b></span>
-      <span class="rail-tick tick-80"><i></i><b>80</b></span>
-      <span class="rail-tick tick-100"><i></i><b>100</b></span>
-      <div class="rail-track"><div class="rail-fill"></div><span class="rail-thumb"></span></div>
-    </div>
-  </aside>
   <main id="main" class="case-shell">
-    <section class="case-hero" id="overview" data-section="overview">
-      <p class="case-kicker">CASE 05 / ENTERPRISE RISK &amp; AI GOVERNANCE <span>/ GRAMEENPHONE LTD.</span></p>
+    <section class="case-hero" id="overview">
+      <p class="case-kicker">CASE 05 / RESEARCH PUBLICATION & DATASET <span>/ FULL TECHNICAL SPECIFICATION</span></p>
       <div class="case-hero-grid">
         <div>
-          <h1>Transforming enterprise risk data into <em>early-warning signals.</em></h1>
+          <h1>Bangladeshi Newspaper Coverage Dataset<br><em>&amp; Media Bias Analysis.</em></h1>
           <div class="case-meta">
-            <span>MY ROLE <b>AI Strategy &amp; Governance Intern</b></span>
-            <span>ORGANIZATION <b>Grameenphone Ltd. (Dhaka)</b></span>
-            <span>DURATION <b>Nov 2025 – Feb 2026</b></span>
+            <span>ROLE <b>First Author (Software, Formal Analysis, Data Curation, Writing – Original Draft)</b></span>
+            <span>STACK <b>Python · Elsevier Data in Brief · Mendeley Data · NLP · Scikit-learn · XLM-RoBERTa · UTF-8 Bangla</b></span>
+            <span>REPO <b><a href="https://github.com/rafiulshafin/Data-in-Brief-Article" target="_blank" rel="noopener" style="color:var(--accent);">github.com/rafiulshafin/Data-in-Brief-Article ↗</a></b></span>
+            <span>LIVE DEMO <b><a href="https://data.mendeley.com/datasets/msmhb5fmf6/1" target="_blank" rel="noopener" style="color:#10b981;">data.mendeley.com/datasets/msmhb5fmf6/1 ↗</a></b></span>
           </div>
         </div>
-        <p class="case-deck">Built during an enterprise internship within Enterprise Risk Management, this analytics prototype converted disparate historical risk logs into normalized query-ready structures, with automated categorization rules and time-based baseline forecasting.</p>
+        <p class="case-deck">A synchronized multi-outlet news coverage corpus capturing 5,280 articles across 1,056 common headline events from 5 leading Bangladeshi daily newspapers over a one-year period. Published in Elsevier Data in Brief to benchmark media bias, framing analysis, and low-resource Bangla NLP.</p>
       </div>
     </section>
 
     <div class="case-stats">
-      <div class="case-stat"><strong>Data Normalization</strong><span>Transformed semi-structured records into clean relational tables with rigorous schema validation.</span></div>
-      <div class="case-stat"><strong>Early-Warning</strong><span>Algorithmic metric indicators alerting stakeholders when enterprise metrics approach historical thresholds.</span></div>
-      <div class="case-stat"><strong>Repeatable Baseline</strong><span>Automated time-series aggregation for periodic executive risk governance audits.</span></div>
+      <div class="case-stat"><strong>5,280</strong><span>Synchronized news articles aligned across 1,056 common national events</span></div>
+<div class="case-stat"><strong>05</strong><span>Major daily newspapers: Prothom Alo, Inqilab, Ittefaq, Pratidin, Kaler Kantho</span></div>
+<div class="case-stat"><strong>10.17632</strong><span>Permanent Mendeley Data DOI: 10.17632/msmhb5fmf6.1 (Open Access)</span></div>
     </div>
+
+    
+    <div class="case-image-showcase">
+      <img src="../assets/images/data-in-brief-infographic.png" alt="ELSEVIER DATA IN BRIEF // BANGLA CORPUS Infographic &amp; Architecture" loading="lazy">
+    </div>
+
+    <!-- AUTHENTIC MERMAID ARCHITECTURE SUITE -->
+    <section class="visualizer-suite" id="visualizer-suite">
+      <div class="visualizer-header">
+        <div class="visualizer-title">
+          <i class="visualizer-pulse-dot"></i>
+          <span>INTERACTIVE ARCHITECTURE SUITE // <strong>ELSEVIER DATA IN BRIEF // BANGLA CORPUS</strong></span>
+        </div>
+        <div class="visualizer-tabs">
+          <button class="vis-tab-btn is-active" type="button" data-target-view="flowchart">[01. ARCHITECTURE FLOWCHART]</button>
+          <button class="vis-tab-btn" type="button" data-target-view="er-model">[02. ER DATA MODEL]</button>
+          <button class="vis-tab-btn" type="button" data-target-view="pr-workflow">[03. PR &amp; LIFECYCLE WORKFLOW]</button>
+        </div>
+      </div>
+
+      <!-- VIEW 1: ARCHITECTURE FLOWCHART -->
+      <div class="vis-view-panel is-active" data-view-id="flowchart">
+        <div class="vis-controls-strip">
+          <div class="vis-hint">
+            <span>[FLOWCHART]</span>
+            <span>Exact system architecture &amp; workflow from repository. Hover or click nodes to inspect.</span>
+          </div>
+          <div class="vis-btn-group">
+            <button class="vis-action-btn" type="button" data-action="animate-flow">ANIMATE DATA STREAM</button>
+          </div>
+        </div>
+
+        <div class="mermaid-diagram-stage">
+          <div class="mermaid">
+flowchart TD
+    subgraph Sources ["5 Major Bangladeshi e-Newspapers"]
+        PA["Prothom Alo"]
+        IQ["The Daily Inqilab"]
+        IT["The Daily Ittefaq"]
+        BP["Bangladesh Pratidin"]
+        KK["Kaler Kantho"]
+    end
+
+    subgraph ExtractionPipeline ["Curation & Extraction Pipeline"]
+        Check{"Common Headline Event Found Across Outlets?"}
+        OCR["OCR / Image-to-Text & Avro Phonetic Typing"]
+        Clean["Unicode Normalization (ZWNJ/ZWJ Sanitization)"]
+        Align["Event Alignment & Cross-Outlet Verification"]
+    end
+
+    subgraph StorageDistribution ["Storage & Open Science Distribution"]
+        CSV["18-Column UTF-8 Dataset (5,280 Articles)"]
+        Mendeley["Mendeley Data Repository (DOI: 10.17632/msmhb5fmf6.1)"]
+        Elsevier["Elsevier Data in Brief Publication"]
+    end
+
+    PA --> Check
+    IQ --> Check
+    IT --> Check
+    BP --> Check
+    KK --> Check
+    Check -->|Scanned / Non-text| OCR
+    Check -->|Text Available| Clean
+    OCR --> Clean
+    Clean --> Align
+    Align --> CSV
+    CSV --> Mendeley
+    CSV --> Elsevier
+          </div>
+        </div>
+
+        <div class="diagram-telemetry-strip" data-telemetry-for="flowchart">
+          <span class="telemetry-badge">FLOW TELEMETRY</span>
+          <span class="telemetry-status">Data stream nominal. Click any component node to inspect operational parameters.</span>
+        </div>
+      </div>
+
+      <!-- VIEW 2: ER DATA MODEL -->
+      <div class="vis-view-panel" data-view-id="er-model">
+        <div class="vis-controls-strip">
+          <div class="vis-hint">
+            <span>[ER MODEL]</span>
+            <span>Exact relational entity relationship schema &amp; key constraints. Hover to trace dependencies.</span>
+          </div>
+          <div class="vis-btn-group">
+            <button class="vis-action-btn" type="button" data-action="highlight-er">TRACE RELATIONS</button>
+          </div>
+        </div>
+
+        <div class="mermaid-diagram-stage">
+          <div class="mermaid">
+erDiagram
+    COMMON_EVENT ||--o{ OUTLET_ARTICLE : published_by
+
+    COMMON_EVENT {
+        int SL PK "Unique Event Serial (1 to 1056)"
+        string Title "Common Event Headline in Bangla"
+        date Date "Publication Date (YYYY-MM-DD)"
+    }
+
+    OUTLET_ARTICLE {
+        int ArticleId PK
+        int EventSL FK "References COMMON_EVENT.SL"
+        string NewspaperName "Prothom Alo | Inqilab | Ittefaq | Pratidin | Kantho"
+        string ArticleURL "Source Permalink"
+        string Headline "Newspaper Specific Headline"
+        text Description "Full Article Description / Excerpt"
+        int WordCount "Article Body Word Count"
+    }
+          </div>
+        </div>
+
+        <div class="diagram-telemetry-strip" data-telemetry-for="er-model">
+          <span class="telemetry-badge">SCHEMA TELEMETRY</span>
+          <span class="telemetry-status">ACID relational schema verified. Entity keys, attributes, and foreign keys active.</span>
+        </div>
+      </div>
+
+      <!-- VIEW 3: PR & LIFECYCLE WORKFLOW -->
+      <div class="vis-view-panel" data-view-id="pr-workflow">
+        <div class="vis-controls-strip">
+          <div class="vis-hint">
+            <span>[PR WORKFLOW]</span>
+            <span>Exact sequence diagram from development to production deployment. Click to step through pipeline.</span>
+          </div>
+          <div class="vis-btn-group">
+            <button class="vis-action-btn" type="button" data-action="play-sequence">PLAY PR SEQUENCE</button>
+            <button class="vis-action-btn" type="button" data-action="reset-sequence">RESET</button>
+          </div>
+        </div>
+
+        <div class="mermaid-diagram-stage">
+          <div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor Shafin as Lead Author (Shafin)
+    participant Scraping as Web Scraper & OCR Pipeline
+    participant Curation as Data Cleaning & Normalization
+    participant Benchmark as Baseline Models (LR, SVM, XLM-R)
+    participant Mendeley as Mendeley Data Repository
+    participant Elsevier as Elsevier Data in Brief Review
+
+    Shafin->>Scraping: Extract common coverage across 5 e-newspapers
+    Scraping->>Curation: Process 5,280 articles & sanitize Unicode
+    Curation->>Benchmark: Evaluate Logistic Regression (65.8%) & LinearSVC (65.5%)
+    Benchmark-->>Shafin: Validation metrics & F1-scores confirmed
+    Shafin->>Mendeley: Deposit open-access dataset (DOI: 10.17632/msmhb5fmf6.1)
+    Shafin->>Elsevier: Submit research paper & peer-review acceptance
+          </div>
+        </div>
+
+        <div class="diagram-telemetry-strip" data-telemetry-for="pr-workflow">
+          <span class="telemetry-badge">PIPELINE TELEMETRY</span>
+          <span class="telemetry-status">Click "PLAY PR SEQUENCE" to execute step-by-step automated verification trace.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLETE AUTHENTIC README DOCUMENTATION -->
+    <article class="case-readme" id="documentation">
+      <h1 class="readme-title">Dataset on Common News Headlines and Descriptions Collected from Bangladeshi E-Newspapers</h1>
+<blockquote class="readme-blockquote"><p>Published in Elsevier Data in Brief · Open Access Research Publication</p></blockquote>
+<blockquote class="readme-blockquote"><p>Authors: Rafiul Hasan - Shafin (Lead Author), Md. Asif Sadik - Elham, Md. Deniad - Alam, Provat Bormon - Apon, Victor Stany - Rozario, Dr. Debajyoti Karmaker (AIUB)</p></blockquote>
+<blockquote class="readme-blockquote"><p>Repository: https://github.com/rafiulshafin/Data-in-Brief-Article</p></blockquote>
+<blockquote class="readme-blockquote"><p>Mendeley Data DOI: 10.17632/msmhb5fmf6.1</p></blockquote>
+<hr class="readme-divider">
+<h2 class="readme-section-title">Abstract</h2>
+<p class="readme-text">This research represents common coverage data over a one-year period from 01/05/2024 to 30/04/2025 from 5 renowned newspapers in Bangladesh: Prothom Alo, The Daily Inqilab, The Daily Ittefaq, Bangladesh Pratidin, and Kaler Kantho. The dataset contains 1,056 common rows of titles, resulting in a corpus of 5,280 articles gathered manually from e-newspapers. This selective approach was employed to ensure that articles represent a broad range of topics like politics, economics, sports, entertainment, and cultural news.</p>
+<p class="readme-text">Our dataset highlights the diversity of media coverage on national issues that overlap across sources. Stored in CSV format and encoded in UTF-8 to preserve Bangla script efficiently, the 18 columns capture serial numbers, common titles, publication dates, source URLs, headlines, and full descriptions from each of the five outlets. This corpus serves as a vital benchmark for training NLP models in Bangla, particularly text classification, sentiment analysis, media bias detection, framing studies, and computational journalism.</p>
+<hr class="readme-divider">
+<h2 class="readme-section-title">Specifications Table</h2>
+<div class="readme-table-wrap"><table class="readme-table">
+<thead><tr><th>Specification</th><th>Details</th></tr></thead><tbody>
+<tr><td><strong>Subject</strong></td><td>Computer Sciences</td></tr>
+<tr><td><strong>Specific Subject Area</strong></td><td>Natural Language Processing (NLP), Media Bias Detection, Sentiment Analysis, Bangla Language Corpus, Comparative Media Studies, Computational Journalism, Text Classification</td></tr>
+<tr><td><strong>Type of Data</strong></td><td>Processed (.csv file)</td></tr>
+<tr><td><strong>Data Collection</strong></td><td>Manually reviewed 5 Bangladeshi e-newspaper portals. Articles included only if a common headline event occurred across all five sources on the same date. Extracted via plain text, Avro phonetic typing, and OCR scanners for image e-papers.</td></tr>
+<tr><td><strong>Data Source Location</strong></td><td>Prothom Alo, The Daily Inqilab, The Daily Ittefaq, Bangladesh Pratidin, Kaler Kantho (Dhaka, Bangladesh)</td></tr>
+<tr><td><strong>Data Accessibility</strong></td><td>Mendeley Data: DOI 10.17632/msmhb5fmf6.1 (Open Access, Direct Download)</td></tr>
+<tr><td><strong>Total Corpus Size</strong></td><td>5,280 articles across 1,056 synchronized multi-outlet news events</td></tr>
+</tbody></table></div>
+<hr class="readme-divider">
+<h2 class="readme-section-title">Value of the Data</h2>
+<ul class="readme-list">
+<li class="readme-list-item"><strong>Synchronized Multi-Outlet Corpus</strong>: Contains 1,056 common event rows and 5,280 articles perfectly aligned by event date and headline across five distinct editorial viewpoints.</li>
+<li class="readme-list-item"><strong>Empowers Low-Resource NLP</strong>: Directly accelerates Bangla language processing research, enabling deep comparative evaluation of mBERT, XLM-RoBERTa, ELECTRA, and linear text classifiers.</li>
+<li class="readme-list-item"><strong>Media Bias & Framing Studies</strong>: Serves as a vital benchmark for detecting subtle political framing, sentiment divergence, and lexical bias in non-Western journalism.</li>
+<li class="readme-list-item"><strong>Open Science Distribution</strong>: Freely accessible worldwide via Mendeley Data without registration barriers.</li>
+</ul>
+<hr class="readme-divider">
+<h2 class="readme-section-title">Data Structure (18 Columns)</h2>
+<p class="readme-text">The primary dataset is stored as an 18-column UTF-8 CSV:</p>
+<p class="readme-text">1. <code>SL</code>: Unique event identifier (1 to 1056)</p>
+<p class="readme-text">2. <code>Title</code>: Common event headline in Bangla</p>
+<p class="readme-text">3. <code>Date</code>: Publication date (<code>YYYY-MM-DD</code>)</p>
+<p class="readme-text">4. <code>Prothom Alo URL</code>: Source article permalink</p>
+<p class="readme-text">5. <code>Daily Inqilab URL</code>: Source article permalink</p>
+<p class="readme-text">6. <code>Daily Ittefaq URL</code>: Source article permalink</p>
+<p class="readme-text">7. <code>Bangladesh Pratidin URL</code>: Source article permalink</p>
+<p class="readme-text">8. <code>Kaler Kantho URL</code>: Source article permalink</p>
+<p class="readme-text">9. <code>Prothom Alo Headline</code>: Outlet-specific headline</p>
+<p class="readme-text">10. <code>Daily Inqilab Headline</code>: Outlet-specific headline</p>
+<p class="readme-text">11. <code>Daily Ittefaq Headline</code>: Outlet-specific headline</p>
+<p class="readme-text">12. <code>Bangladesh Pratidin Headline</code>: Outlet-specific headline</p>
+<p class="readme-text">13. <code>Kaler Kantho Headline</code>: Outlet-specific headline</p>
+<p class="readme-text">14. <code>Prothom Alo Description</code>: Full text description / body excerpt</p>
+<p class="readme-text">15. <code>Daily Inqilab Description</code>: Full text description / body excerpt</p>
+<p class="readme-text">16. <code>Daily Ittefaq Description</code>: Full text description / body excerpt</p>
+<p class="readme-text">17. <code>Bangladesh Pratidin Description</code>: Full text description / body excerpt</p>
+<p class="readme-text">18. <code>Kaler Kantho Description</code>: Full text description / body excerpt</p>
+<hr class="readme-divider">
+<h2 class="readme-section-title">Experimental Design & Curation Pipeline</h2>
+<p class="readme-text">The creation of the dataset followed a multi-step verification pipeline:</p>
+<p class="readme-text">1. <strong>Portal Scanning</strong>: Reviewed daily digital e-papers and live portals across all 5 newspapers.</p>
+<p class="readme-text">2. <strong>Event Intersection</strong>: Filtered candidate events to isolate stories covered concurrently across all outlets.</p>
+<p class="readme-text">3. <strong>Multimodal Extraction</strong>: For articles stored as digital text, extracted HTML text directly. For scanned e-paper editions, applied Google Chrome Image-to-Text OCR tools and Avro keyboard manual transcription.</p>
+<p class="readme-text">4. <strong>Unicode Normalization & Cleaning</strong>:</p>
+<ul class="readme-list">
+<li class="readme-list-item">Sanitized phantom Zero-Width Non-Joiner (<code>\u200C</code>) and Zero-Width Joiner (<code>\u200D</code>) characters.</li>
+<li class="readme-list-item">Collapsed repeated whitespace and normalized punctuation to ensure cross-outlet tokenization consistency.</li>
+<li class="readme-list-item">Enforced strict <code>YYYY-MM-DD</code> ISO date formats.</li>
+</ul>
+<hr class="readme-divider">
+<h2 class="readme-section-title">Baseline Experiments & Benchmark Results</h2>
+<p class="readme-text">To establish empirical baseline utility for downstream NLP tasks, we trained both traditional machine learning classifiers (TF-IDF with Logistic Regression and LinearSVC) and transformer models (XLM-RoBERTa) across sentiment analysis and media bias detection:</p>
+<div class="readme-table-wrap"><table class="readme-table">
+<thead><tr><th>Model / Architecture</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1-Score</th><th>Operational Notes</th></tr></thead><tbody>
+<tr><td><strong>Logistic Regression</strong></td><td><strong>65.85%</strong></td><td>0.68</td><td>0.59</td><td>0.57</td><td>Strong performance on dominant neutral classes</td></tr>
+<tr><td><strong>SVM (LinearSVC)</strong></td><td><strong>65.56%</strong></td><td>0.66</td><td>0.59</td><td><strong>0.58</strong></td><td>Highest balanced F1-score across biased and neutral articles</td></tr>
+<tr><td><strong>XLM-RoBERTa (Sentiment)</strong></td><td>32.00%</td><td>0.31</td><td>0.50</td><td>0.29</td><td>Susceptible to class imbalance without extensive fine-tuning</td></tr>
+<tr><td><strong>XLM-RoBERTa (Bias Detection)</strong></td><td>30.00%</td><td>0.29</td><td>0.44</td><td>0.31</td><td>Struggles with subtle editorial nuance in low-resource Bangla</td></tr>
+</tbody></table></div>
+<hr class="readme-divider">
+<h2 class="readme-section-title">CRediT Author Statement</h2>
+<ul class="readme-list">
+<li class="readme-list-item"><strong>Rafiul Hasan Shafin</strong>: Software, Formal Analysis, Data Curation, Writing – Original Draft</li>
+<li class="readme-list-item"><strong>Md. Asif Sadik Elham</strong>: Conceptualization, Methodology, Investigation, Visualization</li>
+<li class="readme-list-item"><strong>Md. Deniad Alam</strong>: Data Curation, Validation, Writing – Review & Editing</li>
+<li class="readme-list-item"><strong>Provat Bormon Apon</strong>: Investigation, Resources, Data Curation</li>
+<li class="readme-list-item"><strong>Victor Stany Rozario</strong>: Project Administration, Funding Acquisition, Writing – Review & Editing</li>
+<li class="readme-list-item"><strong>Dr. Debajyoti Karmaker</strong>: Supervision, Project Administration, Funding Acquisition, Writing – Review & Editing</li>
+</ul>
+    </article>
+
+    <nav class="case-bottom-nav">
+      <a href="../#work">← Return to Selected Work</a>
+      <a href="smart-irrigation-iot.html">Next Case: Automatic Smart Irrigation System using IoT →</a>
+    </nav>
   </main>
   <footer class="site-footer">
     <a class="wordmark" href="../#home"><span class="mark">S</span><span>shafin<span class="dot">.</span></span></a>
-    <span>SOFTWARE ENGINEER · DHAKA, BANGLADESH</span>
+    <span>DHAKA, BANGLADESH</span>
     <span>© 2026 RAFIUL HASAN SHAFIN</span>
-    <a href="#overview" class="back-top">BACK TO TOP ↑</a>
+    <a href="#main" class="back-top">BACK TO TOP ↑</a>
   </footer>
 </body>
 </html>

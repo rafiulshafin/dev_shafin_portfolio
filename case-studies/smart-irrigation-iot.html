@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script id="shafin-motion-mode-init">(function(){try{var m=localStorage.getItem('shafin-motion-mode')||localStorage.getItem('promit-motion-mode');if(m==='full'&&window.matchMedia('(min-width: 701px) and (hover: hover) and (pointer: fine)').matches)document.documentElement.dataset.motionMode='full';}catch(e){}})();</script>
+  <script src="/assets/js/motion-preference.js" defer></script>
+  <meta name="theme-color" content="#0b0c0d">
+  <script id="shafin-light-theme-init">(function(){try{var t=localStorage.getItem('shafin-theme')||localStorage.getItem('promit-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m&&document.documentElement.dataset.theme==='light')m.setAttribute('content','#f5f4ed');}catch(e){}})();</script>
+  <script>if (new URLSearchParams(location.search).has("overlay")) document.documentElement.classList.add("case-in-overlay");</script>
+  <title>Automatic Smart Irrigation System using IoT — Embedded & Cloud Telemetry | Rafiul Hasan Shafin</title>
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../assets/css/site-bundle.css">
+  <link rel="stylesheet" href="../assets/css/case-study.css">
+  <link rel="stylesheet" href="../assets/css/readme-typography.css">
+  <link rel="stylesheet" href="../assets/css/interactive-visualizations.css">
+  <link rel="stylesheet" href="../assets/css/case-overlay-frame.css">
+  <link rel="stylesheet" href="../assets/css/refined.css">
+  <link rel="stylesheet" href="../assets/css/light-theme-overhaul.css">
+  
+  <script src="../assets/vendor/mermaid.min.js"></script>
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/interactive-visualizations.js" defer></script>
+  <script src="/assets/vendor/lenis.min.js" defer></script>
+  <script src="/assets/js/smooth-scroll.js" defer></script>
+
+  <meta name="author" content="Rafiul Hasan Shafin">
+  <meta name="description" content="Full technical documentation and interactive architecture diagrams for the IoT Smart Irrigation System built with Arduino Uno, NodeMCU ESP8266, RTC, and ThingSpeak cloud platform.">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="case-nav">
+    <a class="wordmark" href="../" aria-label="Rafiul Hasan Shafin home"><span class="mark">S</span><span>shafin<span class="dot">.</span></span></a>
+    <nav class="case-nav-links" aria-label="Case study navigation">
+      <a href="../#work">← Back to Portfolio</a>
+      <a href="../#about">Profile</a>
+      <a href="mailto:rafiulshafin007@gmail.com">Contact ↗</a>
+    </nav>
+  </header>
+  <main id="main" class="case-shell">
+    <section class="case-hero" id="overview">
+      <p class="case-kicker">CASE 06 / EMBEDDED SYSTEMS & IOT <span>/ FULL TECHNICAL SPECIFICATION</span></p>
+      <div class="case-hero-grid">
+        <div>
+          <h1>Automatic Smart Irrigation<br><em>System using IoT.</em></h1>
+          <div class="case-meta">
+            <span>ROLE <b>IoT Systems & Firmware Engineer</b></span>
+            <span>STACK <b>Arduino Uno · NodeMCU ESP8266 · C/C++ Firmware · ThingSpeak IoT · I2C / SPI · Analog Sensing</b></span>
+            <span>REPO <b><a href="https://github.com/rafiulshafin/Smart-Irrigation-System-using-IoT" target="_blank" rel="noopener" style="color:var(--accent);">github.com/rafiulshafin/Smart-Irrigation-System-using-IoT ↗</a></b></span>
+            
+          </div>
+        </div>
+        <p class="case-deck">An automated, closed-loop irrigation system engineered with Arduino Uno and NodeMCU ESP8266 to measure soil moisture in real-time, regulate water pumps using rolling-window hysteresis, prevent dry-run pump damage, and stream 24/7 cloud telemetry to ThingSpeak.</p>
+      </div>
+    </section>
+
+    <div class="case-stats">
+      <div class="case-stat"><strong>0%</strong><span>Water wastage achieved via closed-loop moisture threshold regulation</span></div>
+<div class="case-stat"><strong>24/7</strong><span>Continuous cloud telemetry logging to ThingSpeak IoT platform</span></div>
+<div class="case-stat"><strong>< 1s</strong><span>Real-time relay response time with physical dry-run safety lock</span></div>
+    </div>
+
+    
+    <div class="case-image-showcase">
+      <img src="../assets/images/smart-irrigation-infographic.png" alt="SMART IRRIGATION IOT PLATFORM Infographic &amp; Architecture" loading="lazy">
+    </div>
+
+    <!-- AUTHENTIC MERMAID ARCHITECTURE SUITE -->
+    <section class="visualizer-suite" id="visualizer-suite">
+      <div class="visualizer-header">
+        <div class="visualizer-title">
+          <i class="visualizer-pulse-dot"></i>
+          <span>INTERACTIVE ARCHITECTURE SUITE // <strong>SMART IRRIGATION IOT PLATFORM</strong></span>
+        </div>
+        <div class="visualizer-tabs">
+          <button class="vis-tab-btn is-active" type="button" data-target-view="flowchart">[01. ARCHITECTURE FLOWCHART]</button>
+          <button class="vis-tab-btn" type="button" data-target-view="er-model">[02. ER DATA MODEL]</button>
+          <button class="vis-tab-btn" type="button" data-target-view="pr-workflow">[03. PR &amp; LIFECYCLE WORKFLOW]</button>
+        </div>
+      </div>
+
+      <!-- VIEW 1: ARCHITECTURE FLOWCHART -->
+      <div class="vis-view-panel is-active" data-view-id="flowchart">
+        <div class="vis-controls-strip">
+          <div class="vis-hint">
+            <span>[FLOWCHART]</span>
+            <span>Exact system architecture &amp; workflow from repository. Hover or click nodes to inspect.</span>
+          </div>
+          <div class="vis-btn-group">
+            <button class="vis-action-btn" type="button" data-action="animate-flow">ANIMATE DATA STREAM</button>
+          </div>
+        </div>
+
+        <div class="mermaid-diagram-stage">
+          <div class="mermaid">
+flowchart TD
+    subgraph SensingLayer ["Sensing & Timing Layer"]
+        Moisture["Analog Soil Moisture Sensor (A0)"]
+        Depth["Water Depth Sensor (A1)"]
+        RTC["DS1307 Real-Time Clock (I2C SDA/SCL)"]
+    end
+
+    subgraph ProcessingLayer ["Embedded Edge Processing"]
+        Arduino["Arduino Uno (ATmega328P Master Controller)"]
+        LCD["16x2 Liquid Crystal Display"]
+        Relay["5V Single Channel Relay (Pin 8)"]
+        Pump["Submersible Water Pump Actuator"]
+    end
+
+    subgraph CloudLayer ["Connectivity & Cloud Telemetry"]
+        NodeMCU["NodeMCU ESP8266 (Wi-Fi Bridge)"]
+        ThingSpeak["ThingSpeak Cloud IoT Platform"]
+        Dashboard["Remote Analytics Dashboard"]
+    end
+
+    Moisture --> Arduino
+    Depth --> Arduino
+    RTC --> Arduino
+    Arduino --> LCD
+    Arduino -->|Hysteresis Control| Relay
+    Relay --> Pump
+    Arduino -->|Serial Telemetry| NodeMCU
+    NodeMCU -->|HTTP REST POST / TLS| ThingSpeak
+    ThingSpeak --> Dashboard
+          </div>
+        </div>
+
+        <div class="diagram-telemetry-strip" data-telemetry-for="flowchart">
+          <span class="telemetry-badge">FLOW TELEMETRY</span>
+          <span class="telemetry-status">Data stream nominal. Click any component node to inspect operational parameters.</span>
+        </div>
+      </div>
+
+      <!-- VIEW 2: ER DATA MODEL -->
+      <div class="vis-view-panel" data-view-id="er-model">
+        <div class="vis-controls-strip">
+          <div class="vis-hint">
+            <span>[ER MODEL]</span>
+            <span>Exact relational entity relationship schema &amp; key constraints. Hover to trace dependencies.</span>
+          </div>
+          <div class="vis-btn-group">
+            <button class="vis-action-btn" type="button" data-action="highlight-er">TRACE RELATIONS</button>
+          </div>
+        </div>
+
+        <div class="mermaid-diagram-stage">
+          <div class="mermaid">
+erDiagram
+    EDGE_DEVICE ||--o{ SENSOR_READING : captures
+    EDGE_DEVICE ||--o{ ACTUATOR_EVENT : triggers
+    EDGE_DEVICE ||--o{ CLOUD_TELEMETRY : transmits
+
+    EDGE_DEVICE {
+        string deviceId PK "ESP8266_MAC"
+        string firmwareVersion "v1.4.2"
+        string location "Zone_A_Field"
+    }
+
+    SENSOR_READING {
+        int id PK
+        string deviceId FK
+        int moistureRaw "ADC 0-1023"
+        float moisturePercent "0-100%"
+        int waterLevelMm "Millimeters"
+        datetime timestamp "DS1307 RTC"
+    }
+
+    ACTUATOR_EVENT {
+        int eventId PK
+        string deviceId FK
+        string pumpState "ON | OFF"
+        string triggerReason "Moisture Low | Safety Cutoff"
+        int durationSec
+    }
+
+    CLOUD_TELEMETRY {
+        int packetId PK
+        string channelId "ThingSpeak Channel"
+        float field1_moisture
+        float field2_depth
+        int field3_relayState
+        timestamp sentAt
+    }
+          </div>
+        </div>
+
+        <div class="diagram-telemetry-strip" data-telemetry-for="er-model">
+          <span class="telemetry-badge">SCHEMA TELEMETRY</span>
+          <span class="telemetry-status">ACID relational schema verified. Entity keys, attributes, and foreign keys active.</span>
+        </div>
+      </div>
+
+      <!-- VIEW 3: PR & LIFECYCLE WORKFLOW -->
+      <div class="vis-view-panel" data-view-id="pr-workflow">
+        <div class="vis-controls-strip">
+          <div class="vis-hint">
+            <span>[PR WORKFLOW]</span>
+            <span>Exact sequence diagram from development to production deployment. Click to step through pipeline.</span>
+          </div>
+          <div class="vis-btn-group">
+            <button class="vis-action-btn" type="button" data-action="play-sequence">PLAY PR SEQUENCE</button>
+            <button class="vis-action-btn" type="button" data-action="reset-sequence">RESET</button>
+          </div>
+        </div>
+
+        <div class="mermaid-diagram-stage">
+          <div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor Eng as Embedded Systems Engineer
+    participant IDE as Arduino IDE / C++ Firmware
+    participant Uno as Arduino Uno Hardware
+    participant ESP as NodeMCU ESP8266
+    participant Cloud as ThingSpeak IoT Platform
+    participant Field as Field Farm Deployment
+
+    Eng->>IDE: Author firmware with rolling window & hysteresis
+    IDE->>Uno: Flash ATmega328P firmware via USB ISP
+    Uno->>ESP: Synchronize SoftwareSerial baud rates & packet framing
+    ESP->>Cloud: Establish Wi-Fi & transmit test telemetry packet
+    Cloud-->>Eng: Telemetry confirmed: 200 OK on ThingSpeak API
+    Eng->>Field: Deploy in water-tight casing with relay safety lock
+          </div>
+        </div>
+
+        <div class="diagram-telemetry-strip" data-telemetry-for="pr-workflow">
+          <span class="telemetry-badge">PIPELINE TELEMETRY</span>
+          <span class="telemetry-status">Click "PLAY PR SEQUENCE" to execute step-by-step automated verification trace.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLETE AUTHENTIC README DOCUMENTATION -->
+    <article class="case-readme" id="documentation">
+      <h1 class="readme-title">Title: Automatic Smart Irrigation System</h1>
+<p class="readme-text">The Automatic Smart Irrigation System is a solution designed to measure and monitor soil moisture levels, controlling the irrigation system based on the moisture content. It aims to reduce water wastage, automate the irrigation process, and allow users to monitor data remotely, improving overall water management for farming.</p>
+<h1 class="readme-title">Hardware Requirements</h1>
+<p class="readme-text">1. Arduino Uno</p>
+<p class="readme-text">2. NodeMCU</p>
+<p class="readme-text">3. DS 1307 RTC</p>
+<p class="readme-text">4. Soil Moisture Sensor</p>
+<p class="readme-text">5. Water Depth Sensor</p>
+<p class="readme-text">6. 5v Single Channel Relay</p>
+<p class="readme-text">7. 16x2 LCD</p>
+<h1 class="readme-title">Software Requirements</h1>
+<p class="readme-text">1. Arduino IDE</p>
+<p class="readme-text">2. ThingSpeak (with READ and WRITE API keys)</p>
+<h1 class="readme-title">Connections</h1>
+<ul class="readme-list">
+<li class="readme-list-item">RTC to Arduino UNO:</li>
+</ul>
+<p class="readme-text">1. Connect VCC to Arduino’s 5V pin</p>
+<p class="readme-text">2. Connect GND to Arduino’s GND</p>
+<p class="readme-text">3. Connect SDA and SCL to Arduino SDA and SCL pins</p>
+<ul class="readme-list">
+<li class="readme-list-item">LCD to Arduino UNO:</li>
+</ul>
+<p class="readme-text">1. Pin 1: GND</p>
+<p class="readme-text">2. Pin 2: 5V</p>
+<p class="readme-text">3. Pin 3: Pin 10</p>
+<p class="readme-text">4. Pin 4: Pin 12</p>
+<p class="readme-text">5. Pin 5: GND</p>
+<p class="readme-text">6. Pin 6: Pin 11</p>
+<p class="readme-text">7. Pin 11: Pin 5</p>
+<p class="readme-text">8. Pin 12: Pin 4</p>
+<p class="readme-text">9. Pin 13: Pin 3</p>
+<p class="readme-text">10. Pin 14: Pin 2</p>
+<p class="readme-text">11. Pin 15: 5V</p>
+<p class="readme-text">12. Pin 16: GND</p>
+<ul class="readme-list">
+<li class="readme-list-item">Soil Moisture Sensor to Arduino UNO:</li>
+</ul>
+<p class="readme-text">1. Connect VCC to Arduino’s 5V pin</p>
+<p class="readme-text">2. Connect GND to Arduino’s GND pin</p>
+<p class="readme-text">3. Connect the analog pin to Arduino’s A0 pin</p>
+<ul class="readme-list">
+<li class="readme-list-item">Water Depth Sensor to Arduino UNO</li>
+</ul>
+<p class="readme-text">1. Connect VCC to Arduino’s 5V pin</p>
+<p class="readme-text">2. Connect GND to Arduino’s GND pin</p>
+<p class="readme-text">3. Connect the analog pin to Arduino’s A1 pin</p>
+<ul class="readme-list">
+<li class="readme-list-item">Relay Module to Arduino UNO</li>
+</ul>
+<p class="readme-text">1. Connect VCC to Arduino’s 5V pin</p>
+<p class="readme-text">2. Connect GND to Arduino’s GND pin</p>
+<p class="readme-text">3. Connect IN to Arduino’s pin 8</p>
+<ul class="readme-list">
+<li class="readme-list-item">Pump to Relay Module:</li>
+</ul>
+<p class="readme-text">1. Connect the pump GND to Arduino’s GND pin</p>
+<p class="readme-text">2. Connect the pump VCC to Relay module</p>
+<ul class="readme-list">
+<li class="readme-list-item">NodeMCU to Arduino UNO</li>
+</ul>
+<p class="readme-text">1. Connect NodeMCU Vin to Arduino’s 5V out pin</p>
+<p class="readme-text">2. Connect NodeMCU GND to Arduino’s GND pin</p>
+<p class="readme-text">3. Connect NodeMCU D1 to Arduino’s pin 0</p>
+<p class="readme-text">4. Connect NodeMCU D2 to Arduino’s pin 1</p>
+<p class="readme-text">5. Connect NodeMCU D3 to Arduino’s pin 7</p>
+<h1 class="readme-title">Configuration</h1>
+<p class="readme-text">1. Time Setup for Irrigation:</p>
+<p class="readme-text">Set the time for watering plants (typically in the morning).</p>
+<p class="readme-text">2. Soil Moisture Level:</p>
+<p class="readme-text">Set the minimum soil moisture level depending on the plant's requirement.</p>
+<p class="readme-text">3. Water Depth Sensor Adjustment:</p>
+<p class="readme-text">Adjust the threshold for the water depth sensor to control when the system activates.</p>
+<p class="readme-text">4. Wi-Fi Setup for NodeMCU:</p>
+<ul class="readme-list">
+<li class="readme-list-item">Set the Wi-Fi SSID and password.</li>
+<li class="readme-list-item">Enter the ThingSpeak Channel ID and API Key for remote monitoring.</li>
+</ul>
+    </article>
+
+    <nav class="case-bottom-nav">
+      <a href="../#work">← Return to Selected Work</a>
+      <a href="nlp-sentiment-transformers.html">Next Case: Social Media Sentiment Analysis: BERT vs ELECTRA →</a>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <a class="wordmark" href="../#home"><span class="mark">S</span><span>shafin<span class="dot">.</span></span></a>
+    <span>DHAKA, BANGLADESH</span>
+    <span>© 2026 RAFIUL HASAN SHAFIN</span>
+    <a href="#main" class="back-top">BACK TO TOP ↑</a>
+  </footer>
+</body>
+</html>

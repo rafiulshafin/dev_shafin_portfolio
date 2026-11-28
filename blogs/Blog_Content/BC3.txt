@@ -1,71 +1,72 @@
 ---
-title: "Healthcare Data Should Travel Without Losing Its Meaning"
-slug: "healthcare-data-without-losing-meaning"
-category: "Healthcare Technology"
-excerpt: "Interoperability is more than connecting systems. It is about helping information arrive complete, understandable, and useful to the people caring for someone."
-author: "Promit Mitra"
+title: "The Messy Truth About Low-Resource NLP: What Published Papers Won't Tell You About Real-World Bangla Corpora"
+slug: "messy-truth-low-resource-nlp"
+category: "Data Engineering & Research"
+excerpt: "Academic literature makes data preprocessing look like three lines of regex. During our Elsevier publication curating 5,280 articles from 5 Bangladeshi newspapers, zero-width joiners, Avro phonetic drift, and OCR artifacts taught us that 90% of NLP is forensic data curation."
+author: "Rafiul Hasan Shafin"
 reading_time: "7 min read"
-date: "2026-10-18"
-alt: "Minimal editorial illustration about healthcare information moving clearly between systems."
+date: "2026-11-22"
+alt: "Forensic data engineering pipeline illustrating Unicode normalization and multi-outlet headline alignment."
 ---
 #
+*If you read most academic NLP papers, data preparation is usually dispatched in a polite three-sentence paragraph: 'Articles were collected from online news sources, normalized using standard tokenization, and stripped of punctuation.' It sounds serene, automated, and scientific.*
 
-[Read the original article](https://abmtechnologies.us/blog/healthcare-interoperability-in-practice)
+*In reality, curating real-world news corpora in a low-resource language like Bangla is less like mathematical modeling and more like forensic crime-scene investigation.*
 
-*Behind every record is a person. The purpose of connecting healthcare systems is not to make data move faster for its own sake, but to help the right people understand what that data means.*
+Over the course of a full year, our research team collected, synchronized, and curated 5,280 articles covering 1,056 identical news events published across five of Bangladesh’s leading daily newspapers—*Prothom Alo*, *The Daily Inqilab*, *The Daily Ittefaq*, *Bangladesh Pratidin*, and *Kaler Kantho*. The resulting corpus was published with Elsevier in *Data in Brief* and indexed on Mendeley Data (DOI: `10.17632/msmhb5fmf6.1`).
 
-A patient’s information can pass through many hands and many systems: a clinic, a laboratory, a hospital, a pharmacy, or a specialist. Each place may record a different part of the story. When those systems cannot communicate well, people may be asked to repeat information, staff may spend time searching for records, and important details can become harder to see.
+Here are the hard technical lessons we learned that textbooks never warn you about.
 
-Healthcare interoperability tries to make that journey more coherent. It is the ability of different systems to exchange information and, just as importantly, interpret it in a useful way.
+## 1. The Phantom Unicode Chaos: ZWNJ and ZWJ
 
-## A connection is only the beginning
+In English, two strings that look identical on screen almost always have identical byte sequences. In Bangla script, you cannot make that assumption.
 
-Imagine that a laboratory result reaches a clinician’s system. Technically, the information has arrived. But is the patient correctly identified? Are the units clear? Is the date attached to the result? Does the receiving system know what the test represents, or has it simply stored a string of text?
+Bangla relies heavily on conjunct characters (যুক্তবর্ণ) created by combining consonants with a virama (্) and specialized formatting characters:
+- **Zero-Width Non-Joiner (ZWNJ, `\u200C`)**: Prevents ligature formation.
+- **Zero-Width Joiner (ZWJ, `\u200D`)**: Forces distinct ligature shaping (such as the creation of ৎ or য-ফলা).
 
-A connection can succeed while understanding fails. Reliable interoperability therefore depends on more than moving a file or opening an interface. It requires agreed formats, shared meanings, dependable identification, and a way to recognise information that is missing, delayed, or inconsistent.
+Different news portals—and even different journalists within the same newsroom—use different input tools. One portal copies and pastes from Adobe InDesign layouts using legacy Bijoy encoding converted on the fly; another uses Bijoy 52; a third uses phonetic Avro Keyboard.
 
-Standards such as HL7 and FHIR can help systems exchange healthcare information in more consistent ways. Their value, however, depends on how they are implemented, how data is mapped, and whether the people using the resulting information can interpret it correctly.
+The result is visual deception: two headlines look 100% identical to a human reader, but in Python:
+```python
+headline_a = "বাংলাদেশ"  # Standard Unicode
+headline_b = "বাং\u200Cলাদেশ" # Hidden Zero-Width Non-Joiner
 
-## Begin with the human journey
+headline_a == headline_b  # Evaluates to FALSE!
+```
 
-It can be tempting to start with a diagram of systems and interfaces. That diagram matters, but it is often helpful to begin somewhere more human: what happens when a person moves from one care setting to another?
+If you don't detect and sanitize these invisible characters, your word frequency matrices (TF-IDF) inflate with ghost vocabulary, your subword tokenizers split words into bizarre fragmented tokens, and your cross-outlet headline alignment breaks down completely. Standard Unicode NFC normalization is a bare minimum, but you must write custom regex passes specifically stripping rogue non-joiners from positions where they serve no orthographic purpose.
 
-What information does the next clinician need? Which details must be current? What should happen if a record cannot be matched confidently? Where does a staff member have to re-enter information, and why? These questions reveal the moments where better information exchange could make a real difference.
+## 2. The Illusion of the Automated Web Scraper
 
-They also prevent a common mistake: connecting systems simply because they can be connected. Not every data point needs to travel everywhere. Information should be shared for a clear purpose, with appropriate permissions and safeguards.
+When we began, the naive assumption was that we could deploy Scrapy or BeautifulSoup cron jobs to harvest articles automatically. Within three weeks, the data was full of subtle corruption.
 
-## Let the information keep its context
+Why? Because Bangladeshi newspaper portals are living, commercial ecosystems:
+- **Paywalled e-Papers**: Historical back-issues are frequently moved behind flash-based or canvas-rendered e-paper viewer applications where raw text is inaccessible via HTML DOM.
+- **Image-to-Text Fallbacks**: When urgent breaking news occurs, editors often upload a photo of a press release or an image snippet directly to the website without a text transcript.
+- **Dynamic URL Permalinks**: Several portals silently rewrite URL slugs when an article is edited, breaking automated duplicate scrapers.
 
-Data can lose meaning when it is separated from the circumstances in which it was recorded. A measurement may need units, a timestamp, a source, or a note about how it was obtained. A medication list may need to distinguish a current prescription from a historical entry. A patient’s name alone may not be enough to establish identity safely.
+To guarantee that our dataset achieved true *event-level common coverage*—where the exact same 1,056 events were captured across all five newspapers on the exact same date—we had to build a hybrid human-in-the-loop pipeline. When web scrapers encountered scanned images, we routed them through Google Chrome Image-to-Text OCR tools, followed by manual Avro keyboard transcription and cross-verification by secondary annotators.
 
-Good data mapping makes these details explicit. It also makes room for uncertainty. If two records do not match confidently, the system should not quietly pretend that they do. A clear exception that a trained person can review is often safer than an automatic decision made on weak evidence.
+## 3. Why Linear Models Outperformed Transformers in Baseline Tests
 
-This is where technical design and clinical judgement meet. Automation can reduce repetitive work, but it should not conceal uncertainty or make consequential decisions impossible to review.
+When we conducted baseline experiments on our dataset for sentiment analysis and media bias classification, we evaluated both traditional algorithms (Logistic Regression, LinearSVC with TF-IDF) and transformer models (XLM-RoBERTa).
 
-## Build trust into the exchange
+The conventional machine learning dogma says that fine-tuning a multilingual transformer like XLM-R will effortlessly demolish linear classifiers. 
 
-Healthcare information deserves particular care because it is personal, sensitive, and sometimes urgent. Access should be appropriate to a person’s role and purpose. Systems should record meaningful activity, protect information during transfer and storage, and follow the privacy, security, and retention requirements that apply to the setting.
+Our empirical results told a very different story:
+- **Logistic Regression**: 65.85% Accuracy, 0.57 F1-score
+- **LinearSVC**: 65.56% Accuracy, 0.58 F1-score
+- **XLM-RoBERTa (Sentiment)**: ~32% Accuracy, 0.29 F1-score
+- **XLM-RoBERTa (Bias Detection)**: ~30% Accuracy, 0.31 F1-score
 
-Trust also depends on what happens when something fails. Messages may be delayed, fields may be rejected, and systems may be unavailable. A dependable design makes those conditions visible, records what happened, and provides a way to retry or resolve the problem without creating duplicate or misleading records.
+Why did the massive transformer collapse?
+1. **Extreme Class Imbalance**: In objective journalism, 80%+ of news reporting is neutral or factual summary. The subtle subjective bias or sentiment valence appears only in selective adjective choice, framing of quotes, or headline emphasis.
+2. **Pre-training Representation Gap**: XLM-RoBERTa is pre-trained on generic Common Crawl text, which in Bangla is dominated by noisy web forums, blog comments, and machine-translated filler. It had never developed deep semantic representations for formal editorial prose or political framing.
+3. **Linear Baselines Are Resilient**: TF-IDF with character and word n-grams directly captures specific lexical indicators (e.g., words like *'দাবি'*, *'অভিযোগ'*, *'বিক্ষোভ'*) without needing tens of thousands of labeled examples to avoid catastrophic forgetting.
 
-A quiet failure is not a small failure when someone is relying on the information.
+## The Takeaway
 
-## Measure usefulness, not just connections
+High-impact AI research does not begin in PyTorch or TensorFlow. It begins in the unglamorous, painstaking work of understanding how human language is written, formatted, encoded, and archived in the real world.
 
-The number of connected systems can be an impressive statistic, but it does not tell the whole story. More revealing questions include: are staff re-entering less information? Are records arriving with fewer missing fields? Can a team identify and resolve mismatches? Are delays visible? Do users understand where a piece of information came from?
-
-These measures should be chosen with the people who will use the systems. They help distinguish an integration that merely works in a technical demonstration from one that supports everyday care.
-
-It is equally important to introduce changes carefully. A pilot, realistic test data, user feedback, and a clear support process can surface issues before the exchange becomes part of a wider workflow.
-
-## Progress can be careful and still be meaningful
-
-Interoperability is rarely solved in one grand connection. It often grows through a series of well-understood exchanges, each with a defined purpose, an owner, and a way to verify that information arrived as intended. Starting with a specific journey can make the work easier to explain and easier to evaluate.
-
-The technology matters. So do the definitions, the safeguards, the training, and the people who must respond when the system encounters something it cannot understand.
-
-## The question behind the technology
-
-If a piece of information arrives perfectly on time but no one can tell what it means, has the system really helped?
-
-That question is worth keeping close. The measure of healthcare interoperability is not how far data can travel. It is whether information reaches the right person with enough context, accuracy, and protection to be useful—and whether the human being behind the record remains at the centre of the design.
+If your training data is full of encoding ghosts, broken ligatures, and misaligned timestamps, no amount of transformer self-attention will save you. Clean, honest data engineering is the actual foundation of machine learning.

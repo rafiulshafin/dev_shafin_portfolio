@@ -32,10 +32,14 @@
     'acadex-management-system.html': { number: '04', title: 'TaskFlow Protocol v2.5 PRO: Task & Project Orchestration Platform' },
     'taskflow-project-platform.html': { number: '04', title: 'TaskFlow Protocol v2.5 PRO: Task & Project Orchestration Platform' },
     'lead-lifecycle-operations.html': { number: '04', title: 'TaskFlow Protocol v2.5 PRO: Task & Project Orchestration Platform' },
-    'enterprise-risk-analytics.html': { number: '05', title: 'Enterprise Risk Analytics & Governance Engine' },
-    'event-brand-communications.html': { number: '05', title: 'Enterprise Risk Analytics & Governance Engine' },
-    'cloud-infrastructure-devops.html': { number: '06', title: 'Cloud Infrastructure, Docker & Automated Testing' },
-    'posm-planner.html': { number: '06', title: 'Cloud Infrastructure, Docker & Automated Testing' }
+    'data-in-brief-research.html': { number: '05', title: 'Bangladeshi Newspaper Coverage Dataset & Media Bias' },
+    'enterprise-risk-analytics.html': { number: '05', title: 'Bangladeshi Newspaper Coverage Dataset & Media Bias' },
+    'smart-irrigation-iot.html': { number: '06', title: 'Automatic Smart Irrigation System using IoT' },
+    'event-brand-communications.html': { number: '06', title: 'Automatic Smart Irrigation System using IoT' },
+    'nlp-sentiment-transformers.html': { number: '07', title: 'Social Media Sentiment Analysis: BERT vs ELECTRA' },
+    'cloud-infrastructure-devops.html': { number: '07', title: 'Social Media Sentiment Analysis: BERT vs ELECTRA' },
+    'machine-learning-accident-prediction.html': { number: '08', title: 'Traffic Accident Likelihood Prediction System' },
+    'posm-planner.html': { number: '08', title: 'Traffic Accident Likelihood Prediction System' }
   };
   const reduceMotion = window.portfolioShouldReduceMotion ? window.portfolioShouldReduceMotion() : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const MIN_LOADING_MS = reduceMotion ? 0 : 260;
